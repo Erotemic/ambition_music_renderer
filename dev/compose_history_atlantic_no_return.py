@@ -9,22 +9,22 @@ for profit or for policy, by people keeping books. The cue does not ask the
 player for pity and it is not a lament. It is the machine and the refusal.
 
 The ledger: a dry tick on every beat that never changes its speed or its
-weight, from the first bar to the last and across the loop. Under it the
-iron: a limping 5/4 (3 + 2) where the basses grind C against D flat and an
-anvil marks each half. Over it the weight: low brass swells into D flat
-over C and is cut off, a recoil, not a cry. Then the refusal: a male choir
-sings a rising call, the horns join it under the women's held chords, and in the
-collision the trombones hammer the call while the brass grinds; everything
-stops at once except the tick, because the trade went on. Nothing resolves.
-Every melody here is original.
+weight. The iron: a limping 5/4 (3 + 2) where the basses grind C against
+D flat. Both run the whole loop, so the loop point sits inside steady music
+and the cue never sounds like it starts over. Over them the weight: low brass
+swells into D flat over C and is cut off, a recoil, not a cry. The call:
+the horns play a rising line, then the horns an octave up with the
+trombones. The collision: the trombones hammer the call against the
+grinding chord until one stroke from everyone and a bar with only the tick;
+then the iron goes on, because the trade went on, and a swell leads back to
+bar 1 exactly as the swells inside the weight lead into each other. Nothing
+resolves. Every melody here is original.
 
-66 BPM, 5/4 (3 + 2), C Phrygian: in C, the call peaks inside the male choir
-samples, which stop at F#4. 28 bars, about 2:07. The file loops:
-  ledger     1-4    the tick alone, then the iron
-  weight     5-12   four brass swells, each cut off
-  refusal   13-20   the call, then the call with the horns and the women's chords
-  collision 21-24   the call on trombones against the grinding chord; the cut
-  ledger    25-28   the tick and the iron, thinning back to the tick
+66 BPM, 5/4 (3 + 2), C Phrygian. 24 bars, about 1:49. The file loops:
+  weight      1-8    four brass swells, each cut off
+  call        9-16   the call on horns, then horns and trombones
+  collision  17-20   the call hammered against the chord; the cut at bar 20
+  aftermath  21-24   the iron again, then the swell that leads into bar 1
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ OUT = Path(sys.argv[1])
 rng = random.Random(1787)  # Cugoano's Thoughts and Sentiments on the Evil of Slavery
 
 NOTE = {"C": 0, "C#": 1, "Db": 1, "D": 2, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "Ab": 8, "A": 9, "Bb": 10, "B": 11}
-WOOD, ANVIL = 60, 60
+WOOD = 60
 KICK = 60  # VCSL Bass Drum 1 maps every hit to key 60
 
 
@@ -96,20 +96,19 @@ def T(n: int) -> F:
     return F((n - 1) * BEATS)
 
 
-FORM = [("ledger", 1, 5), ("weight", 5, 13), ("refusal", 13, 21), ("collision", 21, 25), ("ledger_again", 25, 29)]
-END_BAR = 29
+FORM = [("weight", 1, 9), ("call", 9, 17), ("collision", 17, 21), ("aftermath", 21, 25)]
+END_BAR = 25
 SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
 
-#: One chord a bar. "Db" bars sound over the basses' C: the grind.
-PROG = (["Cm"] * 4
-        + ["Cm", "Cm", "Db", "Db", "Fm", "Fm", "Db", "Db"]
+#: One chord a bar. "Db" bars sound over the basses' C: the grind. The aftermath ends on
+#: the D flat swell that also ends the weight, so bar 24 leads into bar 1 as bar 8 leads into bar 9.
+PROG = (["Cm", "Cm", "Db", "Db", "Fm", "Fm", "Db", "Db"]
         + ["Cm", "Db", "Fm", "Db", "Cm", "Db", "Fm", "Db"]
         + ["Db", "Db", "Db", "Cm"]
-        + ["Cm"] * 4)
+        + ["Cm", "Cm", "Db", "Db"])
 assert len(PROG) == END_BAR - 1
 
 tick = Clip()                 # the ledger: no drift, no jitter, one weight
-anvil = Clip(0.0, 3)
 basses = Clip(0.004, 3)
 celli = Clip(0.004, 3)
 timpani = Clip(0.0, 2)
@@ -117,29 +116,23 @@ drum = Clip(0.0, 2)
 tuba = Clip(0.003, 2)
 bones = Clip(0.003, 3)
 horns = Clip(0.004, 3)
-men = Clip(0.006, 3)
-choir = Clip(0.006, 3)
 
-# ---- The ledger -----------------------------------------------------------------------------------------
+# ---- The ledger: every beat, the whole loop ---------------------------------------------------------------
 for n in range(1, END_BAR):
     for b in range(BEATS):
         tick.note(T(n) + b, F(1, 4), WOOD, 100)  # above the pp layer (velocity 0-54)
 
-# ---- The iron: C against D flat, three beats and two ----------------------------------------------------
-IRON_BARS = [n for n in range(3, 24)] + [25, 26]
-for n in IRON_BARS:
-    loud = {"ledger": 74, "weight": 80, "refusal": 84, "collision": 96, "ledger_again": 70}[SECTION[n]]
+# ---- The iron: C against D flat, three beats and two; it stops only for the cut ---------------------------
+CUT_BAR = 20
+for n in range(1, END_BAR):
+    if n == CUT_BAR:
+        continue
+    loud = {"weight": 80, "call": 84, "collision": 96, "aftermath": 80}[SECTION[n]]
     basses.note(T(n), F(29, 10), "C2", loud)
     basses.note(T(n) + 3, F(19, 10), "Db2", loud - 4)
-    if n >= 13:
+    if 9 <= n < CUT_BAR:
         celli.note(T(n), F(29, 10), "C3", loud - 6)
         celli.note(T(n) + 3, F(19, 10), "Db3", loud - 8)
-for n in range(3, END_BAR):
-    if n == 24:
-        continue
-    hard = 92 if SECTION[n] == "collision" else 66
-    anvil.note(T(n), F(1, 2), ANVIL, hard)
-    anvil.note(T(n) + 3, F(1, 2), ANVIL, hard - 8)
 
 # ---- The weight: brass swells into the chord and is cut off ---------------------------------------------
 VOICING = {
@@ -160,14 +153,17 @@ def swell(first_bar: int, bars: int, chord: str, peak_vel: int, floor: int = 28,
 
 
 for k, chord in enumerate(["Cm", "Db", "Fm", "Db"]):
-    swell(5 + 2 * k, 2, chord, 84 + 4 * k)
-    timpani.note(T(5 + 2 * k), F(2), "C3", 70 + 4 * k)
-# Under the refusal the low brass only breathes the chords, quieter, each bar; the horns
-# are kept for the tune (CC11 moves a whole channel).
-for n in range(13, 21):
-    swell(n, 1, PROG[n - 1], 72, floor=20, parts=("tuba", "bones"))
+    swell(1 + 2 * k, 2, chord, 86 + 3 * k)
+    timpani.note(T(1 + 2 * k), F(2), "C3", 72 + 3 * k)
+# The aftermath's swell is the weight's first one again, so the loop has no seam.
+swell(23, 2, "Db", 86)
+timpani.note(T(23), F(2), "C3", 72)
+# Under the call the low brass only breathes the chords each bar: tuba and trombones first, then
+# the tuba alone when the trombones take the call (CC11 moves a whole channel).
+for n in range(9, 17):
+    swell(n, 1, PROG[n - 1], 72, floor=20, parts=("tuba", "bones") if n < 13 else ("tuba",))
 
-# ---- The refusal: a call that rises ----------------------------------------------------------------------
+# ---- The call: it rises --------------------------------------------------------------------------------------
 CALL = [
     [(0, 1, "C3"), (1, 1, "G3"), (2, 2, "C4"), (4, 1, "Bb3")],
     [(0, 2, "Db4"), (2, 1, "C4"), (3, 1, "Bb3"), (4, 1, "G3")],
@@ -177,51 +173,45 @@ CALL = [
 ]
 
 
-def sing(clip: Clip, first_bar: int, vel: int, shift: int = 0, legato=F(19, 20)):
+def play_call(clip: Clip, first_bar: int, vel: int, shift: int = 0, legato=F(19, 20)):
     for k, bar in enumerate(CALL):
         for pos, dur, name in bar:
             clip.note(T(first_bar + k) + pos, F(dur) * legato, midi(name) + shift, vel + (8 if pos == 0 else 0))
 
 
-sing(men, 13, 92)
-sing(men, 17, 98)
-sing(horns, 17, 84)
-# The women's choir is sampled from G4 up, so it holds the chords above the call.
-for n, chord in zip(range(17, 21), (["G4", "C5", "Eb5"], ["Ab4", "Db5", "F5"], ["Ab4", "C5", "F5"], ["Ab4", "Db5", "F5"])):
-    choir.note(T(n), F(BEATS) - F(1, 4), chord, 88)
-horns.cc11 += [(T(17) - F(1, 8), 112)]
+play_call(horns, 9, 94)
+play_call(horns, 13, 100, 12)
+play_call(bones, 13, 96)
+horns.cc11 += [(T(9) - F(1, 8), 112)]
+bones.cc11 += [(T(13) - F(1, 8), 112)]
 
 # ---- The collision ----------------------------------------------------------------------------------------
-# The trombones hammer the call's first bar; the choir holds the grind; the tuba and horns hold D flat over C.
-for n in range(21, 24):
+# The trombones hammer the call; the tuba and horns hold D flat over C, louder to the cut.
+for n in range(17, CUT_BAR):
     for pos, dur, name in CALL[0] if n % 2 else CALL[2]:
         bones.note(T(n) + pos, F(dur) * F(3, 5), [midi(name), midi(name) + 12], 110)
-    drum.note(T(n), F(1), KICK, 96 + 6 * (n - 21))
-    drum.note(T(n) + 3, F(1), KICK, 88 + 6 * (n - 21))
-tuba.note(T(21), T(24) - T(21) - F(1, 4), "C2", 104)
-horns.note(T(21), T(24) - T(21) - F(1, 4), ["Db3", "F3", "Ab3"], 104)  # under the voices, so the grind is a seventh
-horns.cc11 += [(T(21), 60), (T(24) - F(1, 4), 127), (T(24) - F(1, 8), 20)]
-tuba.cc11 += [(T(21), 60), (T(24) - F(1, 4), 127), (T(24) - F(1, 8), 20)]
-bones.cc11 += [(T(21), 127)]
-men.note(T(21), T(23) - T(21), "Db4", 104)
-men.note(T(23), T(24) - T(23) - F(1, 4), "F4", 108)
-choir.note(T(21), T(23) - T(21), ["Ab4", "Db5", "F5"], 100)
-choir.note(T(23), T(24) - T(23) - F(1, 4), ["Ab4", "C5", "F5"], 104)
-# Bar 23: the timpani beat every beat, faster in the last two.
-for b in range(BEATS):
-    timpani.note(T(23) + b, F(1, 2), "C3", 90 + 3 * b)
+    drum.note(T(n), F(1), KICK, 96 + 6 * (n - 17))
+    drum.note(T(n) + 3, F(1), KICK, 88 + 6 * (n - 17))
+tuba.note(T(17), T(CUT_BAR) - T(17) - F(1, 4), "C2", 104)
+horns.note(T(17), T(CUT_BAR) - T(17) - F(1, 4), ["Db3", "F3", "Ab3"], 104)
+for clip in (horns, tuba):
+    clip.cc11 += [(T(17), 60), (T(CUT_BAR) - F(1, 4), 127), (T(CUT_BAR) - F(1, 8), 20)]
+bones.cc11 += [(T(17), 127)]
+# The bar before the cut: the timpani on every beat, then faster.
+for b in range(3):
+    timpani.note(T(CUT_BAR - 1) + b, F(1, 2), "C3", 90 + 3 * b)
 for k in range(4):
-    timpani.note(T(23) + 3 + F(k, 2), F(1, 4), "C3", 100 + 3 * k)
-# Bar 24, beat 1: one stroke from everything, then only the tick.
+    timpani.note(T(CUT_BAR - 1) + 3 + F(k, 2), F(1, 4), "C3", 100 + 3 * k)
+# The cut: one stroke from everything, then only the tick until the iron starts again.
 for clip, notes in ((bones, ["C3", "Db4"]), (tuba, ["C2"]), (horns, ["C4", "Db4"]), (basses, ["C2"]), (celli, ["C3", "Db3"])):
-    clip.note(T(24), F(1, 2), notes, 112)
-drum.note(T(24), F(2), KICK, 112)
-timpani.note(T(24), F(2), "C3", 112)
+    clip.note(T(CUT_BAR), F(1, 2), notes, 112)
+drum.note(T(CUT_BAR), F(2), KICK, 112)
+timpani.note(T(CUT_BAR), F(2), "C3", 112)
 for clip in (tuba, bones, horns):
-    clip.cc11 += [(T(24), 127), (T(24) + F(1, 2), 28)]
+    clip.cc11 += [(T(CUT_BAR), 127), (T(CUT_BAR) + F(1, 2), 28)]
 
 # Nothing rings past the end of the loop.
-for clip in (tick, anvil, basses, celli, timpani, drum, tuba, bones, horns, men, choir):
+for clip in (tick, basses, celli, timpani, drum, tuba, bones, horns):
     clip.events = [(t, min(d, T(END_BAR) - t), ps, v) for t, d, ps, v in clip.events if t < T(END_BAR)]
 for clip in (tuba, bones, horns):
     clip.cc11.insert(0, (F(0), 28))
@@ -241,12 +231,12 @@ def vcsl(path: str) -> str:
 
 
 #: Group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"tick": 10.0, "iron": 18.0, "low_strings": 0.0, "brass": 4.0, "drums": 3.0, "men": 2.0, "choir": 0.0}
+GAIN = {"tick": 10.0, "low_strings": 0.0, "brass": 4.0, "drums": 3.0}
 form = "\n".join(
     f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {e}, density: {d}, loopable: true, role: '{role}'}}"
-    for (name, a, b), e, d, role in zip(FORM, (0.15, 0.45, 0.6, 0.9, 0.2), (0.15, 0.4, 0.55, 0.8, 0.2), (
-        "the ledger, then the iron", "the brass swells and is cut off", "the call, then the call with the horns under held chords",
-        "the call hammered against the chord; the cut", "the tick and the iron, back to the tick")))
+    for (name, a, b), e, d, role in zip(FORM, (0.45, 0.6, 0.9, 0.35), (0.4, 0.55, 0.8, 0.3), (
+        "the brass swells and is cut off", "the call on horns, then horns and trombones",
+        "the call hammered against the chord; the cut", "the iron again, and the swell into bar 1")))
 
 
 def chain(group: str, hp: int, wet: float, decay: float) -> str:
@@ -263,11 +253,12 @@ description: >-
   Congo Free State and Bikini: atrocities run as administration. Not a
   lament. A ledger tick that never changes, a limping 5/4 iron figure that
   grinds C against D flat, low brass that swells into D flat over C and is
-  cut off, and a male choir's rising call that the horns join; in
-  the collision everything stops but the tick. C Phrygian, 66 BPM. Generated
+  cut off, and a rising call on horns and trombones; in the collision
+  everything stops but the tick, then the iron goes on. The tick and the
+  iron run the whole loop, so it has no seam. C Phrygian, 66 BPM. Generated
   by dev/compose_history_atlantic_no_return.py: edit that, not this file.
 notes:
-  - 'Form: ledger 1-4, weight 5-12, refusal 13-20, collision 21-24, ledger_again 25-28; the tick runs across the loop.'
+  - 'Form: weight 1-8, call 9-16, collision 17-20 (the cut at bar 20), aftermath 21-24; bar 24 leads into bar 1 as bar 8 leads into bar 9.'
   - 'Every melody here is original. The previous lament is scores/archive/history_atlantic_no_return_v1.music.yaml.'
   - 'The D flat chords over the C basses are the point; harmony audits will flag them.'
 seed: 1787
@@ -284,7 +275,6 @@ harmony:
   progression: [{", ".join(PROG)}]
 instruments:
   - {{name: tick, group: tick, is_drum: true, volume: 100, pan: 70, expression: 100, {vcsl("Idiophones/Struck Idiophones/Woodblock")}}}
-  - {{name: anvil, group: iron, is_drum: true, volume: 96, pan: 54, expression: 100, {vcsl("Idiophones/Struck Idiophones/Anvil")}}}
   - {{name: basses, group: low_strings, program: contrabass, volume: 108, pan: 64, expression: 108, {sfz("strings.basses")}}}
   - {{name: celli, group: low_strings, program: cello, volume: 104, pan: 58, expression: 104, {sfz("strings.celli")}}}
   - {{name: timpani, group: drums, program: timpani, volume: 104, pan: 64, expression: 106, {sfz("orchestra.timpani")}}}
@@ -292,11 +282,8 @@ instruments:
   - {{name: tuba, group: brass, program: tuba, volume: 104, pan: 66, expression: 127, {sfz("orchestra.tuba_sustain")}}}
   - {{name: bones, group: brass, program: trombone, volume: 104, pan: 72, expression: 127, {sfz("orchestra.trombones_sustain")}}}
   - {{name: horns, group: brass, program: french_horn, volume: 104, pan: 56, expression: 127, {sfz("orchestra.horns_sustain")}}}
-  - {{name: men, group: men, program: choir_aahs, volume: 104, pan: 60, expression: 106, {sfz("vpo.choir_male")}}}
-  - {{name: choir, group: choir, program: choir_aahs, volume: 100, pan: 68, expression: 104, {sfz("vpo.choir")}}}
 parts:
 {part("tick_part", "tick", tick)}
-{part("anvil_part", "anvil", anvil)}
 {part("basses_part", "basses", basses)}
 {part("celli_part", "celli", celli)}
 {part("timpani_part", "timpani", timpani)}
@@ -304,17 +291,12 @@ parts:
 {part("tuba_part", "tuba", tuba)}
 {part("bones_part", "bones", bones)}
 {part("horns_part", "horns", horns)}
-{part("men_part", "men", men)}
-{part("choir_part", "choir", choir)}
 processing:
   groups:
 {chain("tick", 300, 0.08, 0.6)}
-{chain("iron", 150, 0.22, 1.8)}
 {chain("low_strings", 40, 0.18, 2.0)}
 {chain("brass", 50, 0.2, 2.2)}
 {chain("drums", 30, 0.2, 2.4)}
-{chain("men", 90, 0.22, 2.2)}
-{chain("choir", 120, 0.24, 2.4)}
   master:
     chain:
       - {{processor: highpass, cutoff_hz: 30}}
@@ -324,11 +306,10 @@ processing:
     mode: composition_master
 playback:
   layers:
-    ledger: [tick, iron]
+    ledger: [tick]
     weight: [low_strings, brass, drums]
-    refusal: [men, choir]
   sections:
-    - {{id: song, form: [ledger, weight, refusal, collision, ledger_again], loop: true}}
+    - {{id: song, form: [weight, call, collision, aftermath], loop: true}}
 """
 OUT.write_text(score)
 print(f"wrote {OUT}: {END_BAR - 1} bars of 5/4, about {(END_BAR - 1) * BEATS * 60 / BPM:.0f} s")
