@@ -1,26 +1,30 @@
-"""No Return: the fort of the Door of No Return in the History dimension.
+"""No Return: the sober cue of the History dimension.
 Writes its MusicIR v3 score:
 
     python3 dev/compose_history_atlantic_no_return.py scores/active/history_atlantic_no_return.music.yaml
 
-The fort on the Gold Coast is a sober room: the castle of the trading
-companies, its dungeon and the door to the sea, through which people were
-forced onto the ships of the Atlantic slave trade. The region cues of the
-History dimension are walks and dances; none of them is right here. This cue
-is quiet and slow, and it does not try to make the room sad for the player:
-it keeps still, and leaves room for the words on the walls.
+It plays in three rooms: the fort of the Door of No Return on the Gold Coast,
+the Congo Free State, and Bikini. Each was an atrocity run as administration,
+for profit or for policy, by people keeping books. The cue does not ask the
+player for pity and it is not a lament. It is the machine and the refusal.
 
-D Aeolian at 56 BPM, 4/4. A low drone of celli and basses; a solo cello
-sings a plain lament over D minor, B flat, G minor and A; the voices hum
-the chords and then take the tune; a frame drum keeps a slow heartbeat for
-a few bars only. At the start and at the end a kalimba plays a few single
-notes, from the Africa floor's own instrument, and stops.
+The ledger: a dry tick on every beat that never changes its speed or its
+weight, from the first bar to the last and across the loop. Under it the
+iron: a limping 5/4 (3 + 2) where the basses grind C against D flat and an
+anvil marks each half. Over it the weight: low brass swells into D flat
+over C and is cut off, a recoil, not a cry. Then the refusal: a male choir
+sings a rising call, the horns join it under the women's held chords, and in the
+collision the trombones hammer the call while the brass grinds; everything
+stops at once except the tick, because the trade went on. Nothing resolves.
+Every melody here is original.
 
-Form, 40 bars, about 2:51. The whole file loops:
-  still    1-8    the drone, and a few kalimba notes
-  lament   9-24   the solo cello, the hummed chords
-  voices   25-32  the upper voices take the tune; the cello holds; the heartbeat
-  door     33-40  the drone again, the last kalimba notes, back to bar 1
+66 BPM, 5/4 (3 + 2), C Phrygian: in C, the call peaks inside the male choir
+samples, which stop at F#4. 28 bars, about 2:07. The file loops:
+  ledger     1-4    the tick alone, then the iron
+  weight     5-12   four brass swells, each cut off
+  refusal   13-20   the call, then the call with the horns and the women's chords
+  collision 21-24   the call on trombones against the grinding chord; the cut
+  ledger    25-28   the tick and the iron, thinning back to the tick
 """
 
 from __future__ import annotations
@@ -30,15 +34,14 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
-BPM = 56
+BPM = 66
+BEATS = 5
 OUT = Path(sys.argv[1])
-rng = random.Random(1866)  # the year of the last recorded slave voyage to the Americas
+rng = random.Random(1787)  # Cugoano's Thoughts and Sentiments on the Evil of Slavery
 
-NOTE = {"C": 0, "C#": 1, "D": 2, "Eb": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "Ab": 8, "A": 9, "Bb": 10, "B": 11}
-#: The kalimba's measured offsets in cents (from dev/compose_history_africa_first_footsteps.py,
-#: which measured them on the same VCSL sample).
-KALIMBA_TUNING = {59: 9, 60: 9, 61: 10, 62: 10, 63: 0, 72: 0, 73: -19, 74: -19, 75: -27, 76: -27, 77: 0, 84: 0}
-F_HAND, F_HIT = 60, 61
+NOTE = {"C": 0, "C#": 1, "Db": 1, "D": 2, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "Ab": 8, "A": 9, "Bb": 10, "B": 11}
+WOOD, ANVIL = 60, 60
+KICK = 60  # VCSL Bass Drum 1 maps every hit to key 60
 
 
 def midi(name: str) -> int:
@@ -52,11 +55,17 @@ def frac(beats) -> str:
     return f"{value.numerator}/{value.denominator}"
 
 
+def frac_beats(beats) -> str:
+    v = F(beats).limit_denominator(960)
+    return str(v.numerator) if v.denominator == 1 else f"{v.numerator}/{v.denominator}"
+
+
 class Clip:
     def __init__(self, drift: float = 0.0, vel_jitter: int = 0):
         self.events: list[tuple] = []
         self.drift = drift
         self.vel_jitter = vel_jitter
+        self.cc11: list[tuple[F, int]] = []
 
     def note(self, at, dur, pitches, vel):
         at = F(at).limit_denominator(960)
@@ -69,7 +78,13 @@ class Clip:
         self.events.append((at, F(dur), [p if isinstance(p, int) else midi(p) for p in pitches], vel))
 
     def yaml(self, clip_id: str, indent: str) -> str:
-        lines = [f"{indent}- id: {clip_id}", f"{indent}  at: {{bar: 1, beat: 1}}", f"{indent}  events:"]
+        lines = [f"{indent}- id: {clip_id}", f"{indent}  at: {{bar: 1, beat: 1}}"]
+        if self.cc11:
+            points = dict(self.cc11)  # a later point at the same time wins
+            pts = ", ".join(f"[{{beats: {frac_beats(t)}}}, {v}]" for t, v in sorted(points.items()))
+            lines += [f"{indent}  automation:",
+                      f"{indent}    - {{id: {clip_id}_cc11, cc: 11, interpolation: linear, resolution: 1/8, points: [{pts}]}}"]
+        lines.append(f"{indent}  events:")
         for at, dur, pitches, vel in sorted(self.events, key=lambda e: (e[0], e[2])):
             pitch = pitches[0] if len(pitches) == 1 else "[" + ", ".join(str(p) for p in pitches) + "]"
             lines.append(f"{indent}    - [{frac(at)}, {frac(dur)}, {pitch}, {vel}]")
@@ -78,103 +93,138 @@ class Clip:
 
 def T(n: int) -> F:
     """The first beat of bar n, in beats."""
-    return F((n - 1) * 4)
+    return F((n - 1) * BEATS)
 
 
-cello = Clip(0.01, 3)
-celli = Clip(0.0, 2)
-basses = Clip(0.0, 2)
-hum = Clip(0.01, 2)
-voices = Clip(0.01, 2)
-kalimba = Clip(0.008, 3)
-frame = Clip(0.006, 3)
-harmony: dict[int, str] = {}
+FORM = [("ledger", 1, 5), ("weight", 5, 13), ("refusal", 13, 21), ("collision", 21, 25), ("ledger_again", 25, 29)]
+END_BAR = 29
+SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
 
-# ---- Harmony -----------------------------------------------------------------------------
-#: The chord tones of each chord, for the hummed voices (low to high), and its root.
-CHORD = {"Dm": ["D3", "F3", "A3"], "Bb": ["D3", "F3", "Bb3"], "Gm": ["D3", "G3", "Bb3"], "A": ["C#3", "E3", "A3"]}
-ROOT = {"Dm": "D2", "Bb": "Bb1", "Gm": "G1", "A": "A1"}
-FIFTH = {"Dm": "A2", "Bb": "F2", "Gm": "D2", "A": "E2"}
-RING = ["Dm", "Bb", "Gm", "A"]
+#: One chord a bar. "Db" bars sound over the basses' C: the grind.
+PROG = (["Cm"] * 4
+        + ["Cm", "Cm", "Db", "Db", "Fm", "Fm", "Db", "Db"]
+        + ["Cm", "Db", "Fm", "Db", "Cm", "Db", "Fm", "Db"]
+        + ["Db", "Db", "Db", "Cm"]
+        + ["Cm"] * 4)
+assert len(PROG) == END_BAR - 1
 
-# ---- The tune ----------------------------------------------------------------------------
-#: (beat in the bar, length in beats, note), one list per bar: sixteen bars, four rings of
-#: the chords. It rises to B flat once, and comes home low.
-TUNE = [
-    [(0, 2, "A3"), (2, 1, "D4"), (3, 1, "E4")],
-    [(0, 3, "F4"), (3, 1, "D4")],
-    [(0, 2, "G4"), (2, 1, "F4"), (3, 1, "E4")],
-    [(0, 2, "E4"), (2, 2, "C#4")],
-    [(0, 2, "A4"), (2, 1, "G4"), (3, 1, "F4")],
-    [(0, 2, "F4"), (2, 2, "D4")],
-    [(0, 1, "Bb3"), (1, 1, "D4"), (2, 2, "G4")],
-    [(0, 4, "A3")],
-    [(0, 2, "D4"), (2, 1, "F4"), (3, 1, "A4")],
-    [(0, 3, "Bb4"), (3, 1, "A4")],
-    [(0, 2, "G4"), (2, 1, "Bb4"), (3, 1, "A4")],
-    [(0, 2, "A4"), (2, 2, "E4")],
-    [(0, 2, "F4"), (2, 1, "E4"), (3, 1, "D4")],
-    [(0, 2, "D4"), (2, 1, "C4"), (3, 1, "Bb3")],
-    [(0, 2, "Bb3"), (2, 1, "A3"), (3, 1, "G3")],
-    [(0, 4, "A3")],
+tick = Clip()                 # the ledger: no drift, no jitter, one weight
+anvil = Clip(0.0, 3)
+basses = Clip(0.004, 3)
+celli = Clip(0.004, 3)
+timpani = Clip(0.0, 2)
+drum = Clip(0.0, 2)
+tuba = Clip(0.003, 2)
+bones = Clip(0.003, 3)
+horns = Clip(0.004, 3)
+men = Clip(0.006, 3)
+choir = Clip(0.006, 3)
+
+# ---- The ledger -----------------------------------------------------------------------------------------
+for n in range(1, END_BAR):
+    for b in range(BEATS):
+        tick.note(T(n) + b, F(1, 4), WOOD, 100)  # above the pp layer (velocity 0-54)
+
+# ---- The iron: C against D flat, three beats and two ----------------------------------------------------
+IRON_BARS = [n for n in range(3, 24)] + [25, 26]
+for n in IRON_BARS:
+    loud = {"ledger": 74, "weight": 80, "refusal": 84, "collision": 96, "ledger_again": 70}[SECTION[n]]
+    basses.note(T(n), F(29, 10), "C2", loud)
+    basses.note(T(n) + 3, F(19, 10), "Db2", loud - 4)
+    if n >= 13:
+        celli.note(T(n), F(29, 10), "C3", loud - 6)
+        celli.note(T(n) + 3, F(19, 10), "Db3", loud - 8)
+for n in range(3, END_BAR):
+    if n == 24:
+        continue
+    hard = 92 if SECTION[n] == "collision" else 66
+    anvil.note(T(n), F(1, 2), ANVIL, hard)
+    anvil.note(T(n) + 3, F(1, 2), ANVIL, hard - 8)
+
+# ---- The weight: brass swells into the chord and is cut off ---------------------------------------------
+VOICING = {
+    "Cm": {"tuba": ["C2"], "bones": ["C3", "G3"], "horns": ["Eb3", "G3", "C4"]},
+    "Db": {"tuba": ["C2"], "bones": ["Db3", "Ab3"], "horns": ["F3", "Ab3", "Db4"]},
+    "Fm": {"tuba": ["C2"], "bones": ["F3", "C4"], "horns": ["Ab3", "C4", "F4"]},
+}
+
+
+def swell(first_bar: int, bars: int, chord: str, peak_vel: int, floor: int = 28, parts=("tuba", "bones", "horns")):
+    """Hold the chord for `bars` bars, rising on CC11, and cut it a sixteenth before the next bar."""
+    start, end = T(first_bar), T(first_bar + bars) - F(1, 4)
+    for clip, part in ((tuba, "tuba"), (bones, "bones"), (horns, "horns")):
+        if part not in parts:
+            continue
+        clip.note(start, end - start, VOICING[chord][part], peak_vel)
+        clip.cc11 += [(start, floor), (end, 127), (end + F(1, 8), floor)]
+
+
+for k, chord in enumerate(["Cm", "Db", "Fm", "Db"]):
+    swell(5 + 2 * k, 2, chord, 84 + 4 * k)
+    timpani.note(T(5 + 2 * k), F(2), "C3", 70 + 4 * k)
+# Under the refusal the low brass only breathes the chords, quieter, each bar; the horns
+# are kept for the tune (CC11 moves a whole channel).
+for n in range(13, 21):
+    swell(n, 1, PROG[n - 1], 72, floor=20, parts=("tuba", "bones"))
+
+# ---- The refusal: a call that rises ----------------------------------------------------------------------
+CALL = [
+    [(0, 1, "C3"), (1, 1, "G3"), (2, 2, "C4"), (4, 1, "Bb3")],
+    [(0, 2, "Db4"), (2, 1, "C4"), (3, 1, "Bb3"), (4, 1, "G3")],
+    [(0, 1, "C4"), (1, 1, "Eb4"), (2, 2, "F4"), (4, 1, "Eb4")],
+    # It ends rising and open, never on the falling semitone of a lament.
+    [(0, 1, "C4"), (1, 1, "Db4"), (2, 3, "F4")],
 ]
 
 
-def sing(clip: Clip, first_bar: int, bars: range, shift: int, vel: int, legato: F = F(19, 20)):
-    """The tune's bars `bars` from `first_bar`, `shift` semitones up."""
-    for k, i in enumerate(bars):
-        for beat, length, name in TUNE[i]:
-            # A little swell to the long notes, a little less to the short.
-            clip.note(T(first_bar + k) + beat, F(length) * legato, midi(name) + shift, vel + (4 if length >= 2 else -2))
+def sing(clip: Clip, first_bar: int, vel: int, shift: int = 0, legato=F(19, 20)):
+    for k, bar in enumerate(CALL):
+        for pos, dur, name in bar:
+            clip.note(T(first_bar + k) + pos, F(dur) * legato, midi(name) + shift, vel + (8 if pos == 0 else 0))
 
 
-# ---- The drone and the chords ------------------------------------------------------------
-for n in range(1, 41):
-    if 9 <= n <= 32:
-        harmony[n] = RING[(n - 9) % 4]
-    else:
-        harmony[n] = "Dm"
+sing(men, 13, 92)
+sing(men, 17, 98)
+sing(horns, 17, 84)
+# The women's choir is sampled from G4 up, so it holds the chords above the call.
+for n, chord in zip(range(17, 21), (["G4", "C5", "Eb5"], ["Ab4", "Db5", "F5"], ["Ab4", "C5", "F5"], ["Ab4", "Db5", "F5"])):
+    choir.note(T(n), F(BEATS) - F(1, 4), chord, 88)
+horns.cc11 += [(T(17) - F(1, 8), 112)]
 
-for n in range(1, 41):
-    chord = harmony[n]
-    if n <= 8 or n >= 33:
-        # The drone: D and A, the celli held two bars at a time, the basses under them.
-        if n % 2 == 1:
-            soft = 46 if n <= 8 else 50 - 2 * (n - 33)
-            celli.note(T(n), 8 * F(19, 20), ["D3", "A3"], soft)
-            basses.note(T(n), 8 * F(19, 20), "D2", soft - 4)
-    else:
-        loud = 54 if n < 25 else 60
-        celli.note(T(n), 4 * F(19, 20), [FIFTH[chord], CHORD[chord][1]], loud)
-        basses.note(T(n), 4 * F(19, 20), ROOT[chord], loud - 4)
-        if n >= 13:
-            hum.note(T(n), 4 * F(19, 20), CHORD[chord], 44 if n < 25 else 50)
+# ---- The collision ----------------------------------------------------------------------------------------
+# The trombones hammer the call's first bar; the choir holds the grind; the tuba and horns hold D flat over C.
+for n in range(21, 24):
+    for pos, dur, name in CALL[0] if n % 2 else CALL[2]:
+        bones.note(T(n) + pos, F(dur) * F(3, 5), [midi(name), midi(name) + 12], 110)
+    drum.note(T(n), F(1), KICK, 96 + 6 * (n - 21))
+    drum.note(T(n) + 3, F(1), KICK, 88 + 6 * (n - 21))
+tuba.note(T(21), T(24) - T(21) - F(1, 4), "C2", 104)
+horns.note(T(21), T(24) - T(21) - F(1, 4), ["Db3", "F3", "Ab3"], 104)  # under the voices, so the grind is a seventh
+horns.cc11 += [(T(21), 60), (T(24) - F(1, 4), 127), (T(24) - F(1, 8), 20)]
+tuba.cc11 += [(T(21), 60), (T(24) - F(1, 4), 127), (T(24) - F(1, 8), 20)]
+bones.cc11 += [(T(21), 127)]
+men.note(T(21), T(23) - T(21), "Db4", 104)
+men.note(T(23), T(24) - T(23) - F(1, 4), "F4", 108)
+choir.note(T(21), T(23) - T(21), ["Ab4", "Db5", "F5"], 100)
+choir.note(T(23), T(24) - T(23) - F(1, 4), ["Ab4", "C5", "F5"], 104)
+# Bar 23: the timpani beat every beat, faster in the last two.
+for b in range(BEATS):
+    timpani.note(T(23) + b, F(1, 2), "C3", 90 + 3 * b)
+for k in range(4):
+    timpani.note(T(23) + 3 + F(k, 2), F(1, 4), "C3", 100 + 3 * k)
+# Bar 24, beat 1: one stroke from everything, then only the tick.
+for clip, notes in ((bones, ["C3", "Db4"]), (tuba, ["C2"]), (horns, ["C4", "Db4"]), (basses, ["C2"]), (celli, ["C3", "Db3"])):
+    clip.note(T(24), F(1, 2), notes, 112)
+drum.note(T(24), F(2), KICK, 112)
+timpani.note(T(24), F(2), "C3", 112)
+for clip in (tuba, bones, horns):
+    clip.cc11 += [(T(24), 127), (T(24) + F(1, 2), 28)]
 
-# ---- The voices --------------------------------------------------------------------------
-sing(cello, 9, range(0, 16), 0, 70)
-# The upper voices take the first eight bars of the tune an octave up; the cello holds long
-# notes under them, the third of each chord.
-sing(voices, 25, range(0, 8), 12, 56)
-for k, n in enumerate(range(25, 33)):
-    third = {"Dm": "F3", "Bb": "D3", "Gm": "Bb2", "A": "C#3"}[harmony[n]]
-    cello.note(T(n), 4 * F(19, 20), third, 62)
-
-# ---- The heartbeat -----------------------------------------------------------------------
-for n in range(25, 33):
-    frame.note(T(n), F(1, 2), F_HIT, 58 - (n - 25))
-    frame.note(T(n) + 1, F(1, 2), F_HAND, 44 - (n - 25))
-
-# ---- The kalimba: a few single notes, at the start and the end -------------------------------
-for n, beat, name, vel in ((2, 0, "A4", 58), (3, 2, "D5", 54), (4, 1, "F5", 50), (6, 0, "E5", 52), (7, 2, "D5", 48),
-                           (34, 0, "A4", 54), (35, 2, "D5", 50), (37, 1, "F5", 46), (38, 3, "E5", 42), (39, 2, "D5", 40)):
-    kalimba.note(T(n) + beat, F(5, 3), name, vel)
-
-END_BAR = 41
-progression = [harmony[n] for n in range(1, END_BAR)]
-
-# No note is written across the loop seam.
-for clip in (cello, celli, basses, hum, voices, kalimba, frame):
-    clip.events = [(t, min(d, T(END_BAR) - t), ps, v) for t, d, ps, v in clip.events]
+# Nothing rings past the end of the loop.
+for clip in (tick, anvil, basses, celli, timpani, drum, tuba, bones, horns, men, choir):
+    clip.events = [(t, min(d, T(END_BAR) - t), ps, v) for t, d, ps, v in clip.events if t < T(END_BAR)]
+for clip in (tuba, bones, horns):
+    clip.cc11.insert(0, (F(0), 28))
 
 
 def part(pid: str, instrument: str, clip: Clip) -> str:
@@ -182,129 +232,103 @@ def part(pid: str, instrument: str, clip: Clip) -> str:
                       "        clips:", clip.yaml(f"{pid}_all", "          ")])
 
 
-def vcsl(path: str) -> str:
-    return f"instrument_backend: {{kind: sfz, sfz_glob: '**/VCSL-1.2.2-RC/{path}.sfz', settings: {{fold_to_range: false}}}}"
-
-
 def sfz(ref: str) -> str:
     return f"instrument_backend: {{kind: sfz, library_ref: {ref}}}"
 
 
-def tuning(table: dict) -> str:
-    points = ", ".join(f"{k}: {v}" for k, v in sorted(table.items()))
-    return f"tuning_correction: {{mode: curve, interpolation: nearest, max_abs_cents: 40, points: {{{points}}}}}"
+def vcsl(path: str) -> str:
+    return f"instrument_backend: {{kind: sfz, sfz_glob: '**/VCSL-1.2.2-RC/{path}.sfz', settings: {{fold_to_range: false}}}}"
 
 
-#: group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"cello": 0.0, "strings": -2.0, "hum": -6.0, "voices": -3.0, "kalimba": 6.0, "frame": -4.0}
+#: Group gains in dB, set from the section levels that dev/measure_stems.py reads.
+GAIN = {"tick": 10.0, "iron": 18.0, "low_strings": 0.0, "brass": 4.0, "drums": 3.0, "men": 2.0, "choir": 0.0}
+form = "\n".join(
+    f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {e}, density: {d}, loopable: true, role: '{role}'}}"
+    for (name, a, b), e, d, role in zip(FORM, (0.15, 0.45, 0.6, 0.9, 0.2), (0.15, 0.4, 0.55, 0.8, 0.2), (
+        "the ledger, then the iron", "the brass swells and is cut off", "the call, then the call with the horns under held chords",
+        "the call hammered against the chord; the cut", "the tick and the iron, back to the tick")))
 
-PLUCKED = "Idiophones/Plucked Idiophones"
-DRUMS = "Membranophones/Struck Membranophones"
+
+def chain(group: str, hp: int, wet: float, decay: float) -> str:
+    return (f"    {group}:\n      chain:\n        - {{processor: highpass, cutoff_hz: {hp}}}\n"
+            + (f"        - {{processor: reverb, wet: {wet}, decay_seconds: {decay}}}\n" if wet else "")
+            + f"        - {{processor: gain, gain_db: {GAIN[group]}}}")
+
+
 score = f"""schema: ambition.musicir.v3
 id: history_atlantic_no_return
 title: No Return
 description: >-
-  The fort of the Door of No Return in the History dimension: the castle on
-  the Gold Coast where people were held before the ships of the Atlantic
-  slave trade. Quiet and slow, D Aeolian at 56 BPM: a drone of celli and
-  basses, a solo cello that sings a plain lament over D minor, B flat, G
-  minor and A, voices that hum and then take the tune, a slow heartbeat on a
-  frame drum for a few bars, and a few single kalimba notes at the start and
-  the end. It keeps still and leaves room for the words on the walls.
-  Generated by dev/compose_history_atlantic_no_return.py: edit that, not
-  this file.
+  The sober cue of the History dimension, for the Door of No Return, the
+  Congo Free State and Bikini: atrocities run as administration. Not a
+  lament. A ledger tick that never changes, a limping 5/4 iron figure that
+  grinds C against D flat, low brass that swells into D flat over C and is
+  cut off, and a male choir's rising call that the horns join; in
+  the collision everything stops but the tick. C Phrygian, 66 BPM. Generated
+  by dev/compose_history_atlantic_no_return.py: edit that, not this file.
 notes:
-  - 'Form: still 1-8, lament 9-24, voices 25-32, door 33-40; the drone of bar 39-40 hands to bar 1.'
-  - 'Every melody here is original.'
-  - 'Layered for a room: bed (the strings group: celli and basses; the hum), tune (cello, voices), colour (kalimba, frame drum).'
-seed: 1866
+  - 'Form: ledger 1-4, weight 5-12, refusal 13-20, collision 21-24, ledger_again 25-28; the tick runs across the loop.'
+  - 'Every melody here is original. The previous lament is scores/archive/history_atlantic_no_return_v1.music.yaml.'
+  - 'The D flat chords over the C basses are the point; harmony audits will flag them.'
+seed: 1787
 timebase: {{ppq: 960}}
-meter: 4/4
+meter: 5/4
 tempo: {BPM}
-key: D aeolian
+key: C phrygian
 end: {{bar: {END_BAR}, beat: 1}}
 form:
-  - {{id: still, from: {{bar: 1, beat: 1}}, to: {{bar: 9, beat: 1}}, energy: 0.15, density: 0.15, loopable: true, role: 'the drone and a few kalimba notes'}}
-  - {{id: lament, from: {{bar: 9, beat: 1}}, to: {{bar: 25, beat: 1}}, energy: 0.35, density: 0.35, loopable: true, role: 'the solo cello over the hummed chords'}}
-  - {{id: voices, from: {{bar: 25, beat: 1}}, to: {{bar: 33, beat: 1}}, energy: 0.45, density: 0.45, loopable: true, role: 'the voices take the tune; the heartbeat'}}
-  - {{id: door, from: {{bar: 33, beat: 1}}, to: {{bar: {END_BAR}, beat: 1}}, energy: 0.15, density: 0.15, loopable: true, role: 'the drone again and the last kalimba notes'}}
+{form}
 harmony:
   every_bars: 1
   cycle: false
-  progression: [{", ".join(progression)}]
+  progression: [{", ".join(PROG)}]
 instruments:
-  - {{name: cello, group: cello, program: cello, volume: 104, pan: 64, expression: 106, {sfz("strings.cello")}}}
-  - {{name: celli, group: strings, program: string_ensemble_1, volume: 98, pan: 64, expression: 100, {sfz("strings.celli")}}}
-  - {{name: basses, group: strings, program: contrabass, volume: 100, pan: 64, expression: 100, {sfz("strings.basses")}}}
-  - {{name: hum, group: hum, program: choir_aahs, volume: 92, pan: 64, expression: 96, {sfz("vpo.choir_male")}}}
-  - {{name: voices, group: voices, program: choir_aahs, volume: 96, pan: 64, expression: 100, {sfz("vpo.choir")}}}
-  - {{name: kalimba, group: kalimba, program: kalimba, volume: 100, pan: 64, expression: 104, {tuning(KALIMBA_TUNING)}, {vcsl(PLUCKED + "/Kalimba, Kenya")}}}
-  - {{name: frame, group: frame, volume: 100, pan: 64, expression: 100, is_drum: true, {vcsl(DRUMS + "/Frame Drum")}}}
+  - {{name: tick, group: tick, is_drum: true, volume: 100, pan: 70, expression: 100, {vcsl("Idiophones/Struck Idiophones/Woodblock")}}}
+  - {{name: anvil, group: iron, is_drum: true, volume: 96, pan: 54, expression: 100, {vcsl("Idiophones/Struck Idiophones/Anvil")}}}
+  - {{name: basses, group: low_strings, program: contrabass, volume: 108, pan: 64, expression: 108, {sfz("strings.basses")}}}
+  - {{name: celli, group: low_strings, program: cello, volume: 104, pan: 58, expression: 104, {sfz("strings.celli")}}}
+  - {{name: timpani, group: drums, program: timpani, volume: 104, pan: 64, expression: 106, {sfz("orchestra.timpani")}}}
+  - {{name: drum, group: drums, is_drum: true, volume: 108, pan: 64, expression: 108, {sfz("orchestra.bass_drum")}}}
+  - {{name: tuba, group: brass, program: tuba, volume: 104, pan: 66, expression: 127, {sfz("orchestra.tuba_sustain")}}}
+  - {{name: bones, group: brass, program: trombone, volume: 104, pan: 72, expression: 127, {sfz("orchestra.trombones_sustain")}}}
+  - {{name: horns, group: brass, program: french_horn, volume: 104, pan: 56, expression: 127, {sfz("orchestra.horns_sustain")}}}
+  - {{name: men, group: men, program: choir_aahs, volume: 104, pan: 60, expression: 106, {sfz("vpo.choir_male")}}}
+  - {{name: choir, group: choir, program: choir_aahs, volume: 100, pan: 68, expression: 104, {sfz("vpo.choir")}}}
 parts:
-{part("cello_part", "cello", cello)}
-{part("celli_part", "celli", celli)}
+{part("tick_part", "tick", tick)}
+{part("anvil_part", "anvil", anvil)}
 {part("basses_part", "basses", basses)}
-{part("hum_part", "hum", hum)}
-{part("voices_part", "voices", voices)}
-{part("kalimba_part", "kalimba", kalimba)}
-{part("frame_part", "frame", frame)}
+{part("celli_part", "celli", celli)}
+{part("timpani_part", "timpani", timpani)}
+{part("drum_part", "drum", drum)}
+{part("tuba_part", "tuba", tuba)}
+{part("bones_part", "bones", bones)}
+{part("horns_part", "horns", horns)}
+{part("men_part", "men", men)}
+{part("choir_part", "choir", choir)}
 processing:
   groups:
-    cello:
-      chain:
-        - {{processor: highpass, cutoff_hz: 50}}
-        - {{processor: compressor, threshold_db: -26.0, ratio: 2.0, attack_ms: 20.0, release_ms: 160.0, makeup_db: 1.5}}
-        - {{processor: reverb, wet: 0.3, decay_seconds: 3.2}}
-        - {{processor: gain, gain_db: {GAIN["cello"]}}}
-        - {{processor: balance, position: -0.1}}
-    strings:
-      chain:
-        - {{processor: highpass, cutoff_hz: 30}}
-        - {{processor: lowpass, cutoff_hz: 4000}}
-        - {{processor: reverb, wet: 0.3, decay_seconds: 3.4}}
-        - {{processor: gain, gain_db: {GAIN["strings"]}}}
-    hum:
-      chain:
-        - {{processor: highpass, cutoff_hz: 90}}
-        - {{processor: lowpass, cutoff_hz: 5000}}
-        - {{processor: reverb, wet: 0.36, decay_seconds: 3.6}}
-        - {{processor: gain, gain_db: {GAIN["hum"]}}}
-    voices:
-      chain:
-        - {{processor: highpass, cutoff_hz: 150}}
-        - {{processor: lowpass, cutoff_hz: 7000}}
-        - {{processor: reverb, wet: 0.36, decay_seconds: 3.6}}
-        - {{processor: gain, gain_db: {GAIN["voices"]}}}
-        - {{processor: balance, position: 0.1}}
-    kalimba:
-      chain:
-        - {{processor: highpass, cutoff_hz: 150}}
-        - {{processor: reverb, wet: 0.34, decay_seconds: 3.4}}
-        - {{processor: gain, gain_db: {GAIN["kalimba"]}}}
-        - {{processor: balance, position: 0.15}}
-    frame:
-      chain:
-        - {{processor: highpass, cutoff_hz: 40}}
-        - {{processor: reverb, wet: 0.24, decay_seconds: 2.4}}
-        - {{processor: gain, gain_db: {GAIN["frame"]}}}
+{chain("tick", 300, 0.08, 0.6)}
+{chain("iron", 150, 0.22, 1.8)}
+{chain("low_strings", 40, 0.18, 2.0)}
+{chain("brass", 50, 0.2, 2.2)}
+{chain("drums", 30, 0.2, 2.4)}
+{chain("men", 90, 0.22, 2.2)}
+{chain("choir", 120, 0.24, 2.4)}
   master:
     chain:
-      - {{processor: highpass, cutoff_hz: 28}}
-      - {{processor: compressor, threshold_db: -20.0, ratio: 2.0, attack_ms: 20.0, release_ms: 160.0, makeup_db: 1.5, knee_db: 6.0}}
-      - {{processor: stereo_width, amount: 0.12}}
-      # A held, quiet cue has a low crest: normalized to -1.5 dB of peak it measured -15.8
-      # LUFS, louder than the walking cues (-18.6). This room should be the quietest of the
-      # History floor, so its peak sits lower.
-      - {{processor: limiter, target_peak_db: -6.5, drive: 0.9, normalize: true}}
+      - {{processor: highpass, cutoff_hz: 30}}
+      - {{processor: compressor, threshold_db: -18.0, ratio: 2.0, attack_ms: 15.0, release_ms: 160.0, makeup_db: 1.0, knee_db: 6.0}}
+      - {{processor: limiter, target_peak_db: -3.0, drive: 0.9, normalize: true}}
   adaptive_sections:
     mode: composition_master
 playback:
   layers:
-    bed: [strings, hum]
-    tune: [cello, voices]
-    colour: [kalimba, frame]
+    ledger: [tick, iron]
+    weight: [low_strings, brass, drums]
+    refusal: [men, choir]
   sections:
-    - {{id: song, form: [still, lament, voices, door], loop: true}}
+    - {{id: song, form: [ledger, weight, refusal, collision, ledger_again], loop: true}}
 """
 OUT.write_text(score)
-print(f"wrote {OUT}: {END_BAR - 1} bars, about {(END_BAR - 1) * 4 * 60 / BPM:.0f} s")
+print(f"wrote {OUT}: {END_BAR - 1} bars of 5/4, about {(END_BAR - 1) * BEATS * 60 / BPM:.0f} s")
