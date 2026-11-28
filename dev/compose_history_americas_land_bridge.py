@@ -3,42 +3,25 @@ Writes its MusicIR v3 score:
 
     python3 dev/compose_history_americas_land_bridge.py scores/active/history_americas_land_bridge.music.yaml
 
-Jon, 2026-11-03: "I also think we will want new music for different
-locations in the history dimension." Each region floor of the History grid
-gets its own cue; this one plays on every room of the Americas floor, from
-Beringia (the land bridge from Asia, 20,000 years ago: ice, mammoths and
-sabre-tooth cats) east to First Maize (Mesoamerica, where people made maize
-from teosinte). It is exploration music under dialogue and light fighting.
+It plays in the rooms of the ancient Americas, from Beringia to First Maize,
+the Olmec, the Maya, the Taino islands, the Andes, Caral and Amazonia. The
+cue is chicha: the Andean cumbia of Peru, named for the maize beer the Andes
+have brewed for thousands of years, so the room where people first made
+maize plays the music named after what they made of it. Twangy guitars in
+parallel thirds carry a hook that steps down a chord at a time, an organ
+chops the offbeats, a guiro scrapes and the bass rolls on one and three.
+The clay ocarina of the first version stays as the place's own voice: it
+answers the guitars and has the second tune. Every melody is original.
 
-The sound starts cold and wide and grows warm. Clay vessel flutes are among
-the oldest instruments of the Americas, so a clay ocarina has the tune and a
-small ocarina sings above it. A two-tone slit drum (in the role of the
-teponaztli), a frame drum and a shaker keep the walk; wine glasses, mark
-trees and an ocean drum are the ice and the wind; low strings and a low
-choir are the cold.
-
-A minor at 88 BPM, 4/4, and A major (with the Mixolydian G) for the maize:
-  - THE CROSSING THEME: long notes that climb a fourth and fall back, like a
-    walk into the wind: E D | E G A | G E D | E.
-  - THE MAIZE THEME: a short dance figure that grows each time it returns:
-    A C# E F# E C#.
-
-Form, 64 bars, about 2:55. The file loops as a whole: bar 65 is bar 1.
-  ice_wind     1-8    wind, glasses, an open fifth in the basses; the
-                      ocarina calls from far off; a walking heartbeat.
-  crossing     9-16   the crossing theme on the ocarina, Am G Em Am F G Am.
-  mammoth      17-24  heavy steps in the low strings and drums, a stern
-                      variant of the theme over Dm Am Dm E; a cat hisses.
-  thaw         25-32  the ice melts: C G D A F C G A; the small ocarina
-                      flickers; the theme's tail turns to A major.
-  first_maize  33-40  the maize theme over A G D A; the slit drum and the
-                      shaker dance.
-  teosinte     41-48  the small ocarina grows a seed of two notes into a
-                      phrase; wordless voices swell under it.
-  harvest      49-56  the crossing theme in A major, an octave up on the
-                      small ocarina; the ocarina holds a counter-line.
-  return       57-64  the maize figure in minor and slow; the wind comes
-                      back; E major leads to A minor at bar 1.
+100 BPM, 4/4, straight eighths. A minor, with a C major second tune.
+48 bars, about 1:55. The groove never stops, so the loop has no seam: bar
+48's E7 turns around to bar 1's A minor as every eight-bar A phrase does.
+  hook       1-8    the hook on the guitars in thirds
+  answer     9-16   the hook again; the ocarina sings a falling line over it
+  maize     17-24   the C major tune on the ocarina; the guitars chop
+  huayno    25-32   the break: sixteenth-note runs in thirds, the drums busier
+  hook2     33-40   the hook with the ocarina doubling it
+  maize2    41-48   the C major tune on the guitars; E7 back to bar 1
 """
 
 from __future__ import annotations
@@ -48,12 +31,17 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
-BPM = 88
+BPM = 100
 OUT = Path(sys.argv[1])
-rng = random.Random(20000)  # years since the crossing
+rng = random.Random(7000)  # roughly how many years ago maize was domesticated
 
-NOTE = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8,
-        "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11}
+NOTE = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9, "Bb": 10, "B": 11}
+#: General MIDI drum notes, as the Muldjord kit maps them.
+KICK, SIDE, HAT, OPEN_HAT, CRASH = 36, 37, 42, 46, 49
+#: VCSL Guiro: a fast scrape, a short hit, a medium scrape.
+GUIRO_HIT, GUIRO_MED = 61, 62
+#: VCSL Conga: conga muted/open, quinto muted/open, tumba muted/open.
+CONGA_M, CONGA_O, QUINTO_M, QUINTO_O, TUMBA_M, TUMBA_O = 60, 61, 62, 63, 64, 65
 
 
 def midi(name: str) -> int:
@@ -68,12 +56,10 @@ def frac(beats) -> str:
 
 
 class Clip:
-    def __init__(self, drift: float = 0.0, vel_jitter: int = 0, lo: int = 0, hi: int = 127):
+    def __init__(self, drift: float = 0.0, vel_jitter: int = 0):
         self.events: list[tuple] = []
         self.drift = drift
         self.vel_jitter = vel_jitter
-        #: the playable keys of the sample; a note outside them is a script error
-        self.lo, self.hi = lo, hi
 
     def note(self, at, dur, pitches, vel):
         at = F(at).limit_denominator(960)
@@ -83,11 +69,7 @@ class Clip:
         vel = max(1, min(127, int(vel + (rng.randint(-self.vel_jitter, self.vel_jitter) if self.vel_jitter else 0))))
         if isinstance(pitches, (int, str)):
             pitches = [pitches]
-        keys = [p if isinstance(p, int) else midi(p) for p in pitches]
-        for k in keys:
-            if not self.lo <= k <= self.hi:
-                raise ValueError(f"key {k} at beat {float(at)} is outside {self.lo}-{self.hi}")
-        self.events.append((at, F(dur).limit_denominator(960), keys, vel))
+        self.events.append((at, F(dur), [p if isinstance(p, int) else midi(p) for p in pitches], vel))
 
     def yaml(self, clip_id: str, indent: str) -> str:
         lines = [f"{indent}- id: {clip_id}", f"{indent}  at: {{bar: 1, beat: 1}}", f"{indent}  events:"]
@@ -97,351 +79,202 @@ class Clip:
         return "\n".join(lines)
 
 
-def T(n: int) -> float:
+def T(n: int) -> F:
     """The first beat of bar n, in beats."""
-    return (n - 1) * 4.0
+    return F((n - 1) * 4)
 
 
-# Each clip carries the playable key span of its sample, so a note out of range fails here.
-ocarina = Clip(0.006, 3, 69, 86)        # VCSL Ocarina, Typical - Sus: A4-D6
-ocarina_small = Clip(0.006, 3, 81, 97)  # VCSL Ocarina, Small - Sustain: A5-C#7
-glasses = Clip(0.004, 2, 74, 87)        # VCSL Wine Glasses - Slow: D5-D#6
-chimes = Clip(0.0, 0, 60, 65)           # VCSL Mark Trees: six gestures
-wind = Clip(0.0, 0, 60, 62)             # VCSL Ocean Drum: three long sustains
-celli = Clip(0.006, 3, 36, 73)
-basses = Clip(0.006, 3, 24, 60)
-choir_m = Clip(0.008, 2, 43, 66)
-choir_f = Clip(0.008, 2, 67, 84)
-slit = Clip(0.008, 4, 60, 61)           # VCSL Slit Drum: 60 the high tongue, 61 the low tongue
-frame = Clip(0.008, 4, 60, 65)          # VCSL Frame Drum
-shaker = Clip(0.006, 4, 60, 67)         # VCSL Shaker, Small
-harmony: dict[int, str] = {}
+FORM = [("hook", 1, 9), ("answer", 9, 17), ("maize", 17, 25), ("huayno", 25, 33), ("hook2", 33, 41), ("maize2", 41, 49)]
+END_BAR = 49
+SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
 
-# Unpitched trigger keys.
-SLIT_HI, SLIT_LO = 60, 61
-FR_LOW_HAND, FR_LOW_HIT, FR_LOW_MUTE, FR_SMALL_HAND, FR_SMALL_HIT, FR_SMALL_MUTE = 60, 61, 62, 63, 64, 65
-SH_SLAP, SH_DOUBLE_DOWN, SH_DOUBLE_UP, SH_HIGH_UP, SH_LOW_DOWN, SH_LOW_UP = 61, 62, 63, 65, 66, 67
-CH_ASC, CH_DESC, CH_FAST_ASC, CH_RANDOM, CH_SLOW_ASC, CH_SLOW_DESC = 60, 61, 62, 63, 64, 65
-WIND_1, WIND_2, WIND_3 = 60, 61, 62
-
-# ---- Harmony ------------------------------------------------------------------------------
-#: chord -> (bass root in the basses' octave, celli voicing, low choir voicing)
-CHORD = {
-    "Am": ("A1", ["A2", "E3"], ["A2", "E3", "C4"]),
-    "G": ("G1", ["G2", "D3"], ["G2", "D3", "B3"]),
-    "Em": ("E1", ["E2", "B2"], ["B2", "E3", "G3"]),
-    "F": ("F1", ["F2", "C3"], ["A2", "C3", "F3"]),
-    "Fmaj7": ("F1", ["F2", "C3"], ["A2", "E3", "C4"]),
-    "Dm": ("D2", ["D2", "A2"], ["A2", "D3", "F3"]),
-    "E": ("E1", ["E2", "B2"], ["B2", "E3", "G#3"]),
-    "Esus4": ("E1", ["E2", "B2"], ["B2", "E3", "A3"]),
-    "C": ("C2", ["C2", "G2"], ["G2", "C3", "E3"]),
-    "D": ("D2", ["D2", "A2"], ["A2", "D3", "F#3"]),
-    "A": ("A1", ["A2", "E3"], ["A2", "E3", "C#4"]),
-    "Asus4": ("A1", ["A2", "E3"], ["A2", "D3", "E3"]),
-    "F#m": ("F#1", ["F#2", "C#3"], ["A2", "C#3", "F#3"]),
-}
-#: the third of each chord, for the warm sections where the celli add it
-THIRD = {"Am": "C3", "G": "B2", "Em": "G2", "F": "A2", "Fmaj7": "A2", "Dm": "F3", "E": "G#2", "Esus4": "A2",
-         "C": "E3", "D": "F#3", "A": "C#3", "Asus4": "D3", "F#m": "A2"}
+A_PROG = ["Am", "Am", "G", "G", "F", "F", "E7", "E7"]
+B_PROG = ["C", "G", "Am", "Em", "F", "C", "Dm", "E7"]
+PROG = A_PROG * 2 + B_PROG + A_PROG * 2 + B_PROG
+assert len(PROG) == END_BAR - 1
+CHORD = {"Am": ["A", "C", "E"], "G": ["G", "B", "D"], "F": ["F", "A", "C"], "E7": ["E", "G#", "B", "D"],
+         "C": ["C", "E", "G"], "Em": ["E", "G", "B"], "Dm": ["D", "F", "A"]}
 
 
-def low_bed(n: int, chord: str, bass_vel: int, cello_vel: int, warm=False, dur=3.92):
-    """One bar of the low strings: the basses on the root, the celli on an open fifth (and the third when warm)."""
-    harmony[n] = chord
-    root, fifth, _ = CHORD[chord]
-    basses.note(T(n), dur, root, bass_vel)
-    celli.note(T(n), dur, fifth + ([THIRD[chord]] if warm else []), cello_vel)
+def diatonic(note: str, steps: int, chord: str) -> int:
+    """`note` moved `steps` scale steps in A minor; on an E7 bar the G becomes G#."""
+    name, octave = note[:-1].replace("#", ""), int(note[-1])
+    # Letters C..B form an octave in MIDI naming, so count steps on a C-based line.
+    c_line = ["C", "D", "E", "F", "G", "A", "B"]
+    step = octave * 7 + c_line.index(name) + steps
+    letter, octv = c_line[step % 7], step // 7
+    pitch = midi(f"{letter}{octv}")
+    if letter == "G" and chord == "E7":
+        pitch += 1
+    return pitch
 
 
-def hum(n: int, chord: str, vel: int, bars: int = 1):
-    choir_m.note(T(n), 4 * bars - 0.1, CHORD[chord][2], vel)
+def harmony_below(pitch: int, chord: str, dur) -> int:
+    """The second guitar's note under `pitch`: the diatonic third, except that under a held
+    note (half a beat or more) a third outside the chord gives way to the nearest chord tone
+    at least a minor third down, so it never rubs against the organ's chord."""
+    third = third_below(pitch, chord)
+    tones = {NOTE[name] for name in CHORD[chord]}
+    if F(dur) < F(1, 2) or third % 12 in tones:
+        return third
+    candidate = pitch - 3
+    while candidate % 12 not in tones:
+        candidate -= 1
+    return candidate
 
 
-def sing(clip: Clip, n0: int, phrase, vel=92, octave=0):
-    """A phrase, one list of (beat, duration, note) per bar."""
-    for k, notes in enumerate(phrase):
-        for at, dur, name in notes:
-            long = dur >= 1.5
-            clip.note(T(n0 + k) + at, dur * (0.97 if long else 0.9), midi(name) + 12 * octave, vel + (4 if long else 0))
+def third_below(pitch: int, chord: str) -> int:
+    """The diatonic third under `pitch` (A minor; G# on an E7 bar)."""
+    names = {v: k for k, v in NOTE.items() if len(k) == 1}
+    pc = pitch % 12
+    if pc == 8:  # G#
+        pc = 7
+    name = names[pc]
+    return diatonic(f"{name}{pitch // 12 - 1}", -2, chord)
 
 
-# ---- Percussion ---------------------------------------------------------------------------
-def heartbeat(n: int, vel=58):
-    """The walk: a soft low hit on one and three (the open hand, key 60, is near silent)."""
-    frame.note(T(n), 0.5, FR_LOW_HIT, vel)
-    frame.note(T(n) + 2, 0.5, FR_LOW_MUTE, vel - 6)
-
-
-def walking(n: int, vel=70):
-    frame.note(T(n), 0.5, FR_LOW_HIT, vel)
-    frame.note(T(n) + 1, 0.3, FR_SMALL_MUTE, vel - 26)
-    frame.note(T(n) + 2, 0.5, FR_LOW_MUTE, vel - 8)
-    frame.note(T(n) + 3.5, 0.3, FR_SMALL_MUTE, vel - 30)
-
-
-def stomp(n: int, vel=92):
-    """The mammoth: two heavy steps and a light pickup."""
-    frame.note(T(n), 0.8, FR_LOW_HIT, vel)
-    frame.note(T(n) + 2, 0.8, FR_LOW_HIT, vel - 8)
-    slit.note(T(n), 0.8, SLIT_LO, vel - 14)
-    slit.note(T(n) + 3.5, 0.4, SLIT_HI, vel - 30)
-
-
-def teponaztli(n: int, vel=80, full=True):
-    """The two-tone slit drum dance: high, low low, high low (and a pickup in full bars)."""
-    t = T(n)
-    slit.note(t, 0.4, SLIT_HI, vel)
-    if full:
-        slit.note(t + 1, 0.4, SLIT_LO, vel - 10)
-    slit.note(t + 1.5, 0.4, SLIT_LO, vel - 18)
-    slit.note(t + 2.5, 0.4, SLIT_HI, vel - 6)
-    slit.note(t + 3, 0.4, SLIT_LO, vel - 12)
-    if full and n % 4 == 0:
-        slit.note(t + 3.5, 0.3, SLIT_HI, vel - 20)
-
-
-def rattle(n: int, vel=56):
-    """Eighth notes on the shaker, low shakes, down on the beat and up off it."""
-    for i in range(8):
-        shaker.note(T(n) + 0.5 * i, 0.45, SH_LOW_DOWN if i % 2 == 0 else SH_LOW_UP, vel + (8 if i % 4 == 0 else 0))
-
-
-# ---- Melodies (beat in bar, duration, note) -------------------------------------------------
-CALL = [  # ice_wind 5-8: the ocarina calls from far off
-    [(1.0, 2.0, "E5"), (3.0, 1.0, "A5")],
-    [(0.0, 2.0, "G5"), (2.0, 1.5, "D5")],
-    [(0.0, 3.0, "E5")],
-    [],
+# ---- The tunes ------------------------------------------------------------------------------------------
+#: The hook over A_PROG, in (beat, length, note): a two-bar figure that steps down a chord at a time.
+HOOK = [
+    [(0, 0.5, "E5"), (0.5, 0.5, "A5"), (1, 0.5, "G5"), (1.5, 0.5, "E5"), (2, 1, "D5"), (3, 0.5, "E5"), (3.5, 0.5, "G5")],
+    [(0, 1.5, "A5"), (1.5, 0.5, "G5"), (2, 0.5, "E5"), (2.5, 0.5, "D5"), (3, 1, "C5")],
+    [(0, 0.5, "D5"), (0.5, 0.5, "G5"), (1, 0.5, "F5"), (1.5, 0.5, "D5"), (2, 1, "B4"), (3, 0.5, "D5"), (3.5, 0.5, "F5")],
+    [(0, 1.5, "G5"), (1.5, 0.5, "F5"), (2, 0.5, "D5"), (2.5, 0.5, "B4"), (3, 1, "G4")],
+    [(0, 0.5, "C5"), (0.5, 0.5, "F5"), (1, 0.5, "E5"), (1.5, 0.5, "C5"), (2, 1, "A4"), (3, 0.5, "C5"), (3.5, 0.5, "E5")],
+    [(0, 1, "F5"), (1, 0.5, "E5"), (1.5, 0.5, "D5"), (2, 0.5, "C5"), (2.5, 0.5, "A4"), (3, 1, "C5")],
+    [(0, 0.5, "B4"), (0.5, 0.5, "E5"), (1, 0.5, "G#5"), (1.5, 0.5, "B5"), (2, 1, "A5"), (3, 0.5, "G#5"), (3.5, 0.5, "F5")],
+    [(0, 1, "E5"), (1, 0.5, "D5"), (1.5, 0.5, "B4"), (2, 0.5, "G#4"), (2.5, 0.5, "B4"), (3, 1, "D5")],
 ]
-CROSSING = [  # over Am G Em Am | F G Am Am
-    [(0.0, 3.0, "E5"), (3.0, 1.0, "D5")],
-    [(0.0, 1.0, "E5"), (1.0, 1.0, "G5"), (2.0, 2.0, "A5")],
-    [(0.0, 1.5, "G5"), (1.5, 0.5, "E5"), (2.0, 2.0, "D5")],
-    [(0.0, 3.5, "E5")],
-    [(0.0, 2.0, "C5"), (2.0, 1.0, "D5"), (3.0, 1.0, "E5")],
-    [(0.0, 3.0, "B4"), (3.0, 1.0, "D5")],
-    [(0.0, 1.0, "C5"), (1.0, 1.0, "B4"), (2.0, 2.0, "A4")],
-    [(0.0, 3.0, "A4")],
+#: The ocarina's falling line over the second hook: long notes, a step down each bar pair.
+ANSWER = [
+    [(0, 4, "C6")], [(0, 2, "B5"), (2, 2, "A5")], [(0, 4, "B5")], [(0, 2, "A5"), (2, 2, "G5")],
+    [(0, 4, "A5")], [(0, 2, "G5"), (2, 2, "F5")], [(0, 2, "B5"), (2, 2, "D6")], [(0, 4, "B5")],
 ]
-STERN = [  # mammoth, over Dm Am Dm E | Dm Am F E
-    [(0.0, 1.5, "A4"), (1.5, 0.5, "C5"), (2.0, 2.0, "D5")],
-    [(0.0, 1.0, "E5"), (1.0, 1.0, "C5"), (2.0, 2.0, "A4")],
-    [(0.0, 1.5, "A4"), (1.5, 0.5, "C5"), (2.0, 1.0, "D5"), (3.0, 1.0, "F5")],
-    [(0.0, 3.5, "E5")],
-    [(0.0, 1.0, "F5"), (1.0, 1.0, "E5"), (2.0, 2.0, "D5")],
-    [(0.0, 1.0, "C5"), (1.0, 1.0, "E5"), (2.0, 2.0, "A5")],
-    [(0.0, 1.5, "G5"), (1.5, 0.5, "F5"), (2.0, 2.0, "C5")],
-    [(0.0, 3.0, "B4")],
+#: The maize tune over B_PROG, inside the ocarina's sampled range (A4-D6).
+MAIZE = [
+    [(0, 1, "E5"), (1, 1, "G5"), (2, 1.5, "C6"), (3.5, 0.5, "B5")],
+    [(0, 1.5, "D6"), (1.5, 0.5, "B5"), (2, 2, "G5")],
+    [(0, 1, "A5"), (1, 1, "C6"), (2, 1.5, "E5"), (3.5, 0.5, "G5")],
+    [(0, 1.5, "B5"), (1.5, 0.5, "G5"), (2, 2, "E5")],
+    [(0, 1, "F5"), (1, 1, "A5"), (2, 1.5, "C6"), (3.5, 0.5, "D6")],
+    [(0, 1.5, "C6"), (1.5, 0.5, "B5"), (2, 2, "G5")],
+    [(0, 1, "D6"), (1, 0.5, "C6"), (1.5, 0.5, "A5"), (2, 1, "F5"), (3, 1, "A5")],
+    [(0, 2, "B5"), (2, 1, "G#5"), (3, 1, "E5")],
 ]
-FLICKER = [  # thaw 25-28, the small ocarina over C G D Asus4
-    [(1.0, 1.0, "E6"), (2.0, 2.0, "G6")],
-    [(0.0, 3.0, "D6")],
-    [(0.0, 1.0, "F#6"), (1.0, 1.0, "E6"), (2.0, 2.0, "D6")],
-    [(0.0, 3.0, "E6")],
-]
-THAW_TAIL = [  # thaw 29-32, over F C G A: the crossing theme's tail, ending on the major third
-    [(0.0, 2.0, "C5"), (2.0, 1.0, "D5"), (3.0, 1.0, "E5")],
-    [(0.0, 3.0, "G5"), (3.0, 1.0, "E5")],
-    [(0.0, 1.0, "D5"), (1.0, 1.0, "B4"), (2.0, 2.0, "D5")],
-    [(0.0, 3.5, "C#5")],
-]
-MAIZE = [  # over A G D A | F#m G E A
-    [(0.0, 0.5, "A4"), (0.5, 0.5, "C#5"), (1.0, 1.0, "E5"), (2.0, 0.5, "F#5"), (2.5, 0.5, "E5"), (3.0, 1.0, "C#5")],
-    [(0.0, 0.5, "B4"), (0.5, 0.5, "D5"), (1.0, 1.5, "G5"), (2.5, 0.5, "F#5"), (3.0, 1.0, "D5")],
-    [(0.0, 0.5, "F#5"), (0.5, 0.5, "E5"), (1.0, 0.5, "D5"), (1.5, 0.5, "E5"), (2.0, 1.0, "F#5"), (3.0, 1.0, "A5")],
-    [(0.0, 3.0, "E5")],
-    [(0.0, 0.5, "A4"), (0.5, 0.5, "C#5"), (1.0, 0.5, "E5"), (1.5, 0.5, "F#5"), (2.0, 1.0, "A5"), (3.0, 1.0, "F#5")],
-    [(0.0, 0.5, "G5"), (0.5, 0.5, "F#5"), (1.0, 1.0, "D5"), (2.0, 0.5, "E5"), (2.5, 0.5, "F#5"), (3.0, 1.0, "G5")],
-    [(0.0, 1.5, "B5"), (1.5, 0.5, "A5"), (2.0, 1.0, "G#5"), (3.0, 1.0, "B5")],
-    [(0.0, 3.0, "A5")],
-]
-SEED = [  # teosinte, the small ocarina over D A E F#m | D A G E: two notes grow into a phrase
-    [(0.0, 1.0, "A5"), (1.0, 2.5, "D6")],
-    [(0.0, 1.0, "A5"), (1.0, 1.0, "B5"), (2.0, 1.5, "E6")],
-    [(0.0, 1.0, "B5"), (1.0, 0.5, "C#6"), (1.5, 0.5, "D6"), (2.0, 1.5, "E6")],
-    [(0.0, 1.0, "A5"), (1.0, 0.5, "B5"), (1.5, 0.5, "C#6"), (2.0, 1.0, "E6"), (3.0, 1.0, "F#6")],
-    [(0.0, 3.0, "F#6"), (3.0, 1.0, "E6")],
-    [(0.0, 1.0, "C#6"), (1.0, 1.0, "E6"), (2.0, 2.0, "A6")],
-    [(0.0, 1.5, "G6"), (1.5, 0.5, "F#6"), (2.0, 1.0, "D6"), (3.0, 1.0, "B5")],
-    [(0.0, 3.0, "B5")],
-]
-HARVEST = [  # the crossing theme in A major, an octave up, over A G D A | F#m E A A
-    [(0.0, 3.0, "E6"), (3.0, 1.0, "D6")],
-    [(0.0, 1.0, "E6"), (1.0, 1.0, "G6"), (2.0, 2.0, "A6")],
-    [(0.0, 1.5, "G6"), (1.5, 0.5, "E6"), (2.0, 2.0, "D6")],
-    [(0.0, 3.5, "E6")],
-    [(0.0, 2.0, "C#6"), (2.0, 1.0, "D6"), (3.0, 1.0, "E6")],
-    [(0.0, 3.0, "B5"), (3.0, 1.0, "D6")],
-    [(0.0, 1.0, "C#6"), (1.0, 1.0, "B5"), (2.0, 2.0, "A5")],
-    [(0.0, 3.0, "A5")],
-]
-COUNTER = [  # harvest: the ocarina holds a slow line under the small ocarina
-    [(0.0, 3.0, "C#5"), (3.0, 1.0, "E5")],
-    [(0.0, 4.0, "B4")],
-    [(0.0, 2.0, "A4"), (2.0, 2.0, "F#5")],
-    [(0.0, 2.0, "E5"), (2.0, 2.0, "C#5")],
-    [(0.0, 4.0, "F#5")],
-    [(0.0, 2.0, "E5"), (2.0, 2.0, "B4")],
-    [(0.0, 2.0, "E5"), (2.0, 2.0, "C#5")],
-    [(0.0, 3.0, "A4")],
-]
-MEMORY = [  # return, over F G Am Am | F G Esus4 E: the maize figure in minor, slow
-    [(0.0, 1.0, "A4"), (1.0, 1.0, "C5"), (2.0, 1.0, "E5"), (3.0, 1.0, "F5")],
-    [(0.0, 3.0, "D5")],
-    [(0.0, 1.0, "E5"), (1.0, 1.0, "C5"), (2.0, 2.0, "A4")],
-    [],
-    [(1.0, 3.0, "C5")],
-    [(0.0, 2.0, "D5"), (2.0, 2.0, "B4")],
-    [(0.0, 3.0, "A4")],
-    [],
+#: The huayno run: two bars on A minor, then the same a step lower for each chord.
+RUN = [
+    [(0, 0.25, "A5"), (0.25, 0.25, "G5"), (0.5, 0.25, "E5"), (0.75, 0.25, "D5"), (1, 0.25, "E5"), (1.25, 0.25, "D5"),
+     (1.5, 0.25, "C5"), (1.75, 0.25, "A4"), (2, 0.25, "C5"), (2.25, 0.25, "D5"), (2.5, 0.25, "E5"), (2.75, 0.25, "G5"), (3, 1, "A5")],
+    [(0, 0.5, "E5"), (0.5, 0.5, "E5"), (1, 0.5, "A5"), (1.5, 0.5, "G5"), (2, 2, "E5")],
 ]
 
-# ---- ice_wind, 1-8 --------------------------------------------------------------------------
-ICE = ["Am", "Am", "Am", "Am", "Am", "G", "Em", "Am"]
-for k, chord in enumerate(ICE):
-    n = 1 + k
-    low_bed(n, chord, 54 + 2 * k, 46 + 2 * k)
-    if n >= 5:
-        heartbeat(n, 50 + 2 * (n - 5))
-hum(3, "Am", 48, bars=2)
-for n in range(5, 9):
-    hum(n, ICE[n - 1], 54)
-wind.note(T(1), 15.5, WIND_1, 70)
-wind.note(T(5), 15.5, WIND_3, 62)
-chimes.note(T(1) + 1, 7.0, CH_RANDOM, 58)
-chimes.note(T(5), 5.0, CH_SLOW_DESC, 52)
-glasses.note(T(2), 7.5, "A5", 48)
-glasses.note(T(4), 3.5, "E5", 44)
-glasses.note(T(6), 3.8, "D5", 44)
-glasses.note(T(7), 3.8, "E5", 46)
-sing(ocarina, 5, CALL, vel=78)
+lead = Clip(0.003, 4)       # green twang guitar
+second = Clip(0.004, 4)     # black twang guitar, a third under
+ocarina = Clip(0.006, 4)
+organ = Clip(0.002, 3)
+bass = Clip(0.003, 3)
+kit = Clip(0.003, 5)
+guiro = Clip(0.002, 4)
+congas = Clip(0.004, 5)
 
-# ---- crossing, 9-16 -------------------------------------------------------------------------
-CROSS_CH = ["Am", "G", "Em", "Am", "F", "G", "Am", "Am"]
-for k, chord in enumerate(CROSS_CH):
-    n = 9 + k
-    low_bed(n, chord, 66, 58)
-    walking(n, 70)
-    if k >= 4:
-        hum(n, chord, 52)
-    if k % 2 == 1:
-        shaker.note(T(n) + 3, 0.8, SH_DOUBLE_DOWN, 46)
-sing(ocarina, 9, CROSSING, vel=94)
-glasses.note(T(9), 7.5, "E5", 42)
-glasses.note(T(13), 3.8, "A5", 42)
-chimes.note(T(12) + 2, 4.0, CH_SLOW_ASC, 46)
 
-# ---- mammoth, 17-24 -------------------------------------------------------------------------
-MAMMOTH_CH = ["Dm", "Am", "Dm", "E", "Dm", "Am", "F", "E"]
-for k, chord in enumerate(MAMMOTH_CH):
-    n = 17 + k
-    harmony[n] = chord
-    root, fifth, _ = CHORD[chord]
-    for at, v in ((0, 84), (2, 76)):  # two heavy steps a bar
-        basses.note(T(n) + at, 1.7, [midi(root), midi(root) + 12], v)
-        celli.note(T(n) + at, 1.7, fifth, v - 6)
-    stomp(n, 92 if k % 4 == 0 else 86)
-    hum(n, chord, 60)
-for n in (20, 24):  # the sabre-tooth cat hisses, once in each half
-    shaker.note(T(n) + 3.0, 0.9, SH_HIGH_UP, 38)
-sing(ocarina, 17, STERN, vel=96)
+def play(tune, first_bar: int, vel: int, *, clip=None, thirds=True, shift=0, legato=F(9, 10)):
+    """Play `tune` from `first_bar` on `clip` (the lead by default), with the second guitar a third under."""
+    clip = clip or lead
+    for k, bar in enumerate(tune):
+        chord = PROG[first_bar + k - 1]
+        for pos, dur, name in bar:
+            p = midi(name) + shift
+            at = T(first_bar + k) + F(pos)
+            clip.note(at, F(dur) * legato, p, vel + (6 if pos == 0 else 0))
+            if thirds:
+                second.note(at, F(dur) * legato, harmony_below(p, chord, dur), vel - 6)
 
-# ---- thaw, 25-32 --------------------------------------------------------------------------
-THAW_CH = ["C", "G", "D", "Asus4", "F", "C", "G", "A"]
-GLASS = {"C": ["E5", "G5"], "G": ["D5", "G5"], "D": ["D5", "A5"], "Asus4": ["D5", "A5"], "F": ["F5", "A5"],
-         "A": ["E5", "A5"]}
-for k, chord in enumerate(THAW_CH):
-    n = 25 + k
-    low_bed(n, chord, 60, 54, warm=True)
-    heartbeat(n, 54)
-    if k < 4:
-        glasses.note(T(n), 3.8, GLASS[chord], 46)
-    else:
-        hum(n, chord, 50)
-    if k >= 4:
-        rattle(n, 40 + 3 * (k - 4))
-chimes.note(T(25), 5.0, CH_SLOW_ASC, 50)
-chimes.note(T(29) + 2, 4.0, CH_DESC, 44)
-sing(ocarina_small, 25, FLICKER, vel=80)
-sing(ocarina, 29, THAW_TAIL, vel=90)
 
-# ---- first_maize, 33-40 ---------------------------------------------------------------------
-MAIZE_CH = ["A", "G", "D", "A", "F#m", "G", "E", "A"]
-for k, chord in enumerate(MAIZE_CH):
-    n = 33 + k
-    harmony[n] = chord
-    root, fifth, _ = CHORD[chord]
-    basses.note(T(n), 1.9, root, 74)
-    basses.note(T(n) + 2, 1.9, midi(root) + 7, 66)
-    celli.note(T(n), 3.92, fifth + [THIRD[chord]], 58)
-    teponaztli(n, 82)
-    rattle(n, 56)
-    frame.note(T(n), 0.5, FR_LOW_HIT, 66)
-    frame.note(T(n) + 2, 0.4, FR_SMALL_HIT, 52)
-    if k >= 4:
-        hum(n, chord, 52)
-sing(ocarina, 33, MAIZE, vel=96)
+play(HOOK, 1, 90)
+play(HOOK, 9, 90)
+play(ANSWER, 9, 84, clip=ocarina, thirds=False, legato=F(19, 20))
+play(MAIZE, 17, 92, clip=ocarina, thirds=False)
+play(HOOK, 33, 94)
+# The ocarina doubles the hook; its two notes under A4, the bottom of its samples, go up an octave.
+for k, bar in enumerate(HOOK):
+    for pos, dur, name in bar:
+        p = midi(name) + (12 if midi(name) < midi("A4") else 0)
+        ocarina.note(T(33 + k) + F(pos), F(dur) * F(9, 10), p, 84)
+play(MAIZE, 41, 100, shift=-12)  # an octave under the ocarina, so a little harder
+# The huayno break: the run in thirds, a step lower for each chord pair.
+for pair, steps in zip(range(4), (0, -1, -2, -3)):
+    for k, bar in enumerate(RUN):
+        n = 25 + 2 * pair + k
+        chord = PROG[n - 1]
+        for pos, dur, name in bar:
+            p = diatonic(name, steps, chord)
+            lead.note(T(n) + F(pos), F(dur) * F(9, 10), p, 92 + (6 if pos % 1 == 0 else 0))
+            second.note(T(n) + F(pos), F(dur) * F(9, 10), third_below(p, chord), 86)
 
-# ---- teosinte, 41-48 ------------------------------------------------------------------------
-TEO_CH = ["D", "A", "E", "F#m", "D", "A", "G", "E"]
-SWELL = {"D": ["A4", "D5", "F#5"], "A": ["A4", "C#5", "E5"], "E": ["G#4", "B4", "E5"], "F#m": ["A4", "C#5", "F#5"],
-         "G": ["G4", "B4", "D5"]}
-for k, chord in enumerate(TEO_CH):
-    n = 41 + k
-    harmony[n] = chord
-    root, fifth, _ = CHORD[chord]
-    basses.note(T(n), 3.92, root, 66)
-    celli.note(T(n), 3.92, fifth, 54)
-    choir_f.note(T(n), 3.9, SWELL[chord], 54 + (6 if k in (3, 5) else 0))
-    teponaztli(n, 70, full=False)
-    rattle(n, 48)
-    frame.note(T(n), 0.5, FR_LOW_MUTE, 58)
-sing(ocarina_small, 41, SEED, vel=86)
-chimes.note(T(48) + 1, 3.0, CH_FAST_ASC, 44)
+# ---- The rhythm section: it never stops ---------------------------------------------------------------
+def voicing(chord: str, low: str) -> list[int]:
+    out, floor = [], midi(low)
+    for name in CHORD[chord]:
+        pitch = 12 * (floor // 12) + NOTE[name]
+        while pitch < floor or (out and pitch <= out[-1]):
+            pitch += 12
+        out.append(pitch)
+    return out
 
-# ---- harvest, 49-56 -------------------------------------------------------------------------
-HARV_CH = ["A", "G", "D", "A", "F#m", "E", "A", "A"]
-for k, chord in enumerate(HARV_CH):
-    n = 49 + k
-    harmony[n] = chord
-    root, fifth, _ = CHORD[chord]
-    basses.note(T(n), 1.9, root, 78)
-    basses.note(T(n) + 2, 1.9, midi(root) + 7, 70)
-    celli.note(T(n), 3.92, fifth + [THIRD[chord]], 62)
-    hum(n, chord, 58)
-    teponaztli(n, 86)
-    rattle(n, 60)
-    frame.note(T(n), 0.5, FR_LOW_HIT, 74)
-    frame.note(T(n) + 2, 0.4, FR_SMALL_HIT, 58)
-    frame.note(T(n) + 3, 0.3, FR_SMALL_MUTE, 46)
-sing(ocarina_small, 49, HARVEST, vel=92)
-sing(ocarina, 49, COUNTER, vel=76)
 
-# ---- return, 57-64 --------------------------------------------------------------------------
-RET_CH = ["F", "G", "Am", "Am", "F", "G", "Esus4", "E"]
-for k, chord in enumerate(RET_CH):
-    n = 57 + k
-    if n == 64:  # the last bar stops on beat 3, so nothing rings across the loop seam
-        low_bed(n, chord, 50, 44, warm=True, dur=2.6)
-        choir_m.note(T(n), 2.6, CHORD[chord][2], 44)
-    else:
-        low_bed(n, chord, 60 - k, 52 - k, warm=chord in ("E",))
-        hum(n, chord, 50 - k)
-    if n <= 62:
-        heartbeat(n, 56 - 2 * k)
-for n in (57, 58):
-    rattle(n, 44 - 6 * (n - 57))
-slit.note(T(57), 0.4, SLIT_HI, 64)
-slit.note(T(59), 0.4, SLIT_LO, 58)
-wind.note(T(59), 8.0, WIND_2, 58)
-chimes.note(T(61), 4.0, CH_SLOW_DESC, 46)
-glasses.note(T(57), 3.8, ["A5", "C6"], 42)
-glasses.note(T(59), 7.5, "E5", 40)
-sing(ocarina, 57, MEMORY, vel=82)
+def root(chord: str) -> int:
+    """The bass root, between E1 and D#2."""
+    pitch = midi(f"{CHORD[chord][0]}1")
+    return pitch + 12 if pitch < midi("E1") else pitch
 
-END_BAR = 65
-progression = [harmony[n] for n in range(1, END_BAR)]
+
+for n in range(1, END_BAR):
+    chord, section, t = PROG[n - 1], SECTION[n], T(n)
+    nxt = PROG[n % (END_BAR - 1)]
+    busy = section == "huayno"
+    # Organ: the chord chopped on every offbeat (laid out in the huayno, which belongs to the guitars).
+    if not busy:
+        for k in range(4):
+            organ.note(t + k + F(1, 2), F(7, 20), voicing(chord, "E4"), 72 if k % 2 else 66)
+    # The second guitar chops the offbeats when the ocarina has the tune.
+    if section == "maize":
+        for k in range(4):
+            second.note(t + k + F(1, 2), F(1, 5), voicing(chord, "G4"), 56)
+    # Cumbia bass: root on one, fifth on three, a pickup into each.
+    r = root(chord)
+    fifth = r + 7
+    target = root(nxt)
+    approach = target - 1 if target - 1 not in (r, fifth) else target + 2
+    for pos, dur, pitch, vel in ((0, 1, r, 96), (1.5, 0.5, r, 80), (2, 1, fifth, 90), (3, 0.5, fifth, 74), (3.5, 0.5, approach, 82)):
+        bass.note(t + F(pos), F(dur) * F(9, 10), pitch, vel)
+    # Kit: kick on one and three, side stick on two and four, soft eighth hats.
+    kit.note(t, F(1, 2), KICK, 92)
+    kit.note(t + 2, F(1, 2), KICK, 86)
+    if busy:
+        kit.note(t + F(5, 2), F(1, 2), KICK, 78)
+    kit.note(t + 1, F(1, 4), SIDE, 84)
+    kit.note(t + 3, F(1, 4), SIDE, 88)
+    for k in range(8):
+        kit.note(t + F(k, 2), F(1, 4), OPEN_HAT if (busy and k % 2) else HAT, 60 if k % 2 else 50)
+    # Guiro: a long scrape on each beat and two short hits after it.
+    for b in range(4):
+        guiro.note(t + b, F(1, 2), GUIRO_MED, 78)
+        guiro.note(t + b + F(1, 2), F(1, 4), GUIRO_HIT, 66)
+        guiro.note(t + b + F(3, 4), F(1, 4), GUIRO_HIT, 62)
+    # Congas: muted strokes, an open tone on the "and" of two, the tumba on four and its "and".
+    for pos, drum, vel in ((0, CONGA_M, 64), (1, CONGA_M, 60), (1.5, CONGA_O, 82), (2, CONGA_M, 62),
+                           (3, TUMBA_M, 66), (3.5, TUMBA_O, 84), (3.75, TUMBA_O, 76)):
+        congas.note(t + F(pos), F(1, 4), drum, vel)
+    if busy:
+        for pos in (0.5, 2.5, 2.75):
+            congas.note(t + F(pos), F(1, 4), QUINTO_O, 80)
+for n in (1, 9, 17, 25, 33, 41):
+    kit.note(T(n), F(2), CRASH, 88)
+
+# Nothing rings past the end of the loop.
+for clip in (lead, second, ocarina, organ, bass, kit, guiro, congas):
+    clip.events = [(t, min(d, T(END_BAR) - t), ps, v) for t, d, ps, v in clip.events if t < T(END_BAR)]
 
 
 def part(pid: str, instrument: str, clip: Clip) -> str:
@@ -449,157 +282,104 @@ def part(pid: str, instrument: str, clip: Clip) -> str:
                       "        clips:", clip.yaml(f"{pid}_all", "          ")])
 
 
-def vcsl(path: str) -> str:
-    """An explicit VCSL program: these instruments are not in the instrument catalog."""
-    return f"instrument_backend: {{kind: sfz, sfz_glob: '**/VCSL-1.2.2-RC/{path}.sfz', settings: {{fold_to_range: false}}}}"
+def twang(program: str) -> str:
+    return f"instrument_backend: {{kind: sfz, optional: false, library_ref: guitar.hollowbody, sfz: '**/{program}.sfz'}}"
 
 
 def sfz(ref: str) -> str:
-    return f"instrument_backend: {{kind: sfz, library_ref: {ref}}}"
+    return f"instrument_backend: {{kind: sfz, optional: false, library_ref: {ref}}}"
 
 
-FORM = [
-    ("ice_wind", 1, "Ice wind: wind, glasses and a far call", 0.3, 0.3),
-    ("crossing", 9, "Crossing: the theme into the wind", 0.5, 0.5),
-    ("mammoth", 17, "Mammoth: heavy steps, a stern variant", 0.65, 0.6),
-    ("thaw", 25, "Thaw: the ice melts toward A major", 0.45, 0.45),
-    ("first_maize", 33, "First Maize: the maize dance", 0.7, 0.7),
-    ("teosinte", 41, "Teosinte: a seed grows into a phrase", 0.6, 0.6),
-    ("harvest", 49, "Harvest: the crossing theme in A major", 0.8, 0.8),
-    ("return", 57, "Return: the wind again, back to A minor", 0.35, 0.35),
-]
-form_lines = []
-for i, (fid, start, label, energy, density) in enumerate(FORM):
-    end = FORM[i + 1][1] if i + 1 < len(FORM) else END_BAR
-    form_lines.append(f"  - {{id: {fid}, label: '{label}', from: {{bar: {start}, beat: 1}}, to: {{bar: {end}, beat: 1}}, "
-                      f"energy: {energy}, density: {density}, role: loop_component, loopable: true}}")
-form_text = "\n".join(form_lines)
+def vcsl(path: str) -> str:
+    return f"instrument_backend: {{kind: sfz, optional: false, sfz_glob: '**/VCSL-1.2.2-RC/{path}.sfz', settings: {{fold_to_range: false}}}}"
+
+
+def surge(patch: str) -> str:
+    return f"instrument_backend: {{kind: surge, patch: '{patch}'}}"
+
+
+#: Group gains in dB, set from the section levels that dev/measure_stems.py reads.
+GAIN = {"guitars": 21.0, "ocarina": 13.0, "organ": -7.0, "bass": 12.0, "kit": 12.0, "guiro": 29.0, "congas": 13.0}
+form = "\n".join(
+    f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {e}, density: {d}, loopable: true, role: '{role}'}}"
+    for (name, a, b), e, d, role in zip(FORM, (0.75, 0.8, 0.7, 0.95, 0.9, 0.8), (0.7, 0.75, 0.65, 0.95, 0.85, 0.75), (
+        "the hook on the guitars in thirds", "the hook, the ocarina falling over it", "the C major tune on the ocarina",
+        "the break: runs in thirds", "the hook with the ocarina doubling it", "the C major tune on the guitars, back to bar 1")))
+
+
+def chain(group: str, hp: int, wet: float, decay: float) -> str:
+    return (f"    {group}:\n      chain:\n        - {{processor: highpass, cutoff_hz: {hp}}}\n"
+            + (f"        - {{processor: reverb, wet: {wet}, decay_seconds: {decay}}}\n" if wet else "")
+            + f"        - {{processor: gain, gain_db: {GAIN[group]}}}")
+
 
 score = f"""schema: ambition.musicir.v3
 id: history_americas_land_bridge
 title: Over the Land Bridge
 description: >-
-  The Americas floor of the History dimension, from Beringia (the land
-  bridge from Asia, 20,000 years ago) to First Maize in Mesoamerica. A minor
-  turning to A major at 88 BPM. A clay ocarina has the tune: a crossing
-  theme of long notes that climb into the wind, then a maize dance figure
-  that grows each time it returns. Wine glasses, mark trees and an ocean
-  drum are the ice and wind; low strings and a low choir are the cold; a
-  two-tone slit drum (in the role of the teponaztli), a frame drum and a
-  shaker keep the walk and the dance. Generated by
-  dev/compose_history_americas_land_bridge.py: edit that, not this file.
+  The ancient Americas of the History dimension, from Beringia to First
+  Maize: chicha, the Andean cumbia named for the maize beer of the Andes.
+  Twangy guitars in parallel thirds carry a hook that steps down a chord at
+  a time, an organ chops the offbeats, a guiro scrapes and the bass rolls;
+  the clay ocarina answers and has the C major tune. A minor, 100 BPM.
+  Generated by dev/compose_history_americas_land_bridge.py: edit that, not
+  this file.
 notes:
-  - 'Jon, 2026-11-03: "I also think we will want new music for different locations in the history dimension." One cue for each region floor; this one plays on every room of the Americas floor.'
-  - 'The file loops as a whole: bar 65 is bar 1. The last bar (E major) stops on beat 3 and leads to A minor.'
-  - 'All melodies are original. The VCSL instruments are explicit sfz_glob programs because they are not in the instrument catalog; the percussion, chimes and ocean drum are trigger keys, so they are is_drum.'
-seed: 20000
+  - 'Form: hook 1-8, answer 9-16, maize 17-24, huayno 25-32, hook2 33-40, maize2 41-48; bar 48 E7 turns to bar 1 as every A phrase does.'
+  - 'Every melody here is original. The previous ocarina-and-drone cue is scores/archive/history_americas_land_bridge_v1.music.yaml.'
+seed: 7000
 timebase: {{ppq: 960}}
 meter: 4/4
 tempo: {BPM}
 key: A minor
 end: {{bar: {END_BAR}, beat: 1}}
 form:
-{form_text}
+{form}
 harmony:
   every_bars: 1
   cycle: false
-  progression: [{", ".join(progression)}]
+  progression: [{", ".join(PROG)}]
 instruments:
-  - {{name: ocarina, group: ocarina, program: ocarina, volume: 110, pan: 60, expression: 112, {vcsl("Aerophones/Edge-blown Aerophones/Ocarina, Typical - Sus")}}}
-  - {{name: ocarina_small, group: ocarina_small, program: ocarina, volume: 104, pan: 72, expression: 108, {vcsl("Aerophones/Edge-blown Aerophones/Ocarina, Small - Sustain")}}}
-  - {{name: glasses, group: ice, program: pad_choir, volume: 96, pan: 84, expression: 100, {vcsl("Idiophones/Friction Idiophones/Wine Glasses - Slow")}}}
-  - {{name: chimes, group: ice, volume: 96, pan: 40, expression: 100, is_drum: true, {vcsl("Idiophones/Struck Idiophones/Mark Trees")}}}
-  - {{name: wind, group: wind, volume: 96, pan: 64, expression: 100, is_drum: true, {vcsl("Membranophones/Other Membranophones/Ocean Drum")}}}
-  - {{name: celli, group: strings, program: cello, volume: 100, pan: 56, expression: 104, {sfz("strings.celli")}}}
-  - {{name: basses, group: strings, program: contrabass, volume: 100, pan: 68, expression: 104, {sfz("strings.basses")}}}
-  - {{name: choir_m, group: choir, program: choir_aahs, volume: 96, pan: 60, expression: 100, {sfz("vpo.choir_male")}}}
-  - {{name: choir_f, group: choir, program: choir_aahs, volume: 96, pan: 70, expression: 100, {sfz("vpo.choir")}}}
-  - {{name: slit, group: slit, volume: 100, pan: 52, expression: 104, is_drum: true, {vcsl("Idiophones/Struck Idiophones/Slit Drum")}}}
-  - {{name: frame, group: frame, volume: 100, pan: 64, expression: 104, is_drum: true, {vcsl("Membranophones/Struck Membranophones/Frame Drum")}}}
-  - {{name: shaker, group: shaker, volume: 100, pan: 80, expression: 104, is_drum: true, {vcsl("Idiophones/Struck Idiophones/Shaker, Small")}}}
+  - {{name: lead, group: guitars, program: clean_guitar, volume: 108, pan: 54, expression: 110, {twang("04-green_twang")}}}
+  - {{name: second, group: guitars, program: clean_guitar, volume: 104, pan: 76, expression: 106, {twang("07-black_twang")}}}
+  - {{name: ocarina, group: ocarina, program: ocarina, volume: 108, pan: 60, expression: 110, {vcsl("Aerophones/Edge-blown Aerophones/Ocarina, Typical - Sus")}}}
+  - {{name: organ, group: organ, program: drawbar_organ, volume: 96, pan: 40, expression: 100, {surge("Keys/Organ 1")}}}
+  - {{name: bass, group: bass, program: fingered_bass, volume: 108, pan: 64, expression: 110, {sfz("bass.fashion")}}}
+  - {{name: kit, group: kit, is_drum: true, volume: 104, pan: 64, expression: 106, {sfz("drums.muldjord")}}}
+  - {{name: guiro, group: guiro, is_drum: true, volume: 104, pan: 84, expression: 106, {vcsl("Idiophones/Struck Idiophones/Guiro")}}}
+  - {{name: congas, group: congas, is_drum: true, volume: 104, pan: 48, expression: 106, {vcsl("Membranophones/Struck Membranophones/Conga")}}}
 parts:
+{part("lead_part", "lead", lead)}
+{part("second_part", "second", second)}
 {part("ocarina_part", "ocarina", ocarina)}
-{part("ocarina_small_part", "ocarina_small", ocarina_small)}
-{part("glasses_part", "glasses", glasses)}
-{part("chimes_part", "chimes", chimes)}
-{part("wind_part", "wind", wind)}
-{part("celli_part", "celli", celli)}
-{part("basses_part", "basses", basses)}
-{part("choir_m_part", "choir_m", choir_m)}
-{part("choir_f_part", "choir_f", choir_f)}
-{part("slit_part", "slit", slit)}
-{part("frame_part", "frame", frame)}
-{part("shaker_part", "shaker", shaker)}
+{part("organ_part", "organ", organ)}
+{part("bass_part", "bass", bass)}
+{part("kit_part", "kit", kit)}
+{part("guiro_part", "guiro", guiro)}
+{part("congas_part", "congas", congas)}
 processing:
   groups:
-    ocarina:
-      chain:
-        - {{processor: highpass, cutoff_hz: 220}}
-        - {{processor: compressor, threshold_db: -22.0, ratio: 2.0, attack_ms: 12.0, release_ms: 120.0, knee_db: 6.0}}
-        - {{processor: reverb, wet: 0.24, decay_seconds: 2.6}}
-        - {{processor: gain, gain_db: 3.0}}
-    ocarina_small:
-      chain:
-        - {{processor: highpass, cutoff_hz: 400}}
-        - {{processor: lowpass, cutoff_hz: 10000}}
-        - {{processor: reverb, wet: 0.28, decay_seconds: 2.8}}
-        - {{processor: gain, gain_db: 1.0}}
-    ice:
-      chain:
-        - {{processor: highpass, cutoff_hz: 300}}
-        - {{processor: reverb, wet: 0.35, decay_seconds: 3.2}}
-        - {{processor: gain, gain_db: 7.0}}
-    wind:
-      chain:
-        - {{processor: highpass, cutoff_hz: 150}}
-        - {{processor: lowpass, cutoff_hz: 6000}}
-        - {{processor: reverb, wet: 0.3, decay_seconds: 3.0}}
-        - {{processor: gain, gain_db: 7.0}}
-    strings:
-      chain:
-        - {{processor: highpass, cutoff_hz: 35}}
-        - {{processor: lowpass, cutoff_hz: 7000}}
-        - {{processor: reverb, wet: 0.24, decay_seconds: 2.6}}
-        - {{processor: gain, gain_db: -3.0}}
-    choir:
-      chain:
-        - {{processor: highpass, cutoff_hz: 90}}
-        - {{processor: lowpass, cutoff_hz: 7000}}
-        - {{processor: reverb, wet: 0.32, decay_seconds: 3.0}}
-        - {{processor: gain, gain_db: -2.0}}
-    slit:
-      chain:
-        - {{processor: highpass, cutoff_hz: 60}}
-        - {{processor: reverb, wet: 0.16, decay_seconds: 1.8}}
-        - {{processor: gain, gain_db: 7.0}}
-    frame:
-      chain:
-        - {{processor: highpass, cutoff_hz: 40}}
-        - {{processor: compressor, threshold_db: -18.0, ratio: 2.0, attack_ms: 15.0, release_ms: 90.0}}
-        - {{processor: reverb, wet: 0.14, decay_seconds: 1.8}}
-        - {{processor: gain, gain_db: 1.0}}
-    shaker:
-      chain:
-        - {{processor: highpass, cutoff_hz: 300}}
-        - {{processor: lowpass, cutoff_hz: 12000}}
-        - {{processor: reverb, wet: 0.12, decay_seconds: 1.4}}
-        - {{processor: gain, gain_db: 11.0}}
+{chain("guitars", 100, 0.22, 1.3)}
+{chain("ocarina", 300, 0.2, 1.4)}
+{chain("organ", 150, 0.12, 1.0)}
+{chain("bass", 40, 0, 0)}
+{chain("kit", 30, 0.08, 0.8)}
+{chain("guiro", 400, 0.1, 0.8)}
+{chain("congas", 80, 0.1, 0.9)}
   master:
     chain:
       - {{processor: highpass, cutoff_hz: 30}}
-      - {{processor: compressor, threshold_db: -18.0, ratio: 2.2, attack_ms: 15.0, release_ms: 140.0, makeup_db: 1.0, knee_db: 6.0}}
+      - {{processor: compressor, threshold_db: -16.0, ratio: 2.5, attack_ms: 10.0, release_ms: 120.0, makeup_db: 1.5, knee_db: 6.0}}
       - {{processor: stereo_width, amount: 0.12}}
-      - {{processor: limiter, target_peak_db: -1.5, drive: 0.9, normalize: true}}
+      - {{processor: limiter, target_peak_db: -3.0, drive: 0.9, normalize: true}}
   adaptive_sections:
     mode: composition_master
 playback:
-  # Exploring plays everything; the tune layer can drop out under dialogue.
   layers:
-    bed: [strings, choir, wind, ice]
-    drums: [slit, frame, shaker]
-    tune: [ocarina, ocarina_small]
+    bed: [organ, bass, kit, guiro, congas]
+    tune: [guitars, ocarina]
   sections:
-    - {{id: song, form: [{", ".join(f[0] for f in FORM)}], loop: true}}
+    - {{id: song, form: [hook, answer, maize, huayno, hook2, maize2], loop: true}}
 """
 OUT.write_text(score)
 print(f"wrote {OUT}: {END_BAR - 1} bars, about {(END_BAR - 1) * 4 * 60 / BPM:.0f} s")
