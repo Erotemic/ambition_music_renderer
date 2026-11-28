@@ -35,8 +35,8 @@ harmony:
 instruments:
   - {name: keys, group: keys, program: electric_piano_2, volume: 100, pan: 52, expression: 104, instrument_backend: {kind: surge, patch: 'Keys/DX EP'}}
   - {name: pad, group: pad, program: pad_warm, volume: 88, pan: 64, expression: 96, instrument_backend: {kind: surge, patch: 'Luna/Strings/Somewhat Rather Silky'}}
-  - {name: bass, group: bass, program: synth_bass_1, volume: 104, pan: 64, expression: 108, instrument_backend: {kind: surge, patch: 'Basses/FM Bass 2'}}
-  - {name: soft_bass, group: soft_bass, program: synth_bass_1, volume: 104, pan: 64, expression: 108, instrument_backend: {kind: surge, patch: 'Basses/FM Bass 2'}}
+  - {name: bass, group: bass, program: synth_bass_1, volume: 104, pan: 64, expression: 108, instrument_backend: {kind: surge, patch: 'Luna/Basses/Chonky Analog Bass 2'}}
+  - {name: soft_bass, group: soft_bass, program: synth_bass_1, volume: 104, pan: 64, expression: 108, instrument_backend: {kind: surge, patch: 'Luna/Basses/Wide Bass'}}
   - {name: ticker, group: ticker, program: fx_crystal, volume: 96, pan: 78, expression: 100, instrument_backend: {kind: surge, patch: 'Luna/Plucks/Pulse String'}}
   - {name: lead, group: lead, program: lead_saw, volume: 104, pan: 60, expression: 108, instrument_backend: {kind: surge, patch: 'Luna/Leads/Genesis-y Lead'}}
   - {name: analyst, group: analyst, program: lead_voice, volume: 100, pan: 46, expression: 104, instrument_backend: {kind: surge, patch: 'Leads/Talky 1 MW'}}
@@ -2973,7 +2973,7 @@ processing:
   groups:
     keys:
       chain:
-        - {processor: highpass, cutoff_hz: 90}
+        - {processor: highpass, cutoff_hz: 120}
         - {processor: reverb, wet: 0.16, decay_seconds: 1.4}
         - {processor: gain, gain_db: 0.0}
     pad:
@@ -2983,12 +2983,12 @@ processing:
         - {processor: gain, gain_db: -6.0}
     bass:
       chain:
-        - {processor: highpass, cutoff_hz: 32}
-        - {processor: gain, gain_db: -7.0}
+        - {processor: highpass, cutoff_hz: 40}
+        - {processor: gain, gain_db: 0.5}
     soft_bass:
       chain:
-        - {processor: highpass, cutoff_hz: 32}
-        - {processor: gain, gain_db: -11.0}
+        - {processor: highpass, cutoff_hz: 40}
+        - {processor: gain, gain_db: -4.0}
     ticker:
       chain:
         - {processor: highpass, cutoff_hz: 300}
@@ -3027,13 +3027,15 @@ processing:
       chain:
         - {processor: highpass, cutoff_hz: 250}
         - {processor: reverb, wet: 0.08, decay_seconds: 0.8}
-        - {processor: gain, gain_db: 9.0}
+        - {processor: balance, position: 0.65}
+        - {processor: gain, gain_db: 12.0}
   master:
     chain:
       - {processor: highpass, cutoff_hz: 30}
       - {processor: compressor, threshold_db: -16.0, ratio: 2.5, attack_ms: 10.0, release_ms: 120.0, makeup_db: 1.5, knee_db: 6.0}
       - {processor: stereo_width, amount: 0.12}
-      - {processor: limiter, target_peak_db: -1.5, drive: 0.9, normalize: true}
+      # -3 dB peak puts the cue near its Capital neighbours (about -17 LUFS) instead of 3 dB over the library median.
+      - {processor: limiter, target_peak_db: -3.0, drive: 0.9, normalize: true}
   adaptive_sections:
     mode: composition_master
 playback:

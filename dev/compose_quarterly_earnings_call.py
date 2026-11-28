@@ -190,7 +190,7 @@ def stair(chord: str, low: str) -> list[int]:
 keys = Clip(0.004, 4)       # the DX piano: hold music, and the CFO's comping
 pad = Clip(0.0, 2)
 bass = Clip(0.002, 3)
-#: The same FM bass, quieter, for hold music and guidance: the patch barely follows velocity.
+#: A rounder, softer bass for hold music and guidance.
 soft_bass = Clip(0.002, 3)
 ticker = Clip(0.0, 3)
 lead = Clip(0.003, 3)       # the CFO
@@ -476,9 +476,10 @@ def sfz(ref: str) -> str:
 
 
 #: Group gains in dB, set from the section levels that dev/measure_stems.py reads.
-#: First render (2026-11-28) put the bass 5 dB over the lead and the hats 24 dB under it.
-GAIN = {"keys": 0.0, "pad": -6.0, "bass": -7.0, "soft_bass": -11.0, "ticker": 0.0, "lead": 1.0, "analyst": -1.0,
-        "brass": 2.0, "bell": 0.0, "kick": -1.0, "snare": 6.0, "kit": 9.0}
+GAIN = {"keys": 0.0, "pad": -6.0, "bass": 0.5, "soft_bass": -4.0, "ticker": 0.0, "lead": 1.0, "analyst": -1.0,
+        "brass": 2.0, "bell": 0.0, "kick": -1.0, "snare": 6.0, "kit": 12.0}
+#: Stereo balance after a group's processing. The Muldjord hats sit 6 dB left.
+BALANCE = {"kit": 0.65}
 form = "\n".join(
     f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {e}, density: {d}, loopable: true, role: '{role}'}}"
     for (name, a, b), e, d, role in zip(FORM, (0.3, 0.45, 0.75, 0.5, 0.7, 1.0, 0.35), (0.35, 0.5, 0.8, 0.45, 0.7, 1.0, 0.35), (
@@ -489,6 +490,7 @@ form = "\n".join(
 def chain(group: str, hp: int, wet: float, decay: float) -> str:
     return (f"    {group}:\n      chain:\n        - {{processor: highpass, cutoff_hz: {hp}}}\n"
             + (f"        - {{processor: reverb, wet: {wet}, decay_seconds: {decay}}}\n" if wet else "")
+            + (f"        - {{processor: balance, position: {BALANCE[group]}}}\n" if group in BALANCE else "")
             + f"        - {{processor: gain, gain_db: {GAIN[group]}}}")
 
 
@@ -523,8 +525,8 @@ harmony:
 instruments:
   - {{name: keys, group: keys, program: electric_piano_2, volume: 100, pan: 52, expression: 104, {surge("Keys/DX EP")}}}
   - {{name: pad, group: pad, program: pad_warm, volume: 88, pan: 64, expression: 96, {surge("Luna/Strings/Somewhat Rather Silky")}}}
-  - {{name: bass, group: bass, program: synth_bass_1, volume: 104, pan: 64, expression: 108, {surge("Basses/FM Bass 2")}}}
-  - {{name: soft_bass, group: soft_bass, program: synth_bass_1, volume: 104, pan: 64, expression: 108, {surge("Basses/FM Bass 2")}}}
+  - {{name: bass, group: bass, program: synth_bass_1, volume: 104, pan: 64, expression: 108, {surge("Luna/Basses/Chonky Analog Bass 2")}}}
+  - {{name: soft_bass, group: soft_bass, program: synth_bass_1, volume: 104, pan: 64, expression: 108, {surge("Luna/Basses/Wide Bass")}}}
   - {{name: ticker, group: ticker, program: fx_crystal, volume: 96, pan: 78, expression: 100, {surge("Luna/Plucks/Pulse String")}}}
   - {{name: lead, group: lead, program: lead_saw, volume: 104, pan: 60, expression: 108, {surge("Luna/Leads/Genesis-y Lead")}}}
   - {{name: analyst, group: analyst, program: lead_voice, volume: 100, pan: 46, expression: 104, {surge("Leads/Talky 1 MW")}}}
@@ -548,10 +550,10 @@ parts:
 {part("kit_part", "kit", kit)}
 processing:
   groups:
-{chain("keys", 90, 0.16, 1.4)}
+{chain("keys", 120, 0.16, 1.4)}
 {chain("pad", 140, 0.22, 2.0)}
-{chain("bass", 32, 0, 0)}
-{chain("soft_bass", 32, 0, 0)}
+{chain("bass", 40, 0, 0)}
+{chain("soft_bass", 40, 0, 0)}
 {chain("ticker", 300, 0.12, 0.9)}
 {chain("lead", 150, 0.14, 1.2)}
 {chain("analyst", 180, 0.12, 1.0)}
@@ -565,7 +567,8 @@ processing:
       - {{processor: highpass, cutoff_hz: 30}}
       - {{processor: compressor, threshold_db: -16.0, ratio: 2.5, attack_ms: 10.0, release_ms: 120.0, makeup_db: 1.5, knee_db: 6.0}}
       - {{processor: stereo_width, amount: 0.12}}
-      - {{processor: limiter, target_peak_db: -1.5, drive: 0.9, normalize: true}}
+      # -3 dB peak puts the cue near its Capital neighbours (about -17 LUFS) instead of 3 dB over the library median.
+      - {{processor: limiter, target_peak_db: -3.0, drive: 0.9, normalize: true}}
   adaptive_sections:
     mode: composition_master
 playback:
