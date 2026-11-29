@@ -1,7 +1,7 @@
 schema: ambition.musicir.v3
 id: broken_transmitter
 created: {at: '2026-07-02T15:01:27+00:00', by: 'Claude Fable 5', basis: declared, commit: 'ambition_music_renderer@5a955c3f0421'}
-composed: {at: '2026-11-29T16:13:22-05:00', by: 'Claude Opus 5.5', basis: stated, commit: ''}
+composed: {at: '2026-11-29T16:13:34-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@085448ab94b1'}
 title: Broken Transmitter
 description: >-
   A transmitter that keeps calling and keeps failing. New wave: picked eighth

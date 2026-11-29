@@ -17,6 +17,8 @@
 
 schema: ambition.musicir.v3
 id: standing_on_shoulders_v2_guitar_quartet
+created: {at: '2026-11-29T16:08:00-05:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@173fb319ceb8'}
+composed: {at: '2026-11-29T16:08:00-05:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@173fb319ceb8'}
 title: Standing on Shoulders v2 - Acoustic Quartet (Light Body)
 description: >-
   The original unplugged quartet, with just a few supporting inner-voice notes, for a lull rather
