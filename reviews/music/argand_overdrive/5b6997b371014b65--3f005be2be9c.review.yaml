@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: argand_overdrive
+  title: Argand Overdrive — the complex plane, distorted
+  version_id: 5b6997b371014b65:3f005be2be9c
+  render_hash: 5b6997b371014b65
+  preview_sha256: 3f005be2be9c7fc70bab51c87f14dcb65fc7559f6f61e37d87f3dac5e4ea600a
+  preview_path: generated/argand_overdrive/.versioned/5b6997b371014b65/preview/argand_overdrive_5b6997b371014b65.full_soundtrack_preview.ogg
+  manifest_path: generated/argand_overdrive/.versioned/5b6997b371014b65/argand_overdrive_5b6997b371014b65.adaptive_manifest.json
+  manifest_sha256: 51f13b82472363c321a90b8fd93b26d2582896ff10b1df8f40515749b7916bc6
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/argand_overdrive.music.yaml
+  score_sha256_at_review: 71c875254d3f5957def6aec95f10926ebf59e9d05936b584b44acc760d1abd7b
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.0
+  label: Acceptable
+  notes: I like the roots of unity idea. And the "roots" part is genuinely fun, maybe we can extend it with more
+    roots? And have them with smoother transitions?
+  issues: []
+  furthest_played_seconds: 60.003
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-29T16:50:53Z'
+  updated_at: '2026-11-29T16:50:53Z'
+  reviewed_at: '2026-11-29T16:50:53Z'
+history: []

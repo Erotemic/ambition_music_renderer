@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: nine_to_five_birth_to_death
+  title: Nine-to-Five, Birth-to-Death
+  version_id: 17da14095a5ba3bb:75399f8b8736
+  render_hash: 17da14095a5ba3bb
+  preview_sha256: 75399f8b8736c3b2fbe17497feb7d87cdb15aefe482b210319c458cee2526a35
+  preview_path: generated/nine_to_five_birth_to_death/.versioned/17da14095a5ba3bb/preview/nine_to_five_birth_to_death_17da14095a5ba3bb.full_soundtrack_preview.ogg
+  manifest_path: generated/nine_to_five_birth_to_death/.versioned/17da14095a5ba3bb/nine_to_five_birth_to_death_17da14095a5ba3bb.adaptive_manifest.json
+  manifest_sha256: 3e51123e27e547534785bdc29e60e9f26e77b781a3e2de57d2270096cbf663ed
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/nine_to_five_birth_to_death.music.yaml
+  score_sha256_at_review: 5ea795b1a95656a78e3b46914b10b3e19b3db504822efed1c6b113bc38d5956e
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 7.0
+  label: Strong
+  notes: Nice little piano tune.
+  issues: []
+  furthest_played_seconds: 43.639
+  furthest_played_fraction: 0.5091
+  created_at: '2026-11-26T04:13:31Z'
+  updated_at: '2026-11-26T04:13:31Z'
+  reviewed_at: '2026-11-26T04:13:31Z'
+history: []

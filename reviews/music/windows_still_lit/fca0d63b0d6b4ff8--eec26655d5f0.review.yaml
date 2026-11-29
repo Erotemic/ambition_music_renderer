@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: windows_still_lit
+  title: Windows Still Lit
+  version_id: fca0d63b0d6b4ff8:eec26655d5f0
+  render_hash: fca0d63b0d6b4ff8
+  preview_sha256: eec26655d5f0c07f51723415a18afd749a5e3ac9439897f7cc85b5049f5cc552
+  preview_path: generated/windows_still_lit/.versioned/fca0d63b0d6b4ff8/preview/windows_still_lit_fca0d63b0d6b4ff8.full_soundtrack_preview.ogg
+  manifest_path: generated/windows_still_lit/.versioned/fca0d63b0d6b4ff8/windows_still_lit_fca0d63b0d6b4ff8.adaptive_manifest.json
+  manifest_sha256: bb70b24a11321710807630d0d020666b9ed6de8c02a5b85ca67c85eaac4fdf0b
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/windows_still_lit.music.yaml
+  score_sha256_at_review: 8055818f10f04923183788f9ee2688c05b84ef5f2ebe2aaf983a6d32c681efd3
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.2
+  label: Acceptable
+  notes: Schmaltzy! I don't like schmaltzy songs.
+  issues:
+  - game-fit
+  furthest_played_seconds: 77.146
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-25T20:16:46Z'
+  updated_at: '2026-11-25T20:16:46Z'
+  reviewed_at: '2026-11-25T20:16:46Z'
+history: []

@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: history_europe_solstice_stones
+  title: Solstice Stones
+  version_id: 5d9b96c191d73f88:6331282dcacd
+  render_hash: 5d9b96c191d73f88
+  preview_sha256: 6331282dcacdd527f92b74407ec04df6845d3378eb3fc7a55c7811ce120bf526
+  preview_path: generated/history_europe_solstice_stones/.versioned/5d9b96c191d73f88/preview/history_europe_solstice_stones_5d9b96c191d73f88.full_soundtrack_preview.ogg
+  manifest_path: generated/history_europe_solstice_stones/.versioned/5d9b96c191d73f88/history_europe_solstice_stones_5d9b96c191d73f88.adaptive_manifest.json
+  manifest_sha256: 1f76079a29cc464cb9cd8d62bdedb59839312757c6766fbc9812c490cb6539c2
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/history_europe_solstice_stones.music.yaml
+  score_sha256_at_review: 410420a40e68660e428a88977c5b3aa0b0e89169dcc19efb4540f5c99d80526b
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.8
+  label: Acceptable
+  notes: Works better than the last one.
+  issues: []
+  furthest_played_seconds: 102.86
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-29T16:44:49Z'
+  updated_at: '2026-11-29T16:44:49Z'
+  reviewed_at: '2026-11-29T16:44:49Z'
+history: []

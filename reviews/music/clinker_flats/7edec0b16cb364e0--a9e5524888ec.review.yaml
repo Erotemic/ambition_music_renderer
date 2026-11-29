@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: clinker_flats
+  title: Clinker Flats
+  version_id: 7edec0b16cb364e0:a9e5524888ec
+  render_hash: 7edec0b16cb364e0
+  preview_sha256: a9e5524888ecc35baaab115dce3bbbf07f5c942df1a47dccb13520b5bf00cbc6
+  preview_path: generated/clinker_flats/.versioned/7edec0b16cb364e0/preview/clinker_flats_7edec0b16cb364e0.full_soundtrack_preview.ogg
+  manifest_path: generated/clinker_flats/.versioned/7edec0b16cb364e0/clinker_flats_7edec0b16cb364e0.adaptive_manifest.json
+  manifest_sha256: c09298ea29375f017fe3c5a34b4377cd22f9672df314b40bf4abac7072541a5e
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/clinker_flats.music.yaml
+  score_sha256_at_review: 31d2740617991c922be02a9d04205e6e48dd668f468dded9b9e0a254a7220f21
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 7.6
+  label: Strong
+  notes: Much better. There is a pause in the "soundtrack version" maybe, and maybe there shouldn't be?
+  issues: []
+  furthest_played_seconds: 117.985
+  furthest_played_fraction: 0.9832
+  created_at: '2026-11-29T16:43:37Z'
+  updated_at: '2026-11-29T16:43:37Z'
+  reviewed_at: '2026-11-29T16:43:37Z'
+history: []

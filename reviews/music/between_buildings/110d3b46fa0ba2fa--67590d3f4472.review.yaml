@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: between_buildings
+  title: Between Buildings
+  version_id: 110d3b46fa0ba2fa:67590d3f4472
+  render_hash: 110d3b46fa0ba2fa
+  preview_sha256: 67590d3f4472830f3291cd7ba5d96535f3c88799afb2e3fb2e6be41c120c963a
+  preview_path: generated/between_buildings/.versioned/110d3b46fa0ba2fa/preview/between_buildings_110d3b46fa0ba2fa.full_soundtrack_preview.ogg
+  manifest_path: generated/between_buildings/.versioned/110d3b46fa0ba2fa/between_buildings_110d3b46fa0ba2fa.adaptive_manifest.json
+  manifest_sha256: d20f956de56a45092d1b5414d51b2cd51755b895d57354eef2e2cd07fb042b3f
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/between_buildings.music.yaml
+  score_sha256_at_review: 3cea2c22e32a4427a956d0135b7a2ec3e2cadf14efdf80a4ef51eb7713057a71
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.8
+  label: Acceptable
+  notes: Fine, not special. Feels lifeless, but not terrible background music.
+  issues: []
+  furthest_played_seconds: 76.803
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-25T20:17:36Z'
+  updated_at: '2026-11-25T20:17:36Z'
+  reviewed_at: '2026-11-25T20:17:36Z'
+history: []

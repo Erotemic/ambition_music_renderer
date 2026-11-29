@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: history_crescent_between_the_rivers
+  title: Between the Rivers
+  version_id: d55cf75e0041e5ae:448875564775
+  render_hash: d55cf75e0041e5ae
+  preview_sha256: 4488755647758f87f75be8a1061b32f0f1fc8ab171fef16486653b93efd5f588
+  preview_path: generated/history_crescent_between_the_rivers/.versioned/d55cf75e0041e5ae/preview/history_crescent_between_the_rivers_d55cf75e0041e5ae.full_soundtrack_preview.ogg
+  manifest_path: generated/history_crescent_between_the_rivers/.versioned/d55cf75e0041e5ae/history_crescent_between_the_rivers_d55cf75e0041e5ae.adaptive_manifest.json
+  manifest_sha256: 12c308ddc72be47cc97592d510cef90911a5e0a8597e1a9c28cde4c10c926ecb
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/history_crescent_between_the_rivers.music.yaml
+  score_sha256_at_review: 0038084307895b173d8a7273236f9d069502fd71685793d9031399a6d6e14057
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 7.5
+  label: Strong
+  notes: Much better. I don't immediately hate everything when I start listening anymore. This is actually quite
+    good.
+  issues: []
+  furthest_played_seconds: 71.278
+  furthest_played_fraction: 0.5476
+  created_at: '2026-11-29T16:41:50Z'
+  updated_at: '2026-11-29T16:41:50Z'
+  reviewed_at: '2026-11-29T16:41:50Z'
+history: []
