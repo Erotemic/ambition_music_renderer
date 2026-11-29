@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: the_first_lecture_louder
+created: {at: '2026-11-25T14:35:08-05:00', by: 'Codex', basis: declared, commit: 'ambition_music_renderer@daaf2149ada9'}
+composed: {at: '2026-11-25T14:35:08-05:00', by: 'Codex', basis: declared, commit: 'ambition_music_renderer@daaf2149ada9'}
 title: The First Lecture, Louder
 description: >-
   A brass march for the Business College. The trumpet gives the same lecture twice.

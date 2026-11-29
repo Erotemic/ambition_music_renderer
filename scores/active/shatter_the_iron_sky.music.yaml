@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: shatter_the_iron_sky
+created: {at: '2026-10-17T12:37:25-04:00', by: 'GPT-6', basis: declared, commit: 'ambition_music_renderer@1b4f82d700a4'}
+composed: {at: '2026-10-19T10:44:33-04:00', by: 'GPT-6', basis: declared, commit: 'ambition_music_renderer@975c1eeff9f5'}
 title: Shatter the Iron Sky
 description: A 104-bar (2:28.571 at 168 BPM) cinematic evil thrash-metal combat loop with lower-register FSBS melodic hook
   and elevated eight-bar shred solo. Dedicated 8-bar intro and outro can be spliced at the loop downbeat. E/F/B-flat power

@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: dinosaur_liberators
+created: {at: '2026-05-07T00:38:24+00:00', by: 'Claude Opus 4.7', basis: declared, commit: 'ambition@a03c1d7f4423'}
+composed: {at: '2026-10-10T22:28:27-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@1a384d59d7ae'}
 title: Dinosaur Liberators - Southern Rock Anthem
 description: >-
   The remaster of the first Dinosaur Liberators: the same song with sampled instruments

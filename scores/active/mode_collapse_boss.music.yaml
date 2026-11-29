@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: mode_collapse_boss
+created: {at: '2026-11-29T01:37:53-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@0f82f722d719'}
+composed: {at: '2026-11-29T01:37:53-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@0f82f722d719'}
 title: Mode Collapse
 description: >-
   The boss fight of Mode Collapse, the summoner that floods its arena with

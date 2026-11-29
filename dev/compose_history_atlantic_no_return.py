@@ -34,6 +34,8 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
+from score_record import write_score
+
 BPM = 66
 BEATS = 5
 OUT = Path(sys.argv[1])
@@ -311,5 +313,5 @@ playback:
   sections:
     - {{id: song, form: [weight, call, collision, aftermath], loop: true}}
 """
-OUT.write_text(score)
+write_score(OUT, score)
 print(f"wrote {OUT}: {END_BAR - 1} bars of 5/4, about {(END_BAR - 1) * BEATS * 60 / BPM:.0f} s")

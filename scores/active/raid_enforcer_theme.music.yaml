@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: raid_enforcer_theme
+created: {at: '2026-05-28T01:59:24+00:00', by: 'GPT', basis: unsigned, commit: 'ambition@6aa2985a9047'}
+composed: {at: '2026-05-28T01:59:24+00:00', by: 'GPT', basis: unsigned, commit: 'ambition@6aa2985a9047'}
 title: Black Pennant March - Raid Enforcer Theme
 seed: 2026051601
 notes: >-

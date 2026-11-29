@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: standing_on_shoulders_extended_boss
+created: {at: '2026-09-06T10:33:20-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@f2ae21f1be57'}
+composed: {at: '2026-09-06T10:33:20-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@f2ae21f1be57'}
 title: Standing on Shoulders - Extended Boss Battle
 seed: 2026090506
 notes: 'Recovered from the pre-v3 AB extended-boss lineage as a separate alternative to the canonical short cue. The battle

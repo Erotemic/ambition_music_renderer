@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: velocity
+created: {at: '2026-06-20T04:51:40+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition@89a34888b24e'}
+composed: {at: '2026-06-20T04:51:40+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition@89a34888b24e'}
 title: Velocity - The Joy of Building
 seed: 14920577
 notes: >-

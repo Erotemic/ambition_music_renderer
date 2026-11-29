@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: argand_waltz
+created: {at: '2026-06-24T03:55:50+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition_music_renderer@e3d564704e75'}
+composed: {at: '2026-06-24T03:55:50+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition_music_renderer@e3d564704e75'}
 title: "The Argand Waltz \u2014 a turn through the complex plane"
 seed: 20260624
 notes: 'Sweet violin waltz inspired by complex numbers: the waltz is rotation (Euler

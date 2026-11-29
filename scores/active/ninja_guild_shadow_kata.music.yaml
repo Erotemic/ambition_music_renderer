@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: ninja_guild_shadow_kata
+created: {at: '2026-05-09T19:03:18-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@760999116c2f'}
+composed: {at: '2026-05-09T19:03:18-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@760999116c2f'}
 title: Shadow Kata - Ninja Guild Theme
 seed: 2026050922
 notes: >-

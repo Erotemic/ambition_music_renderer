@@ -14,6 +14,8 @@
 # Sampled bass/cello are required; Japanese lead/plucks/taiko use GM programs.
 schema: ambition.musicir.v3
 id: the_last_lantern
+created: {at: '2026-09-07T15:15:44-04:00', by: 'GPT-6 Astra Pro', basis: declared, commit: 'ambition_music_renderer@1f8aedf7a422'}
+composed: {at: '2026-09-07T15:15:44-04:00', by: 'GPT-6 Astra Pro', basis: declared, commit: 'ambition_music_renderer@1f8aedf7a422'}
 title: The Last Lantern
 seed: 2026090702
 description: 'Slow ninja night-zone ambience built around distant held-breath flute, isolated lantern-like koto attacks, a patient electric-bass walk, and cello tones that move underneath the rests. The related D-D-A identity survives as a spacious gesture rather than a slowed action hook.'

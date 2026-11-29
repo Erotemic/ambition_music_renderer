@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: many_names_one_hall
+created: {at: '2026-08-16T11:07:20-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@969e645b0091'}
+composed: {at: '2026-08-16T11:07:20-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@969e645b0091'}
 title: Every Pedestal Talks Back
 seed: 2026081603
 notes: >-

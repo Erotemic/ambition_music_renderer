@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: history_pacific_island_reggae
+created: {at: '2026-11-05T05:35:09-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@ad837d95d863'}
+composed: {at: '2026-11-05T05:35:09-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@ad837d95d863'}
 title: Reef Break
 description: >-
   Tonga, Samoa, Aotearoa and Waitangi in the History dimension: Pacific

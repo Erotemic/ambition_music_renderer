@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: you_are_too_slow
+created: {at: '2026-07-06T11:47:29-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@9b55156fad3b'}
+composed: {at: '2026-07-06T11:47:29-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@9b55156fad3b'}
 title: You Are Too Slow
 seed: 2026070602
 notes: >-

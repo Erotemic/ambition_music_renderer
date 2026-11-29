@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: windows_still_lit
+created: {at: '2026-11-25T14:59:58-05:00', by: 'Codex', basis: declared, commit: 'ambition_music_renderer@dd2076254a6e'}
+composed: {at: '2026-11-25T14:59:58-05:00', by: 'Codex', basis: declared, commit: 'ambition_music_renderer@dd2076254a6e'}
 title: Windows Still Lit
 description: >-
   Harp and low violas under a flute melody. The harmony drifts under the same gentle three-beat span.

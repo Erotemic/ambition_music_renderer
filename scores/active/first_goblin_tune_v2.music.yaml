@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: first_goblin_tune_v2
+created: {at: '2026-05-06T17:06:03+00:00', by: 'Claude Opus 4.7', basis: declared, commit: 'ambition@814193139e33'}
+composed: {at: '2026-05-06T17:06:03+00:00', by: 'Claude Opus 4.7', basis: declared, commit: 'ambition@814193139e33'}
 title: First Goblin Tune v2 - Clean Demo Mix
 seed: 42024093
 notes: 'Clean demo revision of first_goblin_tune_v2.  This version deliberately simplifies the adaptive

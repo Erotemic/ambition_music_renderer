@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: carry_the_one
+created: {at: '2026-10-10T15:01:46-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@925d9281d50f'}
+composed: {at: '2026-10-10T15:01:46-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@925d9281d50f'}
 title: Carry the One - Overflow Boss Anthem
 description: >-
   A southern rock anthem that starts as a ballad and ends with long guitar solos. It is the

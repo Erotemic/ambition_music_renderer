@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: history_southeast_asia_bronze_and_rain
+created: {at: '2026-11-04T12:26:54-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@de7dfdc7d35f'}
+composed: {at: '2026-11-29T00:15:23-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@07adcdc6c8d7'}
 title: Bronze and Rain
 description: >-
   The Southeast Asia floor of the History dimension, from Sulawesi and Dong

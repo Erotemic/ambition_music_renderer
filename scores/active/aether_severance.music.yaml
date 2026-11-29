@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: aether_severance
+created: {at: '2026-09-01T12:46:14-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@b74cb0e40a3a'}
+composed: {at: '2026-09-01T12:46:14-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@b74cb0e40a3a'}
 title: Aether Severance
 seed: 2026090111
 notes: V5 fullness-and-polish pass. Preserve the V4 Salamander/Emily/Big Rusty identity and improved guitar gating.

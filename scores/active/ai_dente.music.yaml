@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: ai_dente
+created: {at: '2026-10-20T17:38:44-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@c51bdbeb7f44'}
+composed: {at: '2026-10-20T17:38:44-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@c51bdbeb7f44'}
 title: AI Dente
 description: >-
   Reggae for exploring and fighting in the Noodle dimension, with no holy

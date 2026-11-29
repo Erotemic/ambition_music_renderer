@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: luddites_guild_loom_and_liberty
+created: {at: '2026-05-09T19:03:18-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@760999116c2f'}
+composed: {at: '2026-11-28T20:53:06-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@60a7f5a1523c'}
 title: Loom and Liberty
 description: >-
   The Luddites Guild's theme. The frame is a plucked psaltery running perfectly

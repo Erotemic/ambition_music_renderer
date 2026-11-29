@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: hobford_barrow
+created: {at: '2026-11-29T02:17:35-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@e6fe148788b2'}
+composed: {at: '2026-11-29T02:17:35-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@e6fe148788b2'}
 title: The Barrow
 description: >-
   The old king's barrow under the hills outside Hobford: a folk dungeon

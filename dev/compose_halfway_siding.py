@@ -83,6 +83,8 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
+from score_record import write_score
+
 OUT_DIR = Path(sys.argv[1])
 
 NOTE = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8,
@@ -899,5 +901,5 @@ flats_text = score_text(
 
 for cue, text in ((town, town_text), (train, train_text), (flats, flats_text)):
     path = OUT_DIR / f"{cue.id}.music.yaml"
-    path.write_text(text)
+    write_score(path, text)
     print(f"wrote {path}: {cue.end_bar - 1} bars, {(cue.end_bar - 1) * 4 * 60 / cue.bpm:.0f} s")

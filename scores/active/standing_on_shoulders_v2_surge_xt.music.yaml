@@ -10,6 +10,8 @@
 # Subtle polish: bass -1.5 dB; remove 3 close-semitone pad tones
 schema: ambition.musicir.v3
 id: standing_on_shoulders_v2_surge_xt
+created: {at: '2026-10-28T20:52:31-04:00', by: 'GPT-6', basis: declared, commit: 'ambition_music_renderer@f612c6da1d52'}
+composed: {at: '2026-10-28T20:52:31-04:00', by: 'GPT-6', basis: declared, commit: 'ambition_music_renderer@f612c6da1d52'}
 title: Standing on Shoulders v2 - Synthesizer Cathedral
 seed: 2026102819
 timebase:

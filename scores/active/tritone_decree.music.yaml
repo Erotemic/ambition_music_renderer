@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: tritone_decree
+created: {at: '2026-10-19T19:52:07-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@4cd2f94759bc'}
+composed: {at: '2026-10-19T19:52:07-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@4cd2f94759bc'}
 title: The Tritone Decree
 description: >-
   Heavy metal in E Locrian for the Evil dimension (Castle Godwin). A

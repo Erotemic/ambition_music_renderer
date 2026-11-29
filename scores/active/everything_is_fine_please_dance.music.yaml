@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: everything_is_fine_please_dance
+created: {at: '2026-08-07T23:44:22-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@9c65ff6968cc'}
+composed: {at: '2026-11-28T20:05:30-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@957e36fbf129'}
 title: Everything Is Fine, Please Dance
 description: >-
   The amphitheatre's pit band: a swung vaudeville two-beat that keeps grinning

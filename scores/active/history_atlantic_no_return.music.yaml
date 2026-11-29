@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: history_atlantic_no_return
+created: {at: '2026-11-04T00:28:10-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f6640c468cdc'}
+composed: {at: '2026-11-28T15:51:43-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@85f2d0f7d7f0'}
 title: No Return
 description: >-
   The sober cue of the History dimension, for the Door of No Return, the

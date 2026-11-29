@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: spur_of_the_moment
+created: {at: '2026-11-21T14:06:39-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@7c9104efba2c'}
+composed: {at: '2026-11-21T14:06:39-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@7c9104efba2c'}
 title: Spur of the Moment
 description: >-
   A western in A harmonic minor on Am, E and F, in three flavours of one

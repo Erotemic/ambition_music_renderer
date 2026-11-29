@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: artists_guild_chiaroscuro
+created: {at: '2026-05-09T19:03:18-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@760999116c2f'}
+composed: {at: '2026-05-09T19:03:18-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@760999116c2f'}
 title: Chiaroscuro Atelier - Artists Guild Theme
 seed: 2026050921
 notes: >-

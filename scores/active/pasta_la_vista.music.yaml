@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: pasta_la_vista
+created: {at: '2026-10-20T18:03:12-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@ace018fb397b'}
+composed: {at: '2026-10-20T18:03:12-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@ace018fb397b'}
 title: Pasta la Vista
 description: >-
   Upbeat ska for exploring, fighting and puzzling in the Noodle dimension:

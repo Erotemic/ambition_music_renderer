@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: mary_o_flag_victory
+created: {at: '2026-07-25T12:15:41-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@c3ed85b5cb0f'}
+composed: {at: '2026-07-25T12:15:41-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@c3ed85b5cb0f'}
 title: Mary-O Flag Victory
 one_shot: true
 seed: 2026072501

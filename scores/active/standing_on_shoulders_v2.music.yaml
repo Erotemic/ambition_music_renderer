@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: standing_on_shoulders_v2
+created: {at: '2026-10-20T11:45:53-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@ea095e1bf2ad'}
+composed: {at: '2026-10-20T11:45:53-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@ea095e1bf2ad'}
 title: Standing on Shoulders v2
 seed: 2026090506
 notes: 'v2 of the extended boss battle (Jon, 2026-10-20): the extended score with the scholar tuned +18 cents, a reworked

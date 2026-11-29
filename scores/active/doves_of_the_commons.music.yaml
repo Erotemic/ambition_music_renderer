@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: doves_of_the_commons
+created: {at: '2026-05-09T23:24:06-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@388771a4570d'}
+composed: {at: '2026-11-28T19:03:59-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@c2c8d93931b7'}
 title: Doves of the Commons
 description: >-
   The theme of the common folk, for Hobford and for Castle Godwin's back

@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: hobford_goblins
+created: {at: '2026-11-17T23:58:15-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@323357dc950b'}
+composed: {at: '2026-11-17T23:58:15-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@323357dc950b'}
 title: Hobford Goblins
 description: >-
   Level 1's music on the goblin motif of the first goblin tune: the valley by

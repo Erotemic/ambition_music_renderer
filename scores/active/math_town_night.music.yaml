@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: math_town_night
+created: {at: '2026-10-15T00:55:32-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@07a8ab8ab82d'}
+composed: {at: '2026-11-29T00:59:09-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@e9df408f4e88'}
 title: Countably Many Stars
 description: >-
   The night music of the central town of the Math dimension: a bossa nova on a

@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: crooked_lantern
+created: {at: '2026-11-29T02:29:08-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@cc594bd6c3e7'}
+composed: {at: '2026-11-29T02:29:08-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@cc594bd6c3e7'}
 title: The Crooked Lantern
 description: >-
   The warm rooms of the Evil dimension's Searchlight Moor (the Crooked

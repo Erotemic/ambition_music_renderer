@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: the_fire_escape
+created: {at: '2026-10-19T23:20:27-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@5ed1b94abab5'}
+composed: {at: '2026-10-19T23:20:27-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@5ed1b94abab5'}
 title: The Fire Escape
 description: >-
   A lofi beat to study or relax to, led by a tenor sax: C minor at 82 BPM, a

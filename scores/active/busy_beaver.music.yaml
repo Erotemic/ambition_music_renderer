@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: busy_beaver
+created: {at: '2026-07-24T23:10:27-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@86341182c968'}
+composed: {at: '2026-07-24T23:10:27-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@86341182c968'}
 title: Busy Beaver
 seed: 2026072502
 notes: >-

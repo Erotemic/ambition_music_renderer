@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: a_possible_morning
+created: {at: '2026-07-11T20:16:07-04:00', by: 'GPT-5.6', basis: message, commit: 'ambition_music_renderer@4b20cbaa3636'}
+composed: {at: '2026-07-11T20:16:07-04:00', by: 'GPT-5.6', basis: message, commit: 'ambition_music_renderer@4b20cbaa3636'}
 title: A Possible Morning
 seed: 2026071101
 notes: >-

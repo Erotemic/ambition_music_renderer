@@ -39,6 +39,8 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
+from score_record import write_score
+
 BPM = 150
 BAR = F(7, 2)  # quarter-note beats in a bar of 7/8
 OUT = Path(sys.argv[1])
@@ -345,5 +347,5 @@ playback:
   sections:
     - {{id: song, form: [{", ".join(n for n, _, _ in FORM)}], loop: true}}
 """
-OUT.write_text(score)
+write_score(OUT, score)
 print(f"wrote {OUT}: {END_BAR - 1} bars, about {float((END_BAR - 1) * BAR * 60 / BPM):.0f} s")

@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: public_domain_ode_to_joy_source_exact_control
+created: {at: '2026-08-16T16:16:00-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@db572ec5e247'}
+composed: {at: '2026-08-16T16:16:00-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@db572ec5e247'}
 title: "Public Domain Control \u2014 Ode to Joy, Source-Exact SATB Timing"
 one_shot: true
 seed: 2026081602

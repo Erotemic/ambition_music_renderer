@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: history_age_of_sail_trade_winds
+created: {at: '2026-11-05T00:00:31-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@8878fd5845b7'}
+composed: {at: '2026-11-05T00:00:31-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@8878fd5845b7'}
 title: Trade Winds, Bad Intentions
 description: >-
   The Age of Sail of the History dimension: Europe's empires go to sea,

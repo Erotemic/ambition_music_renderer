@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: ninety_five_more_years_orchestral_fury
+created: {at: '2026-08-16T16:16:00-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@db572ec5e247'}
+composed: {at: '2026-08-16T16:16:00-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@db572ec5e247'}
 title: Ninety-Five More Years — Orchestral Fury
 seed: 202608161548
 notes: Complete orchestral redesign of Ninety-Five More Years. The original 483-event piano composition remains intact as

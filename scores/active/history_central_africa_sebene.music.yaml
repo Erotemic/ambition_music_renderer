@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: history_central_africa_sebene
+created: {at: '2026-11-05T02:34:32-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@c47778f8d176'}
+composed: {at: '2026-11-05T02:34:32-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@c47778f8d176'}
 title: Sebene
 description: >-
   Kongo and Ndongo in the History dimension: Congolese rumba, four

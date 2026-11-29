@@ -2,6 +2,8 @@
 # Export adaptive/castle_loop/*.full.ogg; the 56-bar preview is not a loop asset.
 schema: ambition.musicir.v3
 id: castle_crash_override
+created: {at: '2026-10-12T11:49:30-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@33a364224965'}
+composed: {at: '2026-10-12T11:49:30-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@33a364224965'}
 title: Castle Crash Override
 seed: 2026101117
 description: Original 48-bar castle-rock piece with Salamander piano hook, twin guitar solos, and an A-to-D-minor

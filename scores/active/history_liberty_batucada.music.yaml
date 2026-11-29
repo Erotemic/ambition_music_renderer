@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: history_liberty_batucada
+created: {at: '2026-11-29T01:21:08-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@a51a7ffe71c9'}
+composed: {at: '2026-11-29T01:21:08-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@a51a7ffe71c9'}
 title: Liberty Batucada
 description: >-
   The History dimension's rooms of the end of slavery in the Americas: the

@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: glider_gun
+created: {at: '2026-11-25T10:26:44-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@57e7d0704e88'}
+composed: {at: '2026-11-25T10:26:44-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@57e7d0704e88'}
 title: Glider Gun
 description: >-
   The Perfect Cellular Automaton's fight. Heavy metal in E Lydian at 160

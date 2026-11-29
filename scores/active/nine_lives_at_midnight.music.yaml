@@ -9,6 +9,8 @@
 # because the checked-in SFZ catalog has no corresponding Japanese roles.
 schema: ambition.musicir.v3
 id: nine_lives_at_midnight
+created: {at: '2026-09-07T15:15:44-04:00', by: 'GPT-6 Astra Pro', basis: declared, commit: 'ambition_music_renderer@1f8aedf7a422'}
+composed: {at: '2026-09-07T15:15:44-04:00', by: 'GPT-6 Astra Pro', basis: declared, commit: 'ambition_music_renderer@1f8aedf7a422'}
 title: Nine Lives at Midnight
 seed: 2026090701
 description: 'Original ninja rooftop/action theme. A repeated-note leap and falling answer anchor an explicit, hand-voiced

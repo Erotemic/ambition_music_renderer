@@ -1,6 +1,8 @@
 # Galvanic March - Wolfenstein's boss fight. Written by a generator; the score is the source.
 schema: ambition.musicir.v3
 id: galvanic_march
+created: {at: '2026-10-17T18:32:52-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f0bb6dd97ba4'}
+composed: {at: '2026-10-17T18:32:52-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f0bb6dd97ba4'}
 title: Galvanic March (Wolfenstein)
 description: 'Wolfenstein''s boss fight. A stiff brass march in C minor for his first phase, which detunes into a howling
   theremin theme for the second: the howl is the march tune itself, slowed and glided. Enraged, both at once.'

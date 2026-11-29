@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: local_17
+created: {at: '2026-11-25T14:35:08-05:00', by: 'Codex', basis: declared, commit: 'ambition_music_renderer@daaf2149ada9'}
+composed: {at: '2026-11-25T14:35:08-05:00', by: 'Codex', basis: declared, commit: 'ambition_music_renderer@daaf2149ada9'}
 title: Local 17
 description: >-
   A fiddle tune for the records clerks. The two fiddles exchange the melody over a reed

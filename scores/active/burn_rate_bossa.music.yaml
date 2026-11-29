@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: burn_rate_bossa
+created: {at: '2026-06-20T05:28:52+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition@393b850cfbc9'}
+composed: {at: '2026-06-20T05:28:52+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition@393b850cfbc9'}
 title: Burn Rate Bossa
 seed: 2026062034
 notes: 'New cue: sunny corporate bossa/elevator-villain music with a sinister undertone. It gives the tech biome

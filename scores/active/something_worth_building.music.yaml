@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: something_worth_building
+created: {at: '2026-07-22T18:52:58-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@c7cff76cbc78'}
+composed: {at: '2026-07-22T18:52:58-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@c7cff76cbc78'}
 title: Something Worth Building
 seed: 2026072101
 notes: >-

@@ -18,6 +18,8 @@
 
 schema: ambition.musicir.v3
 id: standing_on_shoulders_extended_boss_guitar_quartet
+created: {at: '2026-10-28T09:34:26-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@b536082f2d87'}
+composed: {at: '2026-10-28T09:34:26-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@b536082f2d87'}
 title: Standing on Shoulders - Extended Boss, Four-Guitar Ensemble (Original Key)
 seed: 2026102802
 timebase: {ppq: 960}

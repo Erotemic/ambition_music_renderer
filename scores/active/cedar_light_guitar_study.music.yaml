@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: cedar_light_guitar_study
+created: {at: '2026-08-07T23:44:22-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@9c65ff6968cc'}
+composed: {at: '2026-08-07T23:44:22-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@9c65ff6968cc'}
 title: Cedar Light - Angelic Full Ensemble
 seed: 202608072047
 notes: 'Large-ensemble revision of Cedar Light. The long-ringing open-position acoustic rhythm guitar remains the spine, but

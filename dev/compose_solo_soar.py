@@ -31,6 +31,8 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
+from score_record import write_score
+
 CUT = sys.argv[1]
 OUT = Path(sys.argv[2])
 assert CUT in ("short", "long")
@@ -513,5 +515,5 @@ playback:
   sections:
     - {{id: song, form: [{", ".join(n for n, _, _ in FORM_RANGES)}], loop: true}}
 """
-OUT.write_text(score)
+write_score(OUT, score)
 print(f"wrote {OUT}: {END_BAR - 1} bars, about {seconds:.0f} s")

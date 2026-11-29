@@ -1,5 +1,7 @@
 schema: ambition.music.v1
 id: salt_steel_and_starlight
+created: {at: '2026-09-05T15:14:28-04:00', by: 'GPT-5.6 Sol', basis: declared, commit: 'ambition_music_renderer@c502478f0c61'}
+composed: {at: '2026-09-05T15:14:28-04:00', by: 'GPT-5.6 Sol', basis: declared, commit: 'ambition_music_renderer@c502478f0c61'}
 title: Salt, Steel, and Starlight
 description: 'A new cinematic pirate jig: lantern-lit opening, swaggering deck chorus, cutlass chase, dead-calm threat, broadside climax,
   and victorious horizon coda.'

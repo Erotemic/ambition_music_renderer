@@ -1,5 +1,7 @@
 schema: ambition.musicir.v2
 id: liszt_hungarian_rhapsody_no2_orchestra
+created: {at: '2026-08-16T22:04:40-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@e7d1a5c8c2be'}
+composed: {at: '2026-08-16T22:04:40-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@e7d1a5c8c2be'}
 title: "Liszt \u2014 Hungarian Rhapsody No. 2, S.244/2 \u2014 full orchestra"
 notes: Self-contained historically anchored orchestral reconstruction. The current role-based string writing is preserved,
   while winds, brass, and percussion use the denser full-work family scaffold from the earlier orchestral realization. Every

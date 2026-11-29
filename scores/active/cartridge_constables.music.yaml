@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: cartridge_constables
+created: {at: '2026-05-09T23:24:06-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@388771a4570d'}
+composed: {at: '2026-11-28T20:35:16-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@c0664b0d227d'}
 title: Cartridge Constables
 description: >-
   The platform police on patrol, as a chiptune march on Surge XT chip voices:

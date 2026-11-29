@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: shoulders_at_rest
+created: {at: '2026-10-14T22:56:16-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@a1b3360c9662'}
+composed: {at: '2026-10-14T22:56:16-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@a1b3360c9662'}
 title: Shoulders at Rest
 description: >-
   The town music of the Math dimension: limestone and whitewash terraces on a clear morning. It is the

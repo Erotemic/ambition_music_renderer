@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: how_to_kill_a_mockingbird
+created: {at: '2026-05-10T09:55:30-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@1337d2b4cc4a'}
+composed: {at: '2026-05-10T09:55:30-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@1337d2b4cc4a'}
 title: How to Kill a Mockingbird
 seed: 2026051004
 notes: >-

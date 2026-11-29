@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: pivot_protocol
+created: {at: '2026-06-20T05:28:52+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition@393b850cfbc9'}
+composed: {at: '2026-11-28T20:18:50-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@9e5d16efacf6'}
 title: Pivot Protocol
 description: >-
   Electroclash for a startup that never changes its pitch deck: one riff and

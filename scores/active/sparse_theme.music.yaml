@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: sparse_theme
+created: {at: '2026-10-12T20:51:06-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@fcbec6ef4bdb'}
+composed: {at: '2026-10-12T20:51:06-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@fcbec6ef4bdb'}
 title: Sparse Theme
 description: >-
   Mary-O worlds 2-1 and 2-3, the desert. Support Theme is her play on a ground theme and

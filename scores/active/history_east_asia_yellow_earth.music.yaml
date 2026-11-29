@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: history_east_asia_yellow_earth
+created: {at: '2026-11-03T18:57:42-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@2e74f05bc07a'}
+composed: {at: '2026-11-28T23:51:46-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@e7306b51241a'}
 title: Yellow Earth, Long Sky
 description: >-
   The History dimension's East Asia and steppe floor, from the Mammoth Steppe

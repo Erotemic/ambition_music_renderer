@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: gradient_ascent
+created: {at: '2026-07-02T15:58:39+00:00', by: 'Claude Fable 5', basis: declared, commit: 'ambition_music_renderer@e590ba44a6e8'}
+composed: {at: '2026-07-02T15:58:39+00:00', by: 'Claude Fable 5', basis: declared, commit: 'ambition_music_renderer@e590ba44a6e8'}
 title: Gradient Ascent
 seed: 2026070208
 notes: >-

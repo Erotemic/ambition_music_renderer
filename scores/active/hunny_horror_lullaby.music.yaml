@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: hunny_horror_lullaby
+created: {at: '2026-11-29T01:30:42-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@a28bd9b53044'}
+composed: {at: '2026-11-29T01:30:42-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@a28bd9b53044'}
 title: Hunny's Lullaby
 description: >-
   The Hunny Horror's boss fight: a music-box lullaby that goes wrong. His

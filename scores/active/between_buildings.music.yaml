@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: between_buildings
+created: {at: '2026-11-25T14:59:58-05:00', by: 'Codex', basis: declared, commit: 'ambition_music_renderer@dd2076254a6e'}
+composed: {at: '2026-11-25T14:59:58-05:00', by: 'Codex', basis: declared, commit: 'ambition_music_renderer@dd2076254a6e'}
 title: Between Buildings
 description: >-
   A walking pulse in F-sharp minor, with an electric piano melody and a spare vibraphone answer.

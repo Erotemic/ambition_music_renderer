@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: series_a_bloodbath
+created: {at: '2026-06-20T04:15:53+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition@735512fdaecc'}
+composed: {at: '2026-11-28T20:27:08-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@4b6891868386'}
 title: Series A Bloodbath
 description: >-
   A tango for Capital, the Business dimension's city: a negotiation danced as

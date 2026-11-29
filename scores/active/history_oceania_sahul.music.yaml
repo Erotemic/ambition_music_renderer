@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: history_oceania_sahul
+created: {at: '2026-11-03T18:57:42-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@2e74f05bc07a'}
+composed: {at: '2026-11-28T23:40:13-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@26a8c49ffe27'}
 title: Sahul
 description: >-
   The Oceania floor of the History dimension: a rock band with a didgeridoo

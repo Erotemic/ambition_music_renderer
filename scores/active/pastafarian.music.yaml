@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: pastafarian
+created: {at: '2026-10-20T15:56:03-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@c2b92d20b498'}
+composed: {at: '2026-10-20T15:56:03-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@c2b92d20b498'}
 title: Pastafarian
 description: >-
   Reggae for the Noodle dimension: G major at 76 BPM, a one-drop groove that

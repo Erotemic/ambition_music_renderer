@@ -34,6 +34,8 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
+from score_record import write_score
+
 BPM = 118
 OUT = Path(sys.argv[1])
 rng = random.Random(10_000_000)  # a 10-Q
@@ -579,5 +581,5 @@ playback:
   sections:
     - {{id: song, form: [hold, joining, results, guidance, q_and_a, beat_expectations, close], loop: true}}
 """
-OUT.write_text(score)
+write_score(OUT, score)
 print(f"wrote {OUT}: {END_BAR - 1} bars, about {(END_BAR - 1) * 4 * 60 / BPM:.0f} s")

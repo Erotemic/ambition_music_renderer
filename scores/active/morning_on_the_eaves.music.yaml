@@ -8,6 +8,8 @@
 # receives the same note/controller/reverb history at both boundaries.
 schema: ambition.musicir.v3
 id: morning_on_the_eaves
+created: {at: '2026-09-07T17:33:10-04:00', by: 'GPT-5.6 Sol', basis: declared, commit: 'ambition_music_renderer@cbdb05aa426f'}
+composed: {at: '2026-09-07T17:33:10-04:00', by: 'GPT-5.6 Sol', basis: declared, commit: 'ambition_music_renderer@cbdb05aa426f'}
 title: Morning on the Eaves
 seed: 2026090703
 description: 'Soft major-key ninja-zone ambience: a rising D-major pentatonic koto hook, warm pizzicato double bass, broad orchestral strings, sparse shamisen glints, and a distant shakuhachi answering from beyond the courtyard.'

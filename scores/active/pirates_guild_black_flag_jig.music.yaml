@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: pirates_guild_black_flag_jig
+created: {at: '2026-05-09T19:03:18-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@760999116c2f'}
+composed: {at: '2026-05-09T19:03:18-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@760999116c2f'}
 title: Black Flag Jig - Pirates Guild Theme
 seed: 2026050917
 notes: >-

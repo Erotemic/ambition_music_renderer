@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: dinosaur_liberators_adaptive
+created: {at: '2026-10-10T22:40:24-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f915621186fe'}
+composed: {at: '2026-10-10T22:40:24-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f915621186fe'}
 title: Dinosaur Liberators - the primeval trail (adaptive)
 description: >-
   The adaptive arrangement of dinosaur_liberators for the primeval trail. The game plays

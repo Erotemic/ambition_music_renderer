@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: broken_transmitter
+created: {at: '2026-07-02T15:01:27+00:00', by: 'Claude Fable 5', basis: declared, commit: 'ambition_music_renderer@5a955c3f0421'}
+composed: {at: '2026-09-07T22:04:12-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@b30f96d563ed'}
 title: Broken Transmitter
 description: A folk-rock transmission with a memorable guitar refrain, interrupted by a mechanical shadow and recovered
   in a quiet final verse.

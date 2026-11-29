@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: smirking_behemoth_boss
+created: {at: '2026-05-31T18:07:47-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@db3318ba6af3'}
+composed: {at: '2026-05-31T18:07:47-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@db3318ba6af3'}
 title: You Have To Cut The Rope
 seed: 2026053006
 notes: 'Original parody-boss cue for Smirking Behemoth. It is meant to rhyme with the Grinning Colossus / rope-cut boss energy without quoting a melody: goofy minor rock stomp, cheap organ grin, bubble-laser bell hits, and a sing-song contour that keeps answering itself like a nursery rhyme gone wrong. Built as a legally distinct instrumental boss loop for authoring previews. Mix pass 2 raises the intro/outro floor and keeps the minimum rhythmic business higher so loop boundaries feel less exposed. Mix pass 3 removes the soft wobbling synth/choir whirr by dropping the sine-like sub layer, replacing the bubble synth doubling with bells only, and pulling the pad out of sustained loop sections.'

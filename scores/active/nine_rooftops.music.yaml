@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: nine_rooftops
+created: {at: '2026-10-19T23:50:21-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@14bd7fe86c21'}
+composed: {at: '2026-10-19T23:50:21-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@14bd7fe86c21'}
 title: Nine Rooftops, No Footsteps
 description: >-
   A ninja song: D in the miyako-bushi scale at 144 BPM. A shamisen ostinato

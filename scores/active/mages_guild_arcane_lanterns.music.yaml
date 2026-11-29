@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: mages_guild_arcane_lanterns
+created: {at: '2026-05-09T19:03:18-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@760999116c2f'}
+composed: {at: '2026-05-09T19:03:18-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@760999116c2f'}
 title: Arcane Lanterns - Mages Guild Theme
 seed: 2026050912
 notes: >-

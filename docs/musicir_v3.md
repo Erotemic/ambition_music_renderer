@@ -117,6 +117,33 @@ This separation gives two useful identities:
 - `compiled_score_fingerprint`: the actual synthesis/form contract; source-only
   renames and provenance do not change it.
 
+## Score records: `created` and `composed`
+
+Every active score carries two lines under its `id:` that say where it came
+from (`dev/score_record.py`):
+
+```yaml
+created: {at: '2026-05-07T00:38:24+00:00', by: 'Claude Opus 4.7', basis: declared, commit: 'ambition@a03c1d7f4423'}
+composed: {at: '2026-10-10T22:28:27-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@1a384d59d7ae'}
+```
+
+`created` is the commit that first added the score and never changes.
+`composed` is the composition the score is now: the same as `created` until
+the score is recomposed (a new arrangement or style, a remaster), then that
+rework's. A tweak does not change `composed`; Git records tweaks. `by` is the
+model and `basis` its evidence: `measured` (the resource ledger), `declared`
+(a `Co-Authored-By` trailer), `message` (a model named in the message),
+`unsigned` (no model named: GPT, by Jon's rule) or `stated` (written by hand
+before the commit).
+
+The renderer does not read these lines: they change no fingerprint and
+render nothing again. A composer writes through `score_record.write_score`,
+which keeps the records of the file it replaces. Write or update them with
+`scripts/regen/music_provenance.py`: `--stamp <cue> --by '<model>'` for a new
+score before its commit (`--recomposed` for a rework), `--fill` from Git
+after it. `scripts/tests/test_music_score_records.py` refuses a committed
+score without them.
+
 ## Exact clips and materials
 
 An exact clip may contain `events` inline or `use` a reusable event material.

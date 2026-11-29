@@ -28,6 +28,8 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
+from score_record import write_score
+
 BPM = 150  # quarter notes; a 6/8 bar is three of them
 OUT = Path(sys.argv[1])
 rng = random.Random(1715)
@@ -488,5 +490,5 @@ playback:
     - {{id: intro, form: [intro]}}
     - {{id: song, form: [sail, jig, sail_again, shanty, storm, home], loop: true}}
 """
-OUT.write_text(score)
+write_score(OUT, score)
 print(f"wrote {OUT}: {END_BAR - 1} bars, {(END_BAR - 1) * 3 * 60 / BPM:.0f} s")

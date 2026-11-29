@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: history_africa_first_footsteps
+created: {at: '2026-11-03T18:57:42-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@2e74f05bc07a'}
+composed: {at: '2026-11-03T18:57:42-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@2e74f05bc07a'}
 title: First Footsteps
 description: >-
   The Africa floor of the History dimension, from the Cradle in the Rift

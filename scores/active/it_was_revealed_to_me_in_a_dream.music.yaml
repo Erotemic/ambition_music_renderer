@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: it_was_revealed_to_me_in_a_dream
+created: {at: '2026-10-20T17:09:34-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f90b34c7a0ec'}
+composed: {at: '2026-10-20T17:09:34-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f90b34c7a0ec'}
 title: It Was Revealed to Me in a Dream
 description: >-
   Holy reggae for exploring the Noodle dimension, with a combat layer: D major

@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: shareholder_ritual
+created: {at: '2026-06-20T05:28:52+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition@393b850cfbc9'}
+composed: {at: '2026-11-28T21:01:49-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@37a59a1c44a0'}
 title: Shareholder Ritual
 description: >-
   A mass for quarterly growth in waltz time: a pipe organ waltz, a men's

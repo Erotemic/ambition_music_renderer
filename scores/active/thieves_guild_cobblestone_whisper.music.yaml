@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: thieves_guild_cobblestone_whisper
+created: {at: '2026-05-09T19:03:18-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@760999116c2f'}
+composed: {at: '2026-11-28T21:10:14-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@a89fcc01d39e'}
 title: Cobblestone Whisper
 description: >-
   The Thieves Guild's theme: stealth jazz from a small band in a dark street.

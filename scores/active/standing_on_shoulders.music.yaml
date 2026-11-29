@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: standing_on_shoulders
+created: {at: '2026-05-18T23:22:38+00:00', by: 'Claude Sonnet 4.6', basis: declared, commit: 'ambition@c2996e24d7fc'}
+composed: {at: '2026-09-05T22:58:43-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@ae76d628d72e'}
 title: Standing on Shoulders
 seed: 2026051802
 notes: >-

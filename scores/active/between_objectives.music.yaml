@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: between_objectives
+created: {at: '2026-07-02T18:39:15+00:00', by: 'Claude Fable 5, Claude Opus 4.8', basis: declared, commit: 'ambition_music_renderer@79b0c7979324'}
+composed: {at: '2026-07-02T18:39:15+00:00', by: 'Claude Fable 5, Claude Opus 4.8', basis: declared, commit: 'ambition_music_renderer@79b0c7979324'}
 title: Between Objectives
 seed: 2026070212
 notes: >-

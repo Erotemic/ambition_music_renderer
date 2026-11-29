@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: iron_toccata
+created: {at: '2026-10-19T22:16:55-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@c23a0fe9b8c8'}
+composed: {at: '2026-10-19T22:16:55-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@c23a0fe9b8c8'}
 title: The Iron Toccata
 description: >-
   Neoclassical heavy metal in F# harmonic minor at 152 BPM: an organ

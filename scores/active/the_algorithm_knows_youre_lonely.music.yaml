@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: the_algorithm_knows_youre_lonely
+created: {at: '2026-06-20T04:15:53+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition@735512fdaecc'}
+composed: {at: '2026-06-20T04:15:53+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition@735512fdaecc'}
 title: The Algorithm Knows You're Lonely - 3AM in the Server Farm
 seed: 60451123
 notes: >-

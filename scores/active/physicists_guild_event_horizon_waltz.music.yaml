@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: physicists_guild_event_horizon_waltz
+created: {at: '2026-05-09T19:03:18-04:00', by: 'GPT', basis: unsigned, commit: 'ambition@760999116c2f'}
+composed: {at: '2026-11-28T21:38:28-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@fc17a42c4430'}
 title: Event Horizon Waltz - Physicists Guild Theme
 description: >-
   A D minor waltz that falls into a black hole. A theremin sings it over an

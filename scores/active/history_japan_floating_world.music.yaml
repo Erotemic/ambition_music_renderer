@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: history_japan_floating_world
+created: {at: '2026-11-05T00:19:41-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@d599141f011a'}
+composed: {at: '2026-11-05T00:19:41-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@d599141f011a'}
 title: Floating World
 description: >-
   Edo and Meiji Tokyo in the History dimension. Edo's floating world was its

@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: history_east_asia_ink_and_silk
+created: {at: '2026-11-04T16:45:59-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@937fc61650ad'}
+composed: {at: '2026-11-04T16:45:59-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@937fc61650ad'}
 title: Ink and Silk
 description: >-
   The courts of East Asia in the History dimension: Song Hangzhou, Joseon

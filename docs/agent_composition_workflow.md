@@ -106,6 +106,17 @@ Avoid cue-specific renderer exceptions. If multiple compositions need the same
 capability, improve a common v3 semantic, public generator, instrument knowledge,
 or processing capability and add a generic test.
 
+A new score, or a rework, records itself before its commit:
+
+```bash
+python3 scripts/regen/music_provenance.py --stamp <cue> --by '<your model>'               # a new score
+python3 scripts/regen/music_provenance.py --stamp <cue> --by '<your model>' --recomposed  # a rework
+```
+
+A rework also keeps the old version as `scores/archive/<cue>_vN.music.yaml`;
+the Git history and the asset inspector read that as the new composition.
+See [score records](musicir_v3.md#score-records-created-and-composed).
+
 ## 6. Preserve legacy regeneration
 
 Any change to shared compilation or generation code must keep:

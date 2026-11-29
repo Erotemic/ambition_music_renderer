@@ -32,6 +32,8 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
+from score_record import write_score
+
 BPM = 160
 OUT = Path(sys.argv[1])
 rng = random.Random(1932)
@@ -407,5 +409,5 @@ playback:
   sections:
     - {{id: fight, form: [{", ".join(n for n, _, _ in FORM)}], loop: true}}
 """
-OUT.write_text(score)
+write_score(OUT, score)
 print(f"wrote {OUT}: {END_BAR - 1} bars, about {(END_BAR - 1) * 4 * 60 / BPM:.0f} s")

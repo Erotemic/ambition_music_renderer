@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: spaghetti_western
+created: {at: '2026-10-20T18:17:02-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@46df7c03776d'}
+composed: {at: '2026-10-20T18:17:02-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@46df7c03776d'}
 title: Spaghetti Western
 description: >-
   Minor-key ska with a twang for exploring, fighting and puzzling in the

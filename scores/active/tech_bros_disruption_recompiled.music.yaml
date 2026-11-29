@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: tech_bros_disruption_recompiled
+created: {at: '2026-07-11T22:02:01-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@ede0ad103680'}
+composed: {at: '2026-07-11T22:02:01-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@ede0ad103680'}
 title: Disruption Index - Extended Cut (Register Study)
 seed: 25048391
 notes: >-

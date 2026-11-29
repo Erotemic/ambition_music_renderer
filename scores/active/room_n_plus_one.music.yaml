@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: room_n_plus_one
+created: {at: '2026-08-16T11:07:20-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@969e645b0091'}
+composed: {at: '2026-08-16T11:07:20-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@969e645b0091'}
 title: Room N+1
 seed: 202608160937
 notes: 'Dedicated Hilbert''s Hotel lobby theme: an elegant, faintly impossible chamber waltz led by the reception-desk

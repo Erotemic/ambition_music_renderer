@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: billions_and_billions
+created: {at: '2026-10-29T22:55:29-04:00', by: 'Claude Fable 5.1', basis: declared, commit: 'ambition_music_renderer@6e38c19fdcb4'}
+composed: {at: '2026-10-29T22:55:29-04:00', by: 'Claude Fable 5.1', basis: declared, commit: 'ambition_music_renderer@6e38c19fdcb4'}
 title: Billions and Billions
 description: >-
   Carl Stargan's song: a cosmic orchestral single in D major at 96 BPM. A

@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: the_sun_is_a_group_project
+created: {at: '2026-08-07T23:44:22-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@9c65ff6968cc'}
+composed: {at: '2026-11-28T19:11:59-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@16e0954c53e5'}
 title: The Sun Is a Group Project
 description: >-
   Sunny indie pop for the radio. The sun shines because hydrogen fuses and

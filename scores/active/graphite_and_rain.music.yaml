@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: graphite_and_rain
+created: {at: '2026-10-19T23:20:27-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@0c2351c1c497'}
+composed: {at: '2026-10-19T23:20:27-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@0c2351c1c497'}
 title: Graphite and Rain
 description: >-
   A lofi beat to study or relax to: D-flat major at 76 BPM, a laid-back

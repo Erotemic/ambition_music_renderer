@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: elemental_mine_deep_shift
+created: {at: '2026-11-29T02:37:09-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@b919e0184aa0'}
+composed: {at: '2026-11-29T02:37:09-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@b919e0184aa0'}
 title: The Deep Shift
 description: >-
   The Elemental Mine's underground: a miners' work song in D Dorian, horns

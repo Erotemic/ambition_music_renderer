@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: blazingly_fast
+created: {at: '2026-09-01T12:43:36-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@8ab9a7297cbf'}
+composed: {at: '2026-09-01T20:32:21-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@790695829ff9'}
 title: Blazingly Fast
 seed: 2026090101
 notes: 'V34 extends the garage-blues loop to 144 bars and gives its sax density a longer arc: a foreground vibrato whine pulls the first fast

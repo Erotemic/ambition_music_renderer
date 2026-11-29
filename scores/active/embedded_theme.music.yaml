@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: embedded_theme
+created: {at: '2026-10-11T00:01:26-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f0ff76ed0706'}
+composed: {at: '2026-10-11T13:40:57-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@5a3a4f4022e9'}
 title: Embedded Theme
 description: >-
   Mary-O world 1-2, the level below the ground. Support Theme is her play on a ground

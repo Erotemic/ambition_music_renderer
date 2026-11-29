@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: support_theme
+created: {at: '2026-07-06T11:47:29-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@9b55156fad3b'}
+composed: {at: '2026-07-06T11:47:29-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@9b55156fad3b'}
 title: Support Theme
 seed: 2026070610
 notes: Bass-context polish pass for the 8-bit platformer support cue. The rewritten lead, drum feel, and loop structure are

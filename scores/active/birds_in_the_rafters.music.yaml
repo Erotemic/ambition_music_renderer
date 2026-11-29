@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: birds_in_the_rafters
+created: {at: '2026-08-08T23:42:22-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@dd9fc1014cac'}
+composed: {at: '2026-08-08T23:42:22-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@dd9fc1014cac'}
 title: Birds in the Rafters
 seed: 202608082129
 notes: Standalone song grown from the strongest Birds in the Rafters room of Cedar Light. Choir-free acoustic folk ensemble centered on Drop-D ringing guitar, harmony-locked cross-picking, two complementary banjo voices, upright bass, restrained folk drums, harp, sparse violin, and occasional woodwind breath. The form develops continuously inside one harmonic world rather than moving between medley rooms.

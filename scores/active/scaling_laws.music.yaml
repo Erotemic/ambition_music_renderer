@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: scaling_laws
+created: {at: '2026-06-20T04:51:40+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition@89a34888b24e'}
+composed: {at: '2026-06-20T04:51:40+00:00', by: 'Claude Opus 4.8', basis: declared, commit: 'ambition@89a34888b24e'}
 title: Scaling Laws - It Keeps Getting Better As It Gets Bigger
 seed: 80264417
 notes: >-

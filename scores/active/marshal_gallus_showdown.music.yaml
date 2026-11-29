@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: marshal_gallus_showdown
+created: {at: '2026-11-20T11:54:27-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f2031a4ac24a'}
+composed: {at: '2026-11-20T11:54:27-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f2031a4ac24a'}
 title: Cock of the Walk
 description: >-
   Marshal Gallus's fight in the Ore Corral: a standoff on a lone trumpet, the

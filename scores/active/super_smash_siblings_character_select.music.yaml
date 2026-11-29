@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: super_smash_siblings_character_select
+created: {at: '2026-08-06T23:37:35-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@f363149e4f7e'}
+composed: {at: '2026-08-06T23:37:35-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@f363149e4f7e'}
 title: Roster Ignition - Super Smash Siblings Character Select
 seed: 2026080602
 notes: 'High-energy symphonic character-selection loop for Super Smash Siblings. The opening roster hook and answer remain the identity anchor, while later sections use close chord-tone variations of those phrases, two related woodwind relays, changing orchestral colors, and a delayed literal return. The 104-bar form gives character browsing more time before the loop becomes apparent without leaving the original E-minor harmonic and rhythmic language. The final surge hands directly back to the opening E-minor hit. All orchestral roles prefer the existing Sonatina/VCSL SFZ libraries and retain General MIDI fallbacks.'

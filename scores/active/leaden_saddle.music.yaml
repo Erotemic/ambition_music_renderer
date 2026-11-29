@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: leaden_saddle
+created: {at: '2026-11-20T11:54:27-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f2031a4ac24a'}
+composed: {at: '2026-11-20T11:54:27-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@f2031a4ac24a'}
 title: The Leaden Saddle
 description: >-
   The Frontier dimension: Dry Dock, a spaceport town in a desert pass. The

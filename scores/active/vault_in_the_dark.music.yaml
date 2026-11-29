@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: vault_in_the_dark
+created: {at: '2026-10-20T19:58:57-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@09fecf89ea89'}
+composed: {at: '2026-10-20T19:58:57-04:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@09fecf89ea89'}
 title: Vault in the Dark
 description: >-
   Dark synth in D minor at 110 BPM in a half-time swagger, for exploring

@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: super_smash_siblings_theme
+created: {at: '2026-08-06T23:37:35-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@f363149e4f7e'}
+composed: {at: '2026-08-06T23:37:35-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@f363149e4f7e'}
 title: Raise the Banner - Super Smash Siblings Main Theme
 seed: 2026080601
 notes: >-

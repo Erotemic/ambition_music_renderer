@@ -41,6 +41,8 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
+from score_record import write_score
+
 BPM = 80
 OUT = Path(sys.argv[1])
 #: The lead sings the theme an octave below where it is written, so its held
@@ -605,5 +607,5 @@ playback:
     - {{id: intro, form: [intro]}}
     - {{id: song, form: [theme, bridge, dub, theme_2], loop: true}}
 """
-OUT.write_text(score)
+write_score(OUT, score)
 print(f"wrote {OUT}: {END_BAR - 1} bars, {(END_BAR - 1) * 4 * 60 / BPM:.0f} s")

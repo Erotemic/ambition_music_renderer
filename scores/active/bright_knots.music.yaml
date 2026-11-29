@@ -1,5 +1,7 @@
 schema: ambition.musicir.v3
 id: bright_knots
+created: {at: '2026-08-08T20:25:43-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@7f2cac69d509'}
+composed: {at: '2026-11-28T19:44:43-05:00', by: 'Claude Opus 5.5', basis: declared, commit: 'ambition_music_renderer@743474c396ad'}
 title: Bright Knots
 description: >-
   Fusion for the radio, tied together by one knot: a supersaw rise, a hit

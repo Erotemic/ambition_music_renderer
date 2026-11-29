@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: cedar_light_many_rooms
+created: {at: '2026-08-08T20:25:43-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@7f2cac69d509'}
+composed: {at: '2026-08-08T20:25:43-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@7f2cac69d509'}
 title: Cedar Light - Procession of Many Rooms (Drop-D Bloom and Low Banjo Lead Rehearsal)
 seed: 202608081810
 notes: Linked-medley rehearsal using Glass Chapel as the guitar-articulation reference. Rhythm acoustic now uses Drop D for

@@ -1,5 +1,7 @@
 schema: ambition.musicir.v1
 id: pulse_drift_voyage
+created: {at: '2026-05-07T21:54:02+00:00', by: 'Claude Opus 4.7', basis: declared, commit: 'ambition@dd345f1a7999'}
+composed: {at: '2026-05-07T21:54:02+00:00', by: 'Claude Opus 4.7', basis: declared, commit: 'ambition@dd345f1a7999'}
 title: Pulse Drift Voyage
 seed: 20260507_3
 notes: >-
