@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: form_27_b
+  title: Form 27-B
+  version_id: 0adf21b21cdcb380:c24489d528e2
+  render_hash: 0adf21b21cdcb380
+  preview_sha256: c24489d528e2f426532b0fd0a8f06772d98bec90ee9d8baa7566f97d8ac94d34
+  preview_path: generated/form_27_b/.versioned/0adf21b21cdcb380/preview/form_27_b_0adf21b21cdcb380.full_soundtrack_preview.ogg
+  manifest_path: generated/form_27_b/.versioned/0adf21b21cdcb380/form_27_b_0adf21b21cdcb380.adaptive_manifest.json
+  manifest_sha256: cbbacf1d53cdaaae97852ebc9c8473b06e8bb40232b9bed7837742f7af7ab220
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/form_27_b.music.yaml
+  score_sha256_at_review: d29452f295fbd1910f5baed2990ca38776ddc66c852b8aa84d59f2523e9b80c9
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.1
+  label: Acceptable
+  notes: Pretty ok. Don't know how much I like the bass clarinet, but its fine. Hopefully a stronger model can find
+    a revision to make it work.
+  issues: []
+  furthest_played_seconds: 88.892
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-25T20:18:31Z'
+  updated_at: '2026-11-25T20:18:31Z'
+  reviewed_at: '2026-11-25T20:18:31Z'
+history: []

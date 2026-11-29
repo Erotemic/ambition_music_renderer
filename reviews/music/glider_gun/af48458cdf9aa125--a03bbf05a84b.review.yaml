@@ -1,0 +1,35 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: glider_gun
+  title: Glider Gun
+  version_id: af48458cdf9aa125:a03bbf05a84b
+  render_hash: af48458cdf9aa125
+  preview_sha256: a03bbf05a84bc18cdc2c1af17c980a2064b9b21e86562f772af6699c25f6f2df
+  preview_path: generated/glider_gun/.versioned/af48458cdf9aa125/preview/glider_gun_af48458cdf9aa125.full_soundtrack_preview.ogg
+  manifest_path: generated/glider_gun/.versioned/af48458cdf9aa125/glider_gun_af48458cdf9aa125.adaptive_manifest.json
+  manifest_sha256: 9076dfd28ddc8c556be3851226976ccc5642a2b9b3362bbe645de8ee2b5e5793
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/glider_gun.music.yaml
+  score_sha256_at_review: f3f24c31520f6c22a7b05bc645135a40fca3e2f103c590096d82d426a8c16f91
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 8.0
+  label: Strong
+  notes: This is fun. I love that is a literal automata, and it sounds pretty good in most parts too. This is not
+    easy listening, but I think it works well for what it is, and it sounds like video game music. The only issue
+    is that it might not loop well. Not sure if the version I'm hearing has the intro separated from a looping body
+    for actual gameplay. We definitely want that, but I'm kinda digging this. The choir might be a bit much though.
+    I might want to remove that, will probably need to A-B that decision.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-11-25T16:47:41Z'
+  updated_at: '2026-11-25T16:48:27Z'
+  reviewed_at: '2026-11-25T16:48:27Z'
+history: []

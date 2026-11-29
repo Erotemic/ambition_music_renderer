@@ -1,0 +1,33 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: pivot_protocol
+  title: Pivot Protocol
+  version_id: 358fb53dbacee6a8:c4bc72c55aca
+  render_hash: 358fb53dbacee6a8
+  preview_sha256: c4bc72c55aca2a767f421d4cb62e41da905d84a58314bb95d17537a1ff5e78f2
+  preview_path: generated/pivot_protocol/.versioned/358fb53dbacee6a8/preview/pivot_protocol_358fb53dbacee6a8.full_soundtrack_preview.ogg
+  manifest_path: generated/pivot_protocol/.versioned/358fb53dbacee6a8/pivot_protocol_358fb53dbacee6a8.adaptive_manifest.json
+  manifest_sha256: 7a74be89749c771fa74d1436a6b14989d5acb2e5d21449172bd8fa3f6755741b
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/pivot_protocol.music.yaml
+  score_sha256_at_review: 31a8c6e2db8ab55b890581d8168bc05bbdf7e5dd23d18c7fb068169af99aaf7a
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 2.3
+  label: Replace
+  notes: I don't like the instruments used. It doesn't feel good at all. It's still bleh, moves around to much.
+    Yeah, it just sounds bad in every part.
+  issues:
+  - instrumentation
+  furthest_played_seconds: 76.193
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-29T21:06:54Z'
+  updated_at: '2026-11-29T21:06:54Z'
+  reviewed_at: '2026-11-29T21:06:54Z'
+history: []

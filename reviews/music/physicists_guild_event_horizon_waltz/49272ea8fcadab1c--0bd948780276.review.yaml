@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: physicists_guild_event_horizon_waltz
+  title: Event Horizon Waltz - Physicists Guild Theme
+  version_id: 49272ea8fcadab1c:0bd948780276
+  render_hash: 49272ea8fcadab1c
+  preview_sha256: 0bd9487802764ac8134c94ddfd726d51ccc2e0b6949932a657725aa718a6f493
+  preview_path: generated/physicists_guild_event_horizon_waltz/.versioned/49272ea8fcadab1c/preview/physicists_guild_event_horizon_waltz_49272ea8fcadab1c.full_soundtrack_preview.ogg
+  manifest_path: generated/physicists_guild_event_horizon_waltz/.versioned/49272ea8fcadab1c/physicists_guild_event_horizon_waltz_49272ea8fcadab1c.adaptive_manifest.json
+  manifest_sha256: 89b18905df7dfdde270b28a4c961664a42955f90bfdfcc6c7360b9cf9b146c82
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/physicists_guild_event_horizon_waltz.music.yaml
+  score_sha256_at_review: cbfea982362b3d8091103e87d65acd9eb1b340f09b03718efe51e5428adc4f29
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.0
+  label: Acceptable
+  notes: Better than it was. Probably a place in the game that wants it. Might want it to be longer so the spaghetti
+    / hawking doesn't happen so often when it loops, or make that part dynamic in the game.
+  issues: []
+  furthest_played_seconds: 60.899
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-29T16:55:30Z'
+  updated_at: '2026-11-29T16:55:30Z'
+  reviewed_at: '2026-11-29T16:55:30Z'
+history: []

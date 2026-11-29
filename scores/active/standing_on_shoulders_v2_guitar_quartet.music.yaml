@@ -1,0 +1,1599 @@
+# Acoustic v2 quartet: restores the first, user-liked Quiet Reflection arrangement.
+# Small body lift: one soft chord tone on selected existing fingerpicked attacks.
+# No fret-position preference or low-fret cap; natural six-string voicings.
+# Replaces only the older standing_on_shoulders_v2_guitar_quartet alternate,
+# NOT standing_on_shoulders_v2.music.yaml nor its adaptive boss cue.
+# Uses v2 (2026-10-20), including its revised scholar-vs-giant duel and 54-note
+# final giant phrase. E minor, 88 BPM, 79-bar form; original tempo/harmony.
+# The v2 source melodies are revoiced where necessary for acoustic guitar.
+# Written for four normal six-string guitars in STANDARD E A D G B E tuning.
+# No electric or distorted instruments, bass VI, drums, or boss-stomp grooves.
+# All four voices are dynamically restrained with fingers, arpeggios and a
+# gently walking bass; the final boss impact becomes a fanfare reminiscence.
+# Source v2's +18-cent scholar patch tuning is intentionally not reproduced
+# on normal fretted acoustics; pitch classes and E-minor harmony are retained.
+# Program is GM nylon/steel acoustic fallback, with acoustic microphone SFZ
+# when installed. Shinyguitar's mic patch needs CC100=126, CC107=127.
+
+schema: ambition.musicir.v3
+id: standing_on_shoulders_v2_guitar_quartet
+title: Standing on Shoulders v2 - Acoustic Quartet (Light Body)
+description: >-
+  The original unplugged quartet, with just a few supporting inner-voice notes, for a lull rather
+  than a boss encounter. Four six-string acoustic guitars trade the v2 royal,
+  scholar, and giant motifs over fingerpicked E-minor harmony. The revised duel
+  becomes a quiet two-guitar conversation; the final giant solo becomes a
+  lyrical refrain. No drums, amplified guitar sounds, or aggressive riff bed.
+seed: 2026102805
+timebase: {ppq: 960}
+meter: 4/4
+tempo: 88
+key: E minor
+end: {bar: 80, beat: 1}
+render: {sample_rate: 48000, backend: pretty-midi, ogg_quality: 7}
+processing:
+  master:
+    chain:
+      - {processor: reverb, wet: 0.085, decay_seconds: 1.7, damping_hz: 5200}
+      - {processor: limiter, target_peak_db: -2.0, drive: 1.0, normalize: true}
+  adaptive_sections: {mode: composition_master}
+form:
+  - {id: royal_approach, from: {bar: 1, beat: 1}, to: {bar: 2, beat: 1}}
+  - {id: royal_proclamation, from: {bar: 2, beat: 1}, to: {bar: 4, beat: 1}}
+  - {id: the_giant_takes_stage, from: {bar: 4, beat: 1}, to: {bar: 7, beat: 1}}
+  - {id: hands_of_gnu, from: {bar: 7, beat: 1}, to: {bar: 19, beat: 1}}
+  - {id: head_descends, from: {bar: 19, beat: 1}, to: {bar: 27, beat: 1}}
+  - {id: the_weight_of_knowledge, from: {bar: 27, beat: 1}, to: {bar: 39, beat: 1}}
+  - {id: recursive_duel_scholar_i, from: {bar: 39, beat: 1}, to: {bar: 41, beat: 1}}
+  - {id: recursive_duel, from: {bar: 41, beat: 1}, to: {bar: 47, beat: 1}}
+  - {id: the_giant_answers, from: {bar: 47, beat: 1}, to: {bar: 55, beat: 1}}
+  - {id: scholar_ascendant, from: {bar: 55, beat: 1}, to: {bar: 63, beat: 1}}
+  - {id: recursive_crescendo, from: {bar: 63, beat: 1}, to: {bar: 71, beat: 1}}
+  - {id: final_giant_solo, from: {bar: 71, beat: 1}, to: {bar: 77, beat: 1}}
+  - {id: final_royal_impacts, from: {bar: 77, beat: 1}, to: {bar: 79, beat: 1}}
+  - {id: loop_turnaround, from: {bar: 79, beat: 1}, to: {bar: 80, beat: 1}}
+harmony:
+  progression:
+    # royal_approach starts at bar 1
+    - Em
+    # royal_proclamation starts at bar 2
+    - Em
+    - Em
+    # the_giant_takes_stage starts at bar 4
+    - Em
+    - Em
+    - Em
+    # hands_of_gnu starts at bar 7
+    - Em
+    - G
+    - D
+    - Em
+    - Em
+    - G
+    - Bm
+    - Em
+    - Em
+    - G
+    - Am
+    - Em
+    # head_descends starts at bar 19
+    - Am
+    - G
+    - Em
+    - Bm
+    - C
+    - G
+    - D
+    - Em
+    # the_weight_of_knowledge starts at bar 27
+    - Em
+    - D
+    - G
+    - Bm
+    - Em
+    - D
+    - Am
+    - Em
+    - Em
+    - G
+    - D
+    - Em
+    # recursive_duel_scholar_i starts at bar 39
+    - Em
+    - G
+    # recursive_duel starts at bar 41
+    - D
+    - Em
+    - C
+    - G
+    - Bm
+    - Em
+    # the_giant_answers starts at bar 47
+    - Em
+    - D
+    - C
+    - Em
+    - Em
+    - G
+    - Am
+    - Em
+    # scholar_ascendant starts at bar 55
+    - Em
+    - G
+    - D
+    - Em
+    - C
+    - G
+    - D
+    - Em
+    # recursive_crescendo starts at bar 63
+    - Em
+    - Bm
+    - G
+    - Em
+    - C
+    - G
+    - D
+    - Em
+    # final_giant_solo starts at bar 71
+    - Em
+    - G
+    - D
+    - Em
+    - C
+    - G
+    # final_royal_impacts starts at bar 77
+    - Bm
+    - Em
+    # loop_turnaround starts at bar 79
+    - B7
+instruments:
+  - name: guitar_1
+    group: quartet_acoustic_lead
+    program: nylon_guitar
+    volume: 100
+    pan: 36
+    mix_gain_db: 0.6
+    controls: {100: 126, 107: 127}
+    instrument_backend: {kind: sfz, library_ref: guitar.acoustic, settings: {fold_to_range: false}}
+  - name: guitar_2
+    group: quartet_acoustic_answers
+    program: steel_guitar
+    volume: 94
+    pan: 91
+    mix_gain_db: -1.5
+    controls: {100: 126, 107: 127}
+    instrument_backend: {kind: sfz, library_ref: guitar.acoustic, settings: {fold_to_range: false}}
+  - name: guitar_3
+    group: quartet_acoustic_fingerstyle
+    program: nylon_guitar
+    volume: 94
+    pan: 28
+    mix_gain_db: -1.8
+    controls: {100: 126, 107: 127}
+    instrument_backend: {kind: sfz, library_ref: guitar.acoustic, settings: {fold_to_range: false}}
+  - name: guitar_4
+    group: quartet_acoustic_low
+    program: steel_guitar
+    volume: 94
+    pan: 104
+    mix_gain_db: -0.9
+    controls: {100: 126, 107: 127}
+    instrument_backend: {kind: sfz, library_ref: guitar.acoustic, settings: {fold_to_range: false}}
+parts:
+  # Guitar 1: Nylon-string melody: fanfare, scholar, revised giant solos
+  - id: guitar_1_part
+    instrument: guitar_1
+    voices:
+      - id: acoustic_lead
+        clips:
+          # royal_approach | measures 1-1
+          - id: guitar_1_royal_approach
+            at: {bar: 1, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.375}, E4, 74]
+              - [{beats: 0.5}, {beats: 0.375}, B4, 69]
+              - [{beats: 1}, {beats: 0.5}, E5, 69]
+              - [{beats: 1.75}, {beats: 0.25}, B4, 69]
+              - [{beats: 2}, {beats: 0.25}, D5, 69]
+              - [{beats: 2.5}, {beats: 0.375}, E5, 69]
+              - [{beats: 3}, {beats: 0.25}, B4, 69]
+              - [{beats: 3.5}, {beats: 0.375}, E4, 69]
+          # royal_proclamation | measures 2-3
+          - id: guitar_1_royal_proclamation
+            at: {bar: 2, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.375}, E4, 70]
+              - [{beats: 0.5}, {beats: 0.375}, G4, 65]
+              - [{beats: 1}, {beats: 0.375}, B4, 65]
+              - [{beats: 1.5}, {beats: 0.5625}, E5, 65]
+              - [{beats: 2.25}, {beats: 0.25}, D5, 65]
+              - [{beats: 2.5}, {beats: 0.375}, B4, 65]
+              - [{beats: 3}, {beats: 0.375}, G4, 65]
+              - [{beats: 3.5}, {beats: 0.375}, F#4, 65]
+              - [{beats: 4}, {beats: 0.375}, E4, 70]
+              - [{beats: 4.5}, {beats: 0.375}, B4, 65]
+              - [{beats: 5}, {beats: 0.375}, D5, 65]
+              - [{beats: 5.5}, {beats: 0.5625}, E5, 65]
+              - [{beats: 6.25}, {beats: 0.25}, B4, 65]
+              - [{beats: 6.5}, {beats: 0.375}, G4, 65]
+              - [{beats: 7}, {beats: 0.875}, E4, 65]
+          # the_giant_takes_stage | measures 4-6
+          - id: guitar_1_the_giant_takes_stage
+            at: {bar: 4, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.375}, E4, 73]
+              - [{beats: 0.5}, {beats: 0.375}, G4, 68]
+              - [{beats: 1}, {beats: 0.375}, B4, 68]
+              - [{beats: 1.5}, {beats: 0.5625}, E5, 68]
+              - [{beats: 2.25}, {beats: 0.1875}, D5, 68]
+              - [{beats: 2.5}, {beats: 0.375}, B4, 68]
+              - [{beats: 3}, {beats: 0.375}, G4, 68]
+              - [{beats: 3.5}, {beats: 0.375}, F#4, 68]
+              - [{beats: 4}, {beats: 0.375}, E4, 73]
+              - [{beats: 4.5}, {beats: 0.375}, B4, 68]
+              - [{beats: 5}, {beats: 0.375}, D5, 68]
+              - [{beats: 5.5}, {beats: 0.5625}, E5, 68]
+              - [{beats: 6.25}, {beats: 0.1875}, B4, 68]
+              - [{beats: 6.5}, {beats: 0.375}, G4, 68]
+              - [{beats: 7}, {beats: 0.8125}, E4, 68]
+              - [{beats: 8}, {beats: 0.375}, B4, 73]
+              - [{beats: 8.5}, {beats: 0.375}, D5, 68]
+              - [{beats: 9}, {beats: 0.375}, E5, 68]
+              - [{beats: 9.5}, {beats: 0.1875}, D5, 68]
+              - [{beats: 9.75}, {beats: 0.1875}, B4, 68]
+              - [{beats: 10}, {beats: 0.1875}, A4, 68]
+              - [{beats: 10.25}, {beats: 0.1875}, G4, 68]
+              - [{beats: 10.5}, {beats: 0.375}, F#4, 68]
+              - [{beats: 11}, {beats: 0.9375}, E4, 68]
+          # hands_of_gnu | measures 7-18
+          - id: guitar_1_hands_of_gnu
+            at: {bar: 7, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.25}, E4, 75]
+              - [{beats: 0.25}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 0.5}, {beats: 0.25}, G4, 70]
+              - [{beats: 0.75}, {beats: 0.25}, A4, 70]
+              - [{beats: 1}, {beats: 0.5}, B4, 70]
+              - [{beats: 1.5}, {beats: 0.5}, D5, 70]
+              - [{beats: 2}, {beats: 0.9375}, E5, 70]
+              - [{beats: 3}, {beats: 0.5}, D5, 70]
+              - [{beats: 3.5}, {beats: 0.5}, B4, 70]
+              - [{beats: 4}, {beats: 0.25}, A4, 75]
+              - [{beats: 4.25}, {beats: 0.25}, G4, 70]
+              - [{beats: 4.5}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 4.75}, {beats: 0.25}, E4, 70]
+              - [{beats: 5}, {beats: 0.5}, D4, 70]
+              - [{beats: 5.5}, {beats: 0.5}, G4, 70]
+              - [{beats: 7}, {beats: 0.9375}, E4, 70]
+              - [{beats: 8}, {beats: 0.1875}, E5, 75]
+              - [{beats: 8.25}, {beats: 0.1875}, G5, 70]
+              - [{beats: 8.5}, {beats: 0.1875}, A5, 70]
+              - [{beats: 8.75}, {beats: 0.1875}, B5, 70]
+              - [{beats: 9.25}, {beats: 0.1875}, A5, 70]
+              - [{beats: 9.5}, {beats: 0.1875}, G5, 70]
+              - [{beats: 10}, {beats: 0.1875}, E5, 70]
+              - [{beats: 10.5}, {beats: 0.625}, G5, 70]
+              - [{beats: 12}, {beats: 1.3125}, B3, 75]
+              - [{beats: 13.5}, {beats: 0.4375}, A3, 70]
+              - [{beats: 14}, {beats: 0.4375}, B3, 70]
+              - [{beats: 14.5}, {beats: 0.4375}, G3, 70]
+              - [{beats: 15}, {beats: 0.4375}, E3, 70]
+              - [{beats: 16}, {beats: 0.25}, E4, 75]
+              - [{beats: 16.25}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 16.5}, {beats: 0.25}, G4, 70]
+              - [{beats: 16.75}, {beats: 0.25}, A4, 70]
+              - [{beats: 17}, {beats: 0.5}, B4, 70]
+              - [{beats: 17.5}, {beats: 0.5}, D5, 70]
+              - [{beats: 18}, {beats: 0.9375}, E5, 70]
+              - [{beats: 19}, {beats: 0.5}, D5, 70]
+              - [{beats: 19.5}, {beats: 0.5}, B4, 70]
+              - [{beats: 20}, {beats: 0.25}, A4, 75]
+              - [{beats: 20.25}, {beats: 0.25}, G4, 70]
+              - [{beats: 20.5}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 20.75}, {beats: 0.25}, E4, 70]
+              - [{beats: 21}, {beats: 0.5}, D4, 70]
+              - [{beats: 21.5}, {beats: 0.5}, G4, 70]
+              - [{beats: 23}, {beats: 0.9375}, E4, 70]
+              - [{beats: 24}, {beats: 0.1875}, E5, 75]
+              - [{beats: 24.25}, {beats: 0.1875}, G5, 70]
+              - [{beats: 24.5}, {beats: 0.1875}, A5, 70]
+              - [{beats: 24.75}, {beats: 0.1875}, B5, 70]
+              - [{beats: 25.25}, {beats: 0.1875}, A5, 70]
+              - [{beats: 25.5}, {beats: 0.1875}, G5, 70]
+              - [{beats: 26}, {beats: 0.1875}, E5, 70]
+              - [{beats: 26.5}, {beats: 0.625}, G5, 70]
+              - [{beats: 28}, {beats: 1.3125}, B3, 75]
+              - [{beats: 29.5}, {beats: 0.4375}, A3, 70]
+              - [{beats: 30}, {beats: 0.4375}, B3, 70]
+              - [{beats: 30.5}, {beats: 0.4375}, G3, 70]
+              - [{beats: 31}, {beats: 0.4375}, E3, 70]
+              - [{beats: 32}, {beats: 0.25}, E4, 75]
+              - [{beats: 32.25}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 32.5}, {beats: 0.25}, G4, 70]
+              - [{beats: 32.75}, {beats: 0.25}, A4, 70]
+              - [{beats: 33}, {beats: 0.5}, B4, 70]
+              - [{beats: 33.5}, {beats: 0.5}, D5, 70]
+              - [{beats: 34}, {beats: 0.9375}, E5, 70]
+              - [{beats: 35}, {beats: 0.5}, D5, 70]
+              - [{beats: 35.5}, {beats: 0.5}, B4, 70]
+              - [{beats: 36}, {beats: 0.25}, A4, 75]
+              - [{beats: 36.25}, {beats: 0.25}, G4, 70]
+              - [{beats: 36.5}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 36.75}, {beats: 0.25}, E4, 70]
+              - [{beats: 37}, {beats: 0.5}, D4, 70]
+              - [{beats: 37.5}, {beats: 0.5}, G4, 70]
+              - [{beats: 39}, {beats: 0.9375}, E4, 70]
+              - [{beats: 40}, {beats: 0.1875}, E5, 75]
+              - [{beats: 40.25}, {beats: 0.1875}, G5, 70]
+              - [{beats: 40.5}, {beats: 0.1875}, A5, 70]
+              - [{beats: 40.75}, {beats: 0.1875}, B5, 70]
+              - [{beats: 41.25}, {beats: 0.1875}, A5, 70]
+              - [{beats: 41.5}, {beats: 0.1875}, G5, 70]
+              - [{beats: 42}, {beats: 0.1875}, E5, 70]
+              - [{beats: 42.5}, {beats: 0.625}, G5, 70]
+              - [{beats: 44}, {beats: 1.3125}, B3, 75]
+              - [{beats: 45.5}, {beats: 0.4375}, A3, 70]
+              - [{beats: 46}, {beats: 0.4375}, B3, 70]
+              - [{beats: 46.5}, {beats: 0.4375}, G3, 70]
+              - [{beats: 47}, {beats: 0.4375}, E3, 70]
+          # head_descends | measures 19-26
+          - id: guitar_1_head_descends
+            at: {bar: 19, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.3125}, E4, 71]
+              - [{beats: 0.5}, {beats: 0.3125}, E4, 66]
+              - [{beats: 1}, {beats: 0.625}, B4, 66]
+              - [{beats: 2}, {beats: 0.3125}, A4, 66]
+              - [{beats: 2.5}, {beats: 0.3125}, G4, 66]
+              - [{beats: 3}, {beats: 0.625}, E4, 66]
+              - [{beats: 4}, {beats: 0.625}, E5, 71]
+              - [{beats: 5}, {beats: 1.375}, B4, 66]
+              - [{beats: 16}, {beats: 0.3125}, E4, 71]
+              - [{beats: 16.5}, {beats: 0.3125}, E4, 66]
+              - [{beats: 17}, {beats: 0.625}, B4, 66]
+              - [{beats: 18}, {beats: 0.3125}, A4, 66]
+              - [{beats: 18.5}, {beats: 0.3125}, G4, 66]
+              - [{beats: 19}, {beats: 0.625}, E4, 66]
+              - [{beats: 20}, {beats: 0.625}, E5, 71]
+              - [{beats: 21}, {beats: 1.375}, B4, 66]
+              - [{beats: 24}, {beats: 0.375}, D4, 71]
+              - [{beats: 24.5}, {beats: 0.375}, F#4, 66]
+              - [{beats: 25}, {beats: 0.375}, A4, 66]
+              - [{beats: 25.5}, {beats: 0.4375}, D5, 66]
+              - [{beats: 26.5}, {beats: 0.375}, A4, 66]
+              - [{beats: 27}, {beats: 0.4375}, F#4, 66]
+          # the_weight_of_knowledge | measures 27-38
+          - id: guitar_1_the_weight_of_knowledge
+            at: {bar: 27, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.25}, E4, 75]
+              - [{beats: 0.25}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 0.5}, {beats: 0.25}, G4, 70]
+              - [{beats: 0.75}, {beats: 0.25}, A4, 70]
+              - [{beats: 1}, {beats: 0.5}, B4, 70]
+              - [{beats: 1.5}, {beats: 0.5}, D5, 70]
+              - [{beats: 2}, {beats: 0.9375}, E5, 70]
+              - [{beats: 3}, {beats: 0.5}, D5, 70]
+              - [{beats: 3.5}, {beats: 0.5}, B4, 70]
+              - [{beats: 4}, {beats: 0.25}, A4, 75]
+              - [{beats: 4.25}, {beats: 0.25}, G4, 70]
+              - [{beats: 4.5}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 4.75}, {beats: 0.25}, E4, 70]
+              - [{beats: 5}, {beats: 0.5}, D4, 70]
+              - [{beats: 5.5}, {beats: 0.5}, G4, 70]
+              - [{beats: 7}, {beats: 0.9375}, E4, 70]
+              - [{beats: 8}, {beats: 0.1875}, E5, 75]
+              - [{beats: 8.25}, {beats: 0.1875}, G5, 70]
+              - [{beats: 8.5}, {beats: 0.1875}, A5, 70]
+              - [{beats: 8.75}, {beats: 0.1875}, B5, 70]
+              - [{beats: 9.25}, {beats: 0.1875}, A5, 70]
+              - [{beats: 9.5}, {beats: 0.1875}, G5, 70]
+              - [{beats: 10}, {beats: 0.1875}, E5, 70]
+              - [{beats: 10.5}, {beats: 0.625}, G5, 70]
+              - [{beats: 12}, {beats: 1.3125}, B3, 75]
+              - [{beats: 13.5}, {beats: 0.4375}, D4, 70]
+              - [{beats: 14.5}, {beats: 0.4375}, F#4, 70]
+              - [{beats: 15.5}, {beats: 0.4375}, B3, 70]
+              - [{beats: 16}, {beats: 0.25}, E4, 75]
+              - [{beats: 16.25}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 16.5}, {beats: 0.25}, G4, 70]
+              - [{beats: 16.75}, {beats: 0.25}, A4, 70]
+              - [{beats: 17}, {beats: 0.5}, B4, 70]
+              - [{beats: 17.5}, {beats: 0.5}, D5, 70]
+              - [{beats: 18}, {beats: 0.9375}, E5, 70]
+              - [{beats: 19}, {beats: 0.5}, D5, 70]
+              - [{beats: 19.5}, {beats: 0.5}, B4, 70]
+              - [{beats: 20}, {beats: 0.25}, A4, 75]
+              - [{beats: 20.25}, {beats: 0.25}, G4, 70]
+              - [{beats: 20.5}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 20.75}, {beats: 0.25}, E4, 70]
+              - [{beats: 21}, {beats: 0.5}, D4, 70]
+              - [{beats: 21.5}, {beats: 0.5}, G4, 70]
+              - [{beats: 23}, {beats: 0.9375}, E4, 70]
+              - [{beats: 24}, {beats: 0.1875}, E5, 75]
+              - [{beats: 24.25}, {beats: 0.1875}, G5, 70]
+              - [{beats: 24.5}, {beats: 0.1875}, A5, 70]
+              - [{beats: 24.75}, {beats: 0.1875}, B5, 70]
+              - [{beats: 25.25}, {beats: 0.1875}, A5, 70]
+              - [{beats: 25.5}, {beats: 0.1875}, G5, 70]
+              - [{beats: 26}, {beats: 0.1875}, E5, 70]
+              - [{beats: 26.5}, {beats: 0.625}, G5, 70]
+              - [{beats: 28}, {beats: 1.3125}, B3, 75]
+              - [{beats: 29.5}, {beats: 0.4375}, A3, 70]
+              - [{beats: 30}, {beats: 0.4375}, B3, 70]
+              - [{beats: 30.5}, {beats: 0.4375}, G3, 70]
+              - [{beats: 31}, {beats: 0.4375}, E3, 70]
+              - [{beats: 32}, {beats: 0.25}, E4, 75]
+              - [{beats: 32.25}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 32.5}, {beats: 0.25}, G4, 70]
+              - [{beats: 32.75}, {beats: 0.25}, A4, 70]
+              - [{beats: 33}, {beats: 0.5}, B4, 70]
+              - [{beats: 33.5}, {beats: 0.5}, D5, 70]
+              - [{beats: 34}, {beats: 0.9375}, E5, 70]
+              - [{beats: 35}, {beats: 0.5}, D5, 70]
+              - [{beats: 35.5}, {beats: 0.5}, B4, 70]
+              - [{beats: 36}, {beats: 0.25}, A4, 75]
+              - [{beats: 36.25}, {beats: 0.25}, G4, 70]
+              - [{beats: 36.5}, {beats: 0.1875}, F#4, 70]
+              - [{beats: 36.75}, {beats: 0.25}, E4, 70]
+              - [{beats: 37}, {beats: 0.5}, D4, 70]
+              - [{beats: 37.5}, {beats: 0.5}, G4, 70]
+              - [{beats: 39}, {beats: 0.9375}, E4, 70]
+              - [{beats: 40}, {beats: 0.1875}, E5, 75]
+              - [{beats: 40.25}, {beats: 0.1875}, G5, 70]
+              - [{beats: 40.5}, {beats: 0.1875}, A5, 70]
+              - [{beats: 40.75}, {beats: 0.1875}, B5, 70]
+              - [{beats: 41.25}, {beats: 0.1875}, A5, 70]
+              - [{beats: 41.5}, {beats: 0.1875}, G5, 70]
+              - [{beats: 42}, {beats: 0.1875}, E5, 70]
+              - [{beats: 42.5}, {beats: 0.625}, G5, 70]
+              - [{beats: 44}, {beats: 1.3125}, B3, 75]
+              - [{beats: 45.5}, {beats: 0.4375}, A3, 70]
+              - [{beats: 46}, {beats: 0.4375}, B3, 70]
+              - [{beats: 46.5}, {beats: 0.4375}, G3, 70]
+              - [{beats: 47}, {beats: 0.4375}, E3, 70]
+          # recursive_duel_scholar_i | measures 39-40
+          - id: guitar_1_recursive_duel_scholar_i
+            at: {bar: 39, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.25}, E4, 77]
+              - [{beats: 0.25}, {beats: 0.1875}, F#4, 72]
+              - [{beats: 0.5}, {beats: 0.25}, G4, 72]
+              - [{beats: 0.75}, {beats: 0.25}, A4, 72]
+              - [{beats: 1}, {beats: 0.5}, B4, 72]
+              - [{beats: 1.5}, {beats: 0.5}, D5, 72]
+              - [{beats: 2}, {beats: 0.9375}, E5, 72]
+              - [{beats: 3}, {beats: 0.5}, D5, 72]
+              - [{beats: 3.5}, {beats: 0.5}, B4, 72]
+              - [{beats: 4}, {beats: 0.25}, A4, 77]
+              - [{beats: 4.25}, {beats: 0.25}, G4, 72]
+              - [{beats: 4.5}, {beats: 0.1875}, F#4, 72]
+              - [{beats: 4.75}, {beats: 0.25}, E4, 72]
+              - [{beats: 5}, {beats: 0.5}, D4, 72]
+              - [{beats: 5.5}, {beats: 0.5}, G4, 72]
+              - [{beats: 7}, {beats: 0.9375}, E4, 72]
+          # recursive_duel | measures 41-46
+          - id: guitar_1_recursive_duel
+            at: {bar: 41, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.875}, D4, 78]
+              - [{beats: 1}, {beats: 0.5}, A3, 73]
+              - [{beats: 1.5}, {beats: 0.5}, D4, 73]
+              - [{beats: 2}, {beats: 0.5}, F#4, 73]
+              - [{beats: 2.5}, {beats: 0.5}, E4, 73]
+              - [{beats: 3}, {beats: 0.5}, D4, 73]
+              - [{beats: 3.5}, {beats: 0.5}, A3, 73]
+              - [{beats: 4}, {beats: 1.375}, B3, 78]
+              - [{beats: 5.5}, {beats: 0.5}, A3, 73]
+              - [{beats: 6}, {beats: 0.5}, B3, 73]
+              - [{beats: 6.5}, {beats: 0.5}, G3, 73]
+              - [{beats: 7}, {beats: 0.875}, E3, 73]
+              - [{beats: 8}, {beats: 0.25}, E5, 78]
+              - [{beats: 8.25}, {beats: 0.25}, D5, 73]
+              - [{beats: 8.5}, {beats: 0.25}, C5, 73]
+              - [{beats: 8.75}, {beats: 0.25}, B4, 73]
+              - [{beats: 9}, {beats: 0.25}, C5, 73]
+              - [{beats: 9.25}, {beats: 0.25}, B4, 73]
+              - [{beats: 9.5}, {beats: 0.25}, A4, 73]
+              - [{beats: 9.75}, {beats: 0.25}, G4, 73]
+              - [{beats: 10}, {beats: 0.25}, A4, 73]
+              - [{beats: 10.25}, {beats: 0.25}, G4, 73]
+              - [{beats: 10.5}, {beats: 0.25}, E4, 73]
+              - [{beats: 10.75}, {beats: 0.25}, G4, 73]
+              - [{beats: 11}, {beats: 0.25}, C5, 73]
+              - [{beats: 11.25}, {beats: 0.25}, E5, 73]
+              - [{beats: 11.5}, {beats: 0.25}, G5, 73]
+              - [{beats: 11.75}, {beats: 0.25}, E5, 73]
+              - [{beats: 12}, {beats: 0.6875}, G3, 78]
+              - [{beats: 12.75}, {beats: 0.25}, A3, 73]
+              - [{beats: 13}, {beats: 0.5}, B3, 73]
+              - [{beats: 13.5}, {beats: 0.5}, D4, 73]
+              - [{beats: 14}, {beats: 0.5}, B3, 73]
+              - [{beats: 14.5}, {beats: 0.5}, A3, 73]
+              - [{beats: 15}, {beats: 0.875}, G3, 73]
+              - [{beats: 16}, {beats: 0.25}, B4, 78]
+              - [{beats: 16.25}, {beats: 0.25}, D5, 73]
+              - [{beats: 16.5}, {beats: 0.25}, F#5, 73]
+              - [{beats: 16.75}, {beats: 0.25}, B5, 73]
+              - [{beats: 17}, {beats: 0.25}, A5, 73]
+              - [{beats: 17.25}, {beats: 0.25}, F#5, 73]
+              - [{beats: 17.5}, {beats: 0.25}, D5, 73]
+              - [{beats: 17.75}, {beats: 0.25}, B4, 73]
+              - [{beats: 18}, {beats: 0.25}, D5, 73]
+              - [{beats: 18.25}, {beats: 0.25}, F#5, 73]
+              - [{beats: 18.5}, {beats: 0.25}, A5, 73]
+              - [{beats: 18.75}, {beats: 0.25}, F#5, 73]
+              - [{beats: 19}, {beats: 0.875}, B5, 73]
+              - [{beats: 20}, {beats: 0.25}, E5, 78]
+              - [{beats: 20.25}, {beats: 0.25}, G5, 73]
+              - [{beats: 20.5}, {beats: 0.25}, B5, 73]
+              - [{beats: 20.75}, {beats: 0.25}, G5, 73]
+              - [{beats: 21}, {beats: 0.25}, E5, 73]
+              - [{beats: 21.25}, {beats: 0.25}, B4, 73]
+              - [{beats: 21.5}, {beats: 0.25}, G4, 73]
+              - [{beats: 21.75}, {beats: 0.25}, B4, 73]
+              - [{beats: 22}, {beats: 1.375}, E5, 73]
+          # the_giant_answers | measures 47-54
+          - id: guitar_1_the_giant_answers
+            at: {bar: 47, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.5}, E3, 72]
+              - [{beats: 0.5}, {beats: 0.25}, G3, 67]
+              - [{beats: 0.75}, {beats: 0.25}, A3, 67]
+              - [{beats: 1}, {beats: 0.5}, B3, 67]
+              - [{beats: 1.5}, {beats: 0.5}, E4, 67]
+              - [{beats: 2}, {beats: 0.25}, D4, 67]
+              - [{beats: 2.25}, {beats: 0.25}, B3, 67]
+              - [{beats: 2.5}, {beats: 0.5}, A3, 67]
+              - [{beats: 3}, {beats: 0.5}, G3, 67]
+              - [{beats: 3.5}, {beats: 0.5}, B3, 67]
+              - [{beats: 4}, {beats: 0.6875}, D4, 72]
+              - [{beats: 4.75}, {beats: 0.25}, A3, 67]
+              - [{beats: 5}, {beats: 0.5}, D4, 67]
+              - [{beats: 5.5}, {beats: 0.5}, F#4, 67]
+              - [{beats: 6}, {beats: 0.875}, A4, 67]
+              - [{beats: 7}, {beats: 0.5}, F#4, 67]
+              - [{beats: 7.5}, {beats: 0.5}, E4, 67]
+              - [{beats: 8}, {beats: 0.5}, C4, 72]
+              - [{beats: 8.5}, {beats: 0.5}, E4, 67]
+              - [{beats: 9}, {beats: 0.5}, G4, 67]
+              - [{beats: 9.5}, {beats: 0.5}, E4, 67]
+              - [{beats: 10}, {beats: 0.25}, D4, 67]
+              - [{beats: 10.25}, {beats: 0.25}, C4, 67]
+              - [{beats: 10.5}, {beats: 0.5}, B3, 67]
+              - [{beats: 11}, {beats: 0.875}, G3, 67]
+              - [{beats: 12}, {beats: 1.375}, B3, 72]
+              - [{beats: 13.5}, {beats: 0.5}, A3, 67]
+              - [{beats: 14}, {beats: 0.5}, B3, 67]
+              - [{beats: 14.5}, {beats: 0.5}, G3, 67]
+              - [{beats: 15}, {beats: 0.875}, E3, 67]
+              - [{beats: 16}, {beats: 0.25}, E3, 72]
+              - [{beats: 16.25}, {beats: 0.25}, G3, 67]
+              - [{beats: 16.5}, {beats: 0.25}, B3, 67]
+              - [{beats: 16.75}, {beats: 0.25}, E4, 67]
+              - [{beats: 17}, {beats: 0.5}, G4, 67]
+              - [{beats: 17.5}, {beats: 0.5}, F#4, 67]
+              - [{beats: 18}, {beats: 0.5}, E4, 67]
+              - [{beats: 18.5}, {beats: 0.5}, D4, 67]
+              - [{beats: 19}, {beats: 0.875}, B3, 67]
+              - [{beats: 20}, {beats: 0.5}, G3, 72]
+              - [{beats: 20.5}, {beats: 0.5}, D4, 67]
+              - [{beats: 21}, {beats: 0.5}, G4, 67]
+              - [{beats: 21.5}, {beats: 0.5}, B4, 67]
+              - [{beats: 22}, {beats: 0.875}, A4, 67]
+              - [{beats: 23}, {beats: 0.5}, G4, 67]
+              - [{beats: 23.5}, {beats: 0.5}, D4, 67]
+              - [{beats: 24}, {beats: 0.5}, A3, 72]
+              - [{beats: 24.5}, {beats: 0.5}, C4, 67]
+              - [{beats: 25}, {beats: 0.5}, E4, 67]
+              - [{beats: 25.5}, {beats: 0.5}, A4, 67]
+              - [{beats: 26}, {beats: 0.25}, G4, 67]
+              - [{beats: 26.25}, {beats: 0.25}, E4, 67]
+              - [{beats: 26.5}, {beats: 0.5}, C4, 67]
+              - [{beats: 27}, {beats: 0.875}, B3, 67]
+              - [{beats: 28}, {beats: 1.375}, B3, 72]
+              - [{beats: 29.5}, {beats: 0.5}, A3, 67]
+              - [{beats: 30}, {beats: 0.5}, B3, 67]
+              - [{beats: 30.5}, {beats: 0.5}, G3, 67]
+              - [{beats: 31}, {beats: 0.875}, E3, 67]
+          # scholar_ascendant | measures 55-62
+          - id: guitar_1_scholar_ascendant
+            at: {bar: 55, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.25}, E4, 74]
+              - [{beats: 0.25}, {beats: 0.1875}, F#4, 69]
+              - [{beats: 0.5}, {beats: 0.25}, G4, 69]
+              - [{beats: 0.75}, {beats: 0.25}, A4, 69]
+              - [{beats: 1}, {beats: 0.5}, B4, 69]
+              - [{beats: 1.5}, {beats: 0.5}, D5, 69]
+              - [{beats: 2}, {beats: 0.9375}, E5, 69]
+              - [{beats: 3}, {beats: 0.5}, D5, 69]
+              - [{beats: 3.5}, {beats: 0.5}, B4, 69]
+              - [{beats: 4}, {beats: 0.25}, A4, 74]
+              - [{beats: 4.25}, {beats: 0.25}, G4, 69]
+              - [{beats: 4.5}, {beats: 0.1875}, F#4, 69]
+              - [{beats: 4.75}, {beats: 0.25}, E4, 69]
+              - [{beats: 5}, {beats: 0.5}, D4, 69]
+              - [{beats: 5.5}, {beats: 0.5}, G4, 69]
+              - [{beats: 7}, {beats: 0.9375}, E4, 69]
+              - [{beats: 8}, {beats: 0.3125}, E4, 74]
+              - [{beats: 8.5}, {beats: 0.3125}, E4, 69]
+              - [{beats: 9}, {beats: 0.625}, B4, 69]
+              - [{beats: 10}, {beats: 0.3125}, A4, 69]
+              - [{beats: 10.5}, {beats: 0.3125}, G4, 69]
+              - [{beats: 11}, {beats: 0.625}, E4, 69]
+              - [{beats: 12}, {beats: 0.625}, E5, 74]
+              - [{beats: 13}, {beats: 1.375}, B4, 69]
+              - [{beats: 16}, {beats: 0.5}, C4, 74]
+              - [{beats: 16.75}, {beats: 0.1875}, E4, 69]
+              - [{beats: 17}, {beats: 0.625}, G4, 69]
+              - [{beats: 18}, {beats: 1}, G4, 69]
+              - [{beats: 20}, {beats: 0.5}, G4, 74]
+              - [{beats: 20.75}, {beats: 0.1875}, B4, 69]
+              - [{beats: 21}, {beats: 0.625}, D5, 69]
+              - [{beats: 22}, {beats: 1.125}, G5, 69]
+              - [{beats: 24}, {beats: 0.5}, D4, 74]
+              - [{beats: 24.75}, {beats: 0.1875}, F#4, 69]
+              - [{beats: 25}, {beats: 0.625}, A4, 69]
+              - [{beats: 26}, {beats: 1.125}, D5, 69]
+              - [{beats: 28}, {beats: 0.5}, E4, 74]
+              - [{beats: 28.75}, {beats: 0.1875}, G4, 69]
+              - [{beats: 29}, {beats: 0.625}, B4, 69]
+              - [{beats: 30}, {beats: 1.125}, E5, 69]
+          # recursive_crescendo | measures 63-70
+          - id: guitar_1_recursive_crescendo
+            at: {bar: 63, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.375}, E4, 77]
+              - [{beats: 0.5}, {beats: 0.375}, G4, 72]
+              - [{beats: 1}, {beats: 0.375}, B4, 72]
+              - [{beats: 1.5}, {beats: 0.5}, E5, 72]
+              - [{beats: 2.25}, {beats: 0.1875}, B4, 72]
+              - [{beats: 2.5}, {beats: 0.3125}, G4, 72]
+              - [{beats: 3}, {beats: 0.625}, E4, 72]
+              - [{beats: 4}, {beats: 1.375}, F#4, 77]
+              - [{beats: 5.5}, {beats: 0.5}, E4, 72]
+              - [{beats: 6}, {beats: 0.5}, F#4, 72]
+              - [{beats: 6.5}, {beats: 0.5}, D4, 72]
+              - [{beats: 7}, {beats: 0.875}, B3, 72]
+              - [{beats: 12}, {beats: 1.375}, B3, 77]
+              - [{beats: 13.5}, {beats: 0.5}, A3, 72]
+              - [{beats: 14}, {beats: 0.5}, B3, 72]
+              - [{beats: 14.5}, {beats: 0.5}, G3, 72]
+              - [{beats: 15}, {beats: 0.875}, E3, 72]
+              - [{beats: 16}, {beats: 0.5}, C4, 77]
+              - [{beats: 16.75}, {beats: 0.1875}, G4, 72]
+              - [{beats: 17}, {beats: 0.3125}, E4, 72]
+              - [{beats: 17.5}, {beats: 0.5}, C5, 72]
+              - [{beats: 18.25}, {beats: 0.1875}, G4, 72]
+              - [{beats: 18.5}, {beats: 0.3125}, E4, 72]
+              - [{beats: 19}, {beats: 0.625}, C4, 72]
+              - [{beats: 20}, {beats: 1.375}, D4, 77]
+              - [{beats: 21.5}, {beats: 0.5}, C4, 72]
+              - [{beats: 22}, {beats: 0.5}, D4, 72]
+              - [{beats: 22.5}, {beats: 0.5}, B3, 72]
+              - [{beats: 23}, {beats: 0.875}, G3, 72]
+              - [{beats: 28}, {beats: 0.25}, E3, 77]
+              - [{beats: 28.25}, {beats: 0.25}, G3, 72]
+              - [{beats: 28.5}, {beats: 0.25}, A3, 72]
+              - [{beats: 28.75}, {beats: 0.25}, B3, 72]
+              - [{beats: 29}, {beats: 0.25}, D4, 72]
+              - [{beats: 29.25}, {beats: 0.25}, E4, 72]
+              - [{beats: 29.5}, {beats: 0.25}, G4, 72]
+              - [{beats: 29.75}, {beats: 0.25}, A4, 72]
+              - [{beats: 30}, {beats: 1.375}, B4, 72]
+          # final_giant_solo | measures 71-76
+          - id: guitar_1_final_giant_solo
+            at: {bar: 71, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.25}, E3, 79]
+              - [{beats: 0.25}, {beats: 0.25}, E3, 74]
+              - [{beats: 0.5}, {beats: 0.25}, G3, 74]
+              - [{beats: 0.75}, {beats: 0.25}, E3, 74]
+              - [{beats: 1}, {beats: 0.25}, A3, 74]
+              - [{beats: 1.25}, {beats: 0.25}, E3, 74]
+              - [{beats: 1.5}, {beats: 0.25}, B3, 74]
+              - [{beats: 1.75}, {beats: 0.25}, E3, 74]
+              - [{beats: 2}, {beats: 0.5}, D4, 74]
+              - [{beats: 2.5}, {beats: 0.5}, B3, 74]
+              - [{beats: 3}, {beats: 0.875}, E4, 74]
+              - [{beats: 4}, {beats: 0.25}, G3, 79]
+              - [{beats: 4.25}, {beats: 0.25}, G3, 74]
+              - [{beats: 4.5}, {beats: 0.25}, B3, 74]
+              - [{beats: 4.75}, {beats: 0.25}, G3, 74]
+              - [{beats: 5}, {beats: 0.25}, D4, 74]
+              - [{beats: 5.25}, {beats: 0.25}, G3, 74]
+              - [{beats: 5.5}, {beats: 0.25}, B3, 74]
+              - [{beats: 5.75}, {beats: 0.25}, G3, 74]
+              - [{beats: 6}, {beats: 0.5}, F#4, 74]
+              - [{beats: 6.5}, {beats: 0.5}, D4, 74]
+              - [{beats: 7}, {beats: 0.875}, G4, 74]
+              - [{beats: 8}, {beats: 0.25}, D4, 79]
+              - [{beats: 8.25}, {beats: 0.25}, D4, 74]
+              - [{beats: 8.5}, {beats: 0.25}, F#4, 74]
+              - [{beats: 8.75}, {beats: 0.25}, D4, 74]
+              - [{beats: 9}, {beats: 0.25}, A4, 74]
+              - [{beats: 9.25}, {beats: 0.25}, D4, 74]
+              - [{beats: 9.5}, {beats: 0.25}, F#4, 74]
+              - [{beats: 9.75}, {beats: 0.25}, D4, 74]
+              - [{beats: 10}, {beats: 0.5}, A4, 74]
+              - [{beats: 10.5}, {beats: 0.5}, F#4, 74]
+              - [{beats: 11}, {beats: 0.5}, E4, 74]
+              - [{beats: 11.5}, {beats: 0.5}, D4, 74]
+              - [{beats: 12}, {beats: 1.375}, B3, 79]
+              - [{beats: 13.5}, {beats: 0.5}, A3, 74]
+              - [{beats: 14}, {beats: 0.5}, B3, 74]
+              - [{beats: 14.5}, {beats: 0.5}, G3, 74]
+              - [{beats: 15}, {beats: 0.875}, E3, 74]
+              - [{beats: 16}, {beats: 0.375}, E4, 79]
+              - [{beats: 16.5}, {beats: 0.1875}, G4, 74]
+              - [{beats: 16.75}, {beats: 0.1875}, B4, 74]
+              - [{beats: 17}, {beats: 0.5}, A4, 74]
+              - [{beats: 17.75}, {beats: 0.1875}, G4, 74]
+              - [{beats: 18}, {beats: 0.375}, E4, 74]
+              - [{beats: 18.5}, {beats: 0.625}, D4, 74]
+              - [{beats: 19.5}, {beats: 0.375}, E4, 74]
+              - [{beats: 20}, {beats: 0.1875}, B4, 79]
+              - [{beats: 20.25}, {beats: 0.1875}, D5, 74]
+              - [{beats: 20.5}, {beats: 0.375}, E5, 74]
+              - [{beats: 21}, {beats: 0.375}, D5, 74]
+              - [{beats: 21.5}, {beats: 0.5}, A4, 74]
+              - [{beats: 22.25}, {beats: 0.1875}, G4, 74]
+              - [{beats: 22.5}, {beats: 0.375}, F#4, 74]
+              - [{beats: 23}, {beats: 0.625}, B3, 74]
+          # final_royal_impacts | measures 77-78
+          - id: guitar_1_final_royal_impacts
+            at: {bar: 77, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.8125}, E4, 70]
+              - [{beats: 1}, {beats: 0.8125}, B4, 66]
+              - [{beats: 2}, {beats: 0.8125}, E5, 66]
+              - [{beats: 3}, {beats: 0.8125}, B4, 66]
+              - [{beats: 4}, {beats: 0.8125}, D5, 70]
+              - [{beats: 5}, {beats: 0.8125}, E5, 66]
+              - [{beats: 6}, {beats: 0.8125}, B4, 66]
+              - [{beats: 7}, {beats: 0.8125}, E4, 66]
+          # loop_turnaround | measures 79-79
+          - id: guitar_1_loop_turnaround
+            at: {bar: 79, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.6875}, B4, 64]
+              - [{beats: 1}, {beats: 0.75}, A4, 57]
+              - [{beats: 2}, {beats: 0.75}, F#4, 57]
+              - [{beats: 3.5}, {beats: 0.375}, D#4, 57]
+  # Guitar 2: Steel-string response: two-guitar v2 duel, lyrical harmony
+  - id: guitar_2_part
+    instrument: guitar_2
+    voices:
+      - id: acoustic_answers
+        clips:
+          # royal_approach | measures 1-1
+          - id: guitar_2_royal_approach
+            at: {bar: 1, beat: 1}
+            events:
+              - [{beats: 2.25}, {beats: 0.5}, B4, 56]
+              - [{beats: 3.25}, {beats: 0.5}, G4, 56]
+          # royal_proclamation | measures 2-3
+          - id: guitar_2_royal_proclamation
+            at: {bar: 2, beat: 1}
+            events:
+              - [{beats: 2.25}, {beats: 0.5}, B4, 51]
+              - [{beats: 3.25}, {beats: 0.5}, G4, 51]
+              - [{beats: 6.5}, {beats: 0.875}, B4, 50]
+          # the_giant_takes_stage | measures 4-6
+          - id: guitar_2_the_giant_takes_stage
+            at: {bar: 4, beat: 1}
+            events:
+              - [{beats: 2.25}, {beats: 0.5}, B4, 55]
+              - [{beats: 3.25}, {beats: 0.5}, G4, 55]
+              - [{beats: 6.5}, {beats: 0.875}, B4, 54]
+              - [{beats: 10.25}, {beats: 0.5}, B4, 55]
+              - [{beats: 11.25}, {beats: 0.5}, G4, 55]
+          # hands_of_gnu | measures 7-18
+          - id: guitar_2_hands_of_gnu
+            at: {bar: 7, beat: 1}
+            events:
+              - [{beats: 6.25}, {beats: 0.5}, B4, 56]
+              - [{beats: 7.25}, {beats: 0.5}, G4, 56]
+              - [{beats: 10.5}, {beats: 0.875}, A4, 54]
+              - [{beats: 14.25}, {beats: 0.5}, B4, 56]
+              - [{beats: 15.25}, {beats: 0.5}, G4, 56]
+              - [{beats: 22.25}, {beats: 0.5}, B4, 56]
+              - [{beats: 23.25}, {beats: 0.5}, G4, 56]
+              - [{beats: 26.5}, {beats: 0.875}, B4, 54]
+              - [{beats: 30.25}, {beats: 0.5}, B4, 56]
+              - [{beats: 31.25}, {beats: 0.5}, G4, 56]
+              - [{beats: 38.25}, {beats: 0.5}, B4, 56]
+              - [{beats: 39.25}, {beats: 0.5}, G4, 56]
+              - [{beats: 42.5}, {beats: 0.875}, A4, 54]
+              - [{beats: 46.25}, {beats: 0.5}, B4, 56]
+              - [{beats: 47.25}, {beats: 0.5}, G4, 56]
+          # head_descends | measures 19-26
+          - id: guitar_2_head_descends
+            at: {bar: 19, beat: 1}
+            events:
+              - [{beats: 2.5}, {beats: 0.875}, A4, 51]
+              - [{beats: 4}, {beats: 0.25}, A4, 56]
+              - [{beats: 4.5}, {beats: 0.1875}, F#4, 56]
+              - [{beats: 5}, {beats: 0.5}, D4, 56]
+              - [{beats: 7}, {beats: 0.9375}, E4, 56]
+              - [{beats: 10.5}, {beats: 0.875}, B4, 51]
+              - [{beats: 18.5}, {beats: 0.875}, G4, 51]
+              - [{beats: 20}, {beats: 0.375}, G4, 56]
+              - [{beats: 21}, {beats: 0.375}, D5, 56]
+              - [{beats: 22.5}, {beats: 0.375}, D5, 56]
+              - [{beats: 26.5}, {beats: 0.875}, A4, 51]
+          # the_weight_of_knowledge | measures 27-38
+          - id: guitar_2_the_weight_of_knowledge
+            at: {bar: 27, beat: 1}
+            events:
+              - [{beats: 6.25}, {beats: 0.5}, A4, 56]
+              - [{beats: 7.25}, {beats: 0.5}, F#4, 56]
+              - [{beats: 10.5}, {beats: 0.875}, B4, 54]
+              - [{beats: 14.25}, {beats: 0.5}, B4, 56]
+              - [{beats: 15.25}, {beats: 0.5}, F#4, 56]
+              - [{beats: 22.25}, {beats: 0.5}, A4, 56]
+              - [{beats: 23.25}, {beats: 0.5}, F#4, 56]
+              - [{beats: 26.5}, {beats: 0.875}, A4, 54]
+              - [{beats: 30.25}, {beats: 0.5}, B4, 56]
+              - [{beats: 31.25}, {beats: 0.5}, G4, 56]
+              - [{beats: 38.25}, {beats: 0.5}, B4, 56]
+              - [{beats: 39.25}, {beats: 0.5}, G4, 56]
+              - [{beats: 42.5}, {beats: 0.875}, A4, 54]
+              - [{beats: 46.25}, {beats: 0.5}, B4, 56]
+              - [{beats: 47.25}, {beats: 0.5}, G4, 56]
+          # recursive_duel_scholar_i | measures 39-40
+          - id: guitar_2_recursive_duel_scholar_i
+            at: {bar: 39, beat: 1}
+            events:
+              - [{beats: 2.5}, {beats: 0.875}, B4, 57]
+          # recursive_duel | measures 41-46
+          - id: guitar_2_recursive_duel
+            at: {bar: 41, beat: 1}
+            events:
+              - [{beats: 16}, {beats: 1.25}, F#4, 63]
+              - [{beats: 17.5}, {beats: 0.5}, E4, 63]
+              - [{beats: 18}, {beats: 0.5}, F#4, 63]
+              - [{beats: 18.5}, {beats: 0.5}, D4, 63]
+              - [{beats: 19}, {beats: 0.875}, B3, 63]
+              - [{beats: 20}, {beats: 1.25}, B3, 63]
+              - [{beats: 21.5}, {beats: 0.5}, A3, 63]
+              - [{beats: 22}, {beats: 0.5}, B3, 63]
+              - [{beats: 22.5}, {beats: 0.5}, G3, 63]
+              - [{beats: 23}, {beats: 0.875}, E3, 63]
+          # the_giant_answers | measures 47-54
+          - id: guitar_2_the_giant_answers
+            at: {bar: 47, beat: 1}
+            events:
+              - [{beats: 2.5}, {beats: 0.875}, B4, 52]
+              - [{beats: 6.25}, {beats: 0.5}, A4, 52]
+              - [{beats: 7.25}, {beats: 0.5}, F#4, 52]
+              - [{beats: 14.25}, {beats: 0.5}, B4, 52]
+              - [{beats: 15.25}, {beats: 0.5}, G4, 52]
+              - [{beats: 18.5}, {beats: 0.875}, B4, 52]
+              - [{beats: 22.25}, {beats: 0.5}, B4, 52]
+              - [{beats: 23.25}, {beats: 0.5}, G4, 52]
+              - [{beats: 30.25}, {beats: 0.5}, B4, 52]
+              - [{beats: 31.25}, {beats: 0.5}, G4, 52]
+          # scholar_ascendant | measures 55-62
+          - id: guitar_2_scholar_ascendant
+            at: {bar: 55, beat: 1}
+            events:
+              - [{beats: 2.25}, {beats: 0.5}, B4, 55]
+              - [{beats: 3.25}, {beats: 0.5}, G4, 55]
+              - [{beats: 10.25}, {beats: 0.5}, A4, 55]
+              - [{beats: 11.25}, {beats: 0.5}, F#4, 55]
+              - [{beats: 18.25}, {beats: 0.5}, G4, 55]
+              - [{beats: 19.25}, {beats: 0.5}, E4, 55]
+              - [{beats: 26.25}, {beats: 0.5}, A4, 55]
+              - [{beats: 27.25}, {beats: 0.5}, F#4, 55]
+          # recursive_crescendo | measures 63-70
+          - id: guitar_2_recursive_crescendo
+            at: {bar: 63, beat: 1}
+            events:
+              - [{beats: 2.25}, {beats: 0.5}, B4, 58]
+              - [{beats: 3.25}, {beats: 0.5}, G4, 58]
+              - [{beats: 10.25}, {beats: 0.5}, B4, 58]
+              - [{beats: 11.25}, {beats: 0.5}, G4, 58]
+              - [{beats: 18.25}, {beats: 0.5}, G4, 58]
+              - [{beats: 19.25}, {beats: 0.5}, E4, 58]
+              - [{beats: 26.25}, {beats: 0.5}, A4, 58]
+              - [{beats: 27.25}, {beats: 0.5}, F#4, 58]
+              - [{beats: 30}, {beats: 0.5625}, E5, 59]
+              - [{beats: 31.25}, {beats: 0.4375}, B4, 59]
+          # final_giant_solo | measures 71-76
+          - id: guitar_2_final_giant_solo
+            at: {bar: 71, beat: 1}
+            events:
+              - [{beats: 6.5}, {beats: 0.875}, B4, 58]
+              - [{beats: 14.5}, {beats: 0.875}, B4, 58]
+              - [{beats: 22.5}, {beats: 0.875}, B4, 58]
+          # final_royal_impacts | measures 77-78
+          - id: guitar_2_final_royal_impacts
+            at: {bar: 77, beat: 1}
+            events:
+              - [{beats: 2.5}, {beats: 0.875}, B4, 53]
+              - [{beats: 6.25}, {beats: 0.5}, B4, 51]
+              - [{beats: 7.25}, {beats: 0.5}, G4, 51]
+          # loop_turnaround | measures 79-79
+          - id: guitar_2_loop_turnaround
+            at: {bar: 79, beat: 1}
+            events:
+              - [{beats: 2.5}, {beats: 0.875}, F#4, 47]
+  # Guitar 3: Nylon-string arpeggios and suspended chord colors
+  - id: guitar_3_part
+    instrument: guitar_3
+    voices:
+      - id: acoustic_fingerstyle
+        clips:
+          # royal_approach | measures 1-1
+          - id: guitar_3_royal_approach
+            at: {bar: 1, beat: 1}
+            events:
+              - [{beats: 0.5}, {beats: 1.125}, G3, 57]
+              - [{beats: 0.5}, {beats: 0.6875}, B3, 47]
+              - [{beats: 1.75}, {beats: 0.9375}, E4, 54]
+              - [{beats: 3.25}, {beats: 0.6875}, B3, 54]
+          # royal_proclamation | measures 2-3
+          - id: guitar_3_royal_proclamation
+            at: {bar: 2, beat: 1}
+            events:
+              - [{beats: 0.5}, {beats: 1.125}, G3, 53]
+              - [{beats: 1.75}, {beats: 0.9375}, E4, 50]
+              - [{beats: 3.25}, {beats: 0.6875}, B3, 50]
+              - [{beats: 4.5}, {beats: 1.125}, G3, 53]
+              - [{beats: 4.5}, {beats: 0.6875}, B3, 43]
+              - [{beats: 5.75}, {beats: 0.9375}, E4, 50]
+              - [{beats: 7.25}, {beats: 0.6875}, B3, 50]
+          # the_giant_takes_stage | measures 4-6
+          - id: guitar_3_the_giant_takes_stage
+            at: {bar: 4, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 0.875}, [G3, E4], 55]
+              - [{beats: 0.25}, {beats: 0.875}, G3, 56]
+              - [{beats: 1.25}, {beats: 0.75}, E4, 53]
+              - [{beats: 2.25}, {beats: 0.8125}, B3, 53]
+              - [{beats: 3.25}, {beats: 0.625}, G4, 53]
+              - [{beats: 4.5}, {beats: 0.6875}, E3, 56]
+              - [{beats: 4.5}, {beats: 0.6875}, B3, 46]
+              - [{beats: 5.25}, {beats: 0.75}, B3, 53]
+              - [{beats: 6.25}, {beats: 0.75}, E4, 53]
+              - [{beats: 7.25}, {beats: 0.6875}, G3, 53]
+              - [{beats: 8.25}, {beats: 0.875}, G3, 56]
+              - [{beats: 9.25}, {beats: 0.75}, E4, 53]
+              - [{beats: 10.25}, {beats: 0.8125}, B3, 53]
+              - [{beats: 11.25}, {beats: 0.625}, G4, 53]
+          # hands_of_gnu | measures 7-18
+          - id: guitar_3_hands_of_gnu
+            at: {bar: 7, beat: 1}
+            events:
+              - [{beats: 0.5}, {beats: 0.6875}, E3, 58]
+              - [{beats: 0.5}, {beats: 0.6875}, B3, 48]
+              - [{beats: 1.25}, {beats: 0.75}, B3, 55]
+              - [{beats: 2.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 3.25}, {beats: 0.6875}, G3, 55]
+              - [{beats: 4.25}, {beats: 0.875}, B3, 58]
+              - [{beats: 5.25}, {beats: 0.75}, G4, 55]
+              - [{beats: 6.25}, {beats: 0.8125}, D4, 55]
+              - [{beats: 7.25}, {beats: 0.625}, B4, 55]
+              - [{beats: 8.5}, {beats: 0.6875}, D3, 58]
+              - [{beats: 8.5}, {beats: 0.6875}, A3, 48]
+              - [{beats: 9.25}, {beats: 0.75}, D4, 55]
+              - [{beats: 10.25}, {beats: 0.75}, F#4, 55]
+              - [{beats: 11.25}, {beats: 0.6875}, A3, 55]
+              - [{beats: 12.25}, {beats: 0.875}, G3, 58]
+              - [{beats: 13.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 14.25}, {beats: 0.8125}, B3, 55]
+              - [{beats: 15.25}, {beats: 0.625}, G4, 55]
+              - [{beats: 16.5}, {beats: 0.6875}, E3, 58]
+              - [{beats: 16.5}, {beats: 0.6875}, B3, 48]
+              - [{beats: 17.25}, {beats: 0.75}, B3, 55]
+              - [{beats: 18.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 19.25}, {beats: 0.6875}, G3, 55]
+              - [{beats: 20.25}, {beats: 0.875}, B3, 58]
+              - [{beats: 21.25}, {beats: 0.75}, G4, 55]
+              - [{beats: 22.25}, {beats: 0.8125}, D4, 55]
+              - [{beats: 23.25}, {beats: 0.625}, B4, 55]
+              - [{beats: 24.5}, {beats: 0.6875}, F#3, 58]
+              - [{beats: 24.5}, {beats: 0.6875}, B3, 48]
+              - [{beats: 25.25}, {beats: 0.75}, D4, 55]
+              - [{beats: 26.25}, {beats: 0.75}, F#4, 55]
+              - [{beats: 27.25}, {beats: 0.6875}, B3, 55]
+              - [{beats: 28.25}, {beats: 0.875}, G3, 58]
+              - [{beats: 29.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 30.25}, {beats: 0.8125}, B3, 55]
+              - [{beats: 31.25}, {beats: 0.625}, G4, 55]
+              - [{beats: 32.5}, {beats: 0.6875}, E3, 58]
+              - [{beats: 32.5}, {beats: 0.6875}, B3, 48]
+              - [{beats: 33.25}, {beats: 0.75}, B3, 55]
+              - [{beats: 34.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 35.25}, {beats: 0.6875}, G3, 55]
+              - [{beats: 36.25}, {beats: 0.875}, B3, 58]
+              - [{beats: 37.25}, {beats: 0.75}, G4, 55]
+              - [{beats: 38.25}, {beats: 0.8125}, D4, 55]
+              - [{beats: 39.25}, {beats: 0.625}, B4, 55]
+              - [{beats: 40.5}, {beats: 0.6875}, E3, 58]
+              - [{beats: 40.5}, {beats: 0.6875}, A3, 48]
+              - [{beats: 41.25}, {beats: 0.75}, C4, 55]
+              - [{beats: 42.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 43.25}, {beats: 0.6875}, A3, 55]
+              - [{beats: 44.25}, {beats: 0.875}, G3, 58]
+              - [{beats: 45.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 46.25}, {beats: 0.8125}, B3, 55]
+              - [{beats: 47.25}, {beats: 0.625}, G4, 55]
+          # head_descends | measures 19-26
+          - id: guitar_3_head_descends
+            at: {bar: 19, beat: 1}
+            events:
+              - [{beats: 0.5}, {beats: 0.8125}, E3, 54]
+              - [{beats: 0.5}, {beats: 0.6875}, A3, 44]
+              - [{beats: 1.5}, {beats: 0.9375}, C4, 51]
+              - [{beats: 2.75}, {beats: 1.0625}, E4, 51]
+              - [{beats: 4}, {beats: 0.875}, [B3, G4], 53]
+              - [{beats: 4.5}, {beats: 0.8125}, G3, 54]
+              - [{beats: 5.5}, {beats: 0.9375}, D4, 51]
+              - [{beats: 6.75}, {beats: 1.0625}, G4, 51]
+              - [{beats: 8.5}, {beats: 0.8125}, E3, 54]
+              - [{beats: 8.5}, {beats: 0.6875}, B3, 44]
+              - [{beats: 9.5}, {beats: 0.9375}, B3, 51]
+              - [{beats: 10.75}, {beats: 1.0625}, E4, 51]
+              - [{beats: 12.5}, {beats: 0.8125}, F#3, 54]
+              - [{beats: 13.5}, {beats: 0.9375}, D4, 51]
+              - [{beats: 14.75}, {beats: 1.0625}, F#4, 51]
+              - [{beats: 16.5}, {beats: 0.8125}, E3, 54]
+              - [{beats: 16.5}, {beats: 0.6875}, G3, 44]
+              - [{beats: 17.5}, {beats: 0.9375}, C4, 51]
+              - [{beats: 18.75}, {beats: 1.0625}, E4, 51]
+              - [{beats: 20}, {beats: 0.875}, [B3, G4], 53]
+              - [{beats: 20.5}, {beats: 0.8125}, G3, 54]
+              - [{beats: 21.5}, {beats: 0.9375}, D4, 51]
+              - [{beats: 22.75}, {beats: 1.0625}, G4, 51]
+              - [{beats: 24.5}, {beats: 0.8125}, D3, 54]
+              - [{beats: 24.5}, {beats: 0.6875}, A3, 44]
+              - [{beats: 25.5}, {beats: 0.9375}, D4, 51]
+              - [{beats: 26.75}, {beats: 1.0625}, F#4, 51]
+              - [{beats: 28.5}, {beats: 0.8125}, E3, 54]
+              - [{beats: 29.5}, {beats: 0.9375}, B3, 51]
+              - [{beats: 30.75}, {beats: 1.0625}, E4, 51]
+          # the_weight_of_knowledge | measures 27-38
+          - id: guitar_3_the_weight_of_knowledge
+            at: {bar: 27, beat: 1}
+            events:
+              - [{beats: 0.5}, {beats: 0.6875}, E3, 58]
+              - [{beats: 0.5}, {beats: 0.6875}, B3, 48]
+              - [{beats: 1.25}, {beats: 0.75}, B3, 55]
+              - [{beats: 2.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 3.25}, {beats: 0.6875}, G3, 55]
+              - [{beats: 4.25}, {beats: 0.875}, A3, 58]
+              - [{beats: 5.25}, {beats: 0.75}, F#4, 55]
+              - [{beats: 6.25}, {beats: 0.8125}, D4, 55]
+              - [{beats: 7.25}, {beats: 0.625}, A4, 55]
+              - [{beats: 8.5}, {beats: 0.6875}, G3, 58]
+              - [{beats: 8.5}, {beats: 0.6875}, B3, 48]
+              - [{beats: 9.25}, {beats: 0.75}, D4, 55]
+              - [{beats: 10.25}, {beats: 0.75}, G4, 55]
+              - [{beats: 11.25}, {beats: 0.6875}, B3, 55]
+              - [{beats: 12.25}, {beats: 0.875}, B3, 58]
+              - [{beats: 13.25}, {beats: 0.75}, F#4, 55]
+              - [{beats: 14.25}, {beats: 0.8125}, D4, 55]
+              - [{beats: 15.25}, {beats: 0.625}, B4, 55]
+              - [{beats: 16.5}, {beats: 0.6875}, E3, 58]
+              - [{beats: 16.5}, {beats: 0.6875}, B3, 48]
+              - [{beats: 17.25}, {beats: 0.75}, B3, 55]
+              - [{beats: 18.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 19.25}, {beats: 0.6875}, G3, 55]
+              - [{beats: 20.25}, {beats: 0.875}, A3, 58]
+              - [{beats: 21.25}, {beats: 0.75}, F#4, 55]
+              - [{beats: 22.25}, {beats: 0.8125}, D4, 55]
+              - [{beats: 23.25}, {beats: 0.625}, A4, 55]
+              - [{beats: 24.5}, {beats: 0.6875}, E3, 58]
+              - [{beats: 24.5}, {beats: 0.6875}, A3, 48]
+              - [{beats: 25.25}, {beats: 0.75}, C4, 55]
+              - [{beats: 26.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 27.25}, {beats: 0.6875}, A3, 55]
+              - [{beats: 28.25}, {beats: 0.875}, G3, 58]
+              - [{beats: 29.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 30.25}, {beats: 0.8125}, B3, 55]
+              - [{beats: 31.25}, {beats: 0.625}, G4, 55]
+              - [{beats: 32.5}, {beats: 0.6875}, E3, 58]
+              - [{beats: 32.5}, {beats: 0.6875}, B3, 48]
+              - [{beats: 33.25}, {beats: 0.75}, B3, 55]
+              - [{beats: 34.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 35.25}, {beats: 0.6875}, G3, 55]
+              - [{beats: 36.25}, {beats: 0.875}, B3, 58]
+              - [{beats: 37.25}, {beats: 0.75}, G4, 55]
+              - [{beats: 38.25}, {beats: 0.8125}, D4, 55]
+              - [{beats: 39.25}, {beats: 0.625}, B4, 55]
+              - [{beats: 40.5}, {beats: 0.6875}, D3, 58]
+              - [{beats: 40.5}, {beats: 0.6875}, A3, 48]
+              - [{beats: 41.25}, {beats: 0.75}, D4, 55]
+              - [{beats: 42.25}, {beats: 0.75}, F#4, 55]
+              - [{beats: 43.25}, {beats: 0.6875}, A3, 55]
+              - [{beats: 44.25}, {beats: 0.875}, G3, 58]
+              - [{beats: 45.25}, {beats: 0.75}, E4, 55]
+              - [{beats: 46.25}, {beats: 0.8125}, B3, 55]
+              - [{beats: 47.25}, {beats: 0.625}, G4, 55]
+          # recursive_duel_scholar_i | measures 39-40
+          - id: guitar_3_recursive_duel_scholar_i
+            at: {bar: 39, beat: 1}
+            events:
+              - [{beats: 0.5}, {beats: 0.6875}, E3, 60]
+              - [{beats: 0.5}, {beats: 0.6875}, B3, 50]
+              - [{beats: 1.25}, {beats: 0.75}, B3, 57]
+              - [{beats: 2.25}, {beats: 0.75}, E4, 57]
+              - [{beats: 3.25}, {beats: 0.6875}, G3, 57]
+              - [{beats: 4.25}, {beats: 0.875}, B3, 60]
+              - [{beats: 5.25}, {beats: 0.75}, G4, 57]
+              - [{beats: 6.25}, {beats: 0.8125}, D4, 57]
+              - [{beats: 7.25}, {beats: 0.625}, B4, 57]
+          # recursive_duel | measures 41-46
+          - id: guitar_3_recursive_duel
+            at: {bar: 41, beat: 1}
+            events:
+              - [{beats: 0.25}, {beats: 1.0625}, A3, 61]
+              - [{beats: 0.25}, {beats: 0.6875}, F#3, 51]
+              - [{beats: 2.5}, {beats: 1}, F#4, 58]
+              - [{beats: 4.5}, {beats: 1.125}, B3, 61]
+              - [{beats: 7}, {beats: 0.8125}, E4, 58]
+              - [{beats: 8.25}, {beats: 1.0625}, G3, 61]
+              - [{beats: 8.25}, {beats: 0.6875}, E4, 51]
+              - [{beats: 10.5}, {beats: 1}, E4, 58]
+              - [{beats: 12.5}, {beats: 1.125}, D4, 61]
+              - [{beats: 15}, {beats: 0.8125}, G4, 58]
+              - [{beats: 16.25}, {beats: 1.0625}, B3, 61]
+              - [{beats: 16.25}, {beats: 0.6875}, D3, 51]
+              - [{beats: 18.5}, {beats: 1}, F#4, 58]
+              - [{beats: 20.5}, {beats: 1.125}, B3, 61]
+              - [{beats: 23}, {beats: 0.8125}, E4, 58]
+          # the_giant_answers | measures 47-54
+          - id: guitar_3_the_giant_answers
+            at: {bar: 47, beat: 1}
+            events:
+              - [{beats: 0.5}, {beats: 0.6875}, E3, 55]
+              - [{beats: 1.25}, {beats: 0.75}, B3, 52]
+              - [{beats: 1.25}, {beats: 0.6875}, G3, 42]
+              - [{beats: 2.25}, {beats: 0.75}, E4, 52]
+              - [{beats: 3.25}, {beats: 0.6875}, G3, 52]
+              - [{beats: 4}, {beats: 0.875}, [A3, F#4], 54]
+              - [{beats: 4.25}, {beats: 0.875}, A3, 55]
+              - [{beats: 5.25}, {beats: 0.75}, F#4, 52]
+              - [{beats: 6.25}, {beats: 0.8125}, D4, 52]
+              - [{beats: 7.25}, {beats: 0.625}, A4, 52]
+              - [{beats: 8.5}, {beats: 0.6875}, E3, 55]
+              - [{beats: 8.5}, {beats: 0.6875}, G3, 45]
+              - [{beats: 9.25}, {beats: 0.75}, C4, 52]
+              - [{beats: 10.25}, {beats: 0.75}, E4, 52]
+              - [{beats: 11.25}, {beats: 0.6875}, G3, 52]
+              - [{beats: 12.25}, {beats: 0.875}, G3, 55]
+              - [{beats: 13.25}, {beats: 0.75}, E4, 52]
+              - [{beats: 14.25}, {beats: 0.8125}, B3, 52]
+              - [{beats: 15.25}, {beats: 0.625}, G4, 52]
+              - [{beats: 16.5}, {beats: 0.6875}, E3, 55]
+              - [{beats: 17.25}, {beats: 0.75}, B3, 52]
+              - [{beats: 17.25}, {beats: 0.6875}, G3, 42]
+              - [{beats: 18.25}, {beats: 0.75}, E4, 52]
+              - [{beats: 19.25}, {beats: 0.6875}, G3, 52]
+              - [{beats: 20}, {beats: 0.875}, [B3, G4], 54]
+              - [{beats: 20.25}, {beats: 0.875}, B3, 55]
+              - [{beats: 21.25}, {beats: 0.75}, G4, 52]
+              - [{beats: 22.25}, {beats: 0.8125}, D4, 52]
+              - [{beats: 23.25}, {beats: 0.625}, B4, 52]
+              - [{beats: 24.5}, {beats: 0.6875}, E3, 55]
+              - [{beats: 24.5}, {beats: 0.6875}, A3, 45]
+              - [{beats: 25.25}, {beats: 0.75}, C4, 52]
+              - [{beats: 26.25}, {beats: 0.75}, E4, 52]
+              - [{beats: 27.25}, {beats: 0.6875}, A3, 52]
+              - [{beats: 28.25}, {beats: 0.875}, G3, 55]
+              - [{beats: 29.25}, {beats: 0.75}, E4, 52]
+              - [{beats: 30.25}, {beats: 0.8125}, B3, 52]
+              - [{beats: 31.25}, {beats: 0.625}, G4, 52]
+          # scholar_ascendant | measures 55-62
+          - id: guitar_3_scholar_ascendant
+            at: {bar: 55, beat: 1}
+            events:
+              - [{beats: 0.5}, {beats: 0.8125}, E3, 57]
+              - [{beats: 0.5}, {beats: 0.6875}, B3, 47]
+              - [{beats: 1.5}, {beats: 0.9375}, B3, 54]
+              - [{beats: 2.75}, {beats: 1.0625}, E4, 54]
+              - [{beats: 4.5}, {beats: 0.8125}, G3, 57]
+              - [{beats: 5.5}, {beats: 0.9375}, D4, 54]
+              - [{beats: 6.75}, {beats: 1.0625}, G4, 54]
+              - [{beats: 8.5}, {beats: 0.8125}, D3, 57]
+              - [{beats: 8.5}, {beats: 0.6875}, A3, 47]
+              - [{beats: 9.5}, {beats: 0.9375}, D4, 54]
+              - [{beats: 10.75}, {beats: 1.0625}, F#4, 54]
+              - [{beats: 12.5}, {beats: 0.8125}, E3, 57]
+              - [{beats: 13.5}, {beats: 0.9375}, B3, 54]
+              - [{beats: 14.75}, {beats: 1.0625}, E4, 54]
+              - [{beats: 16.5}, {beats: 0.8125}, E3, 57]
+              - [{beats: 16.5}, {beats: 0.6875}, G3, 47]
+              - [{beats: 17.5}, {beats: 0.9375}, C4, 54]
+              - [{beats: 18.75}, {beats: 1.0625}, E4, 54]
+              - [{beats: 20.5}, {beats: 0.8125}, G3, 57]
+              - [{beats: 21.5}, {beats: 0.9375}, D4, 54]
+              - [{beats: 22.75}, {beats: 1.0625}, G4, 54]
+              - [{beats: 24.5}, {beats: 0.8125}, D3, 57]
+              - [{beats: 24.5}, {beats: 0.6875}, A3, 47]
+              - [{beats: 25.5}, {beats: 0.9375}, D4, 54]
+              - [{beats: 26.75}, {beats: 1.0625}, F#4, 54]
+              - [{beats: 28.5}, {beats: 0.8125}, E3, 57]
+              - [{beats: 29.5}, {beats: 0.9375}, B3, 54]
+              - [{beats: 30.75}, {beats: 1.0625}, E4, 54]
+          # recursive_crescendo | measures 63-70
+          - id: guitar_3_recursive_crescendo
+            at: {bar: 63, beat: 1}
+            events:
+              - [{beats: 0.25}, {beats: 0.8125}, G3, 60]
+              - [{beats: 0.25}, {beats: 0.6875}, B3, 50]
+              - [{beats: 1.25}, {beats: 0.75}, B3, 57]
+              - [{beats: 2.25}, {beats: 0.8125}, G4, 57]
+              - [{beats: 3.25}, {beats: 0.75}, E4, 57]
+              - [{beats: 4.25}, {beats: 0.8125}, B3, 60]
+              - [{beats: 5.25}, {beats: 0.75}, D4, 57]
+              - [{beats: 6.25}, {beats: 0.8125}, B4, 57]
+              - [{beats: 7.25}, {beats: 0.75}, F#4, 57]
+              - [{beats: 8.25}, {beats: 0.8125}, B3, 60]
+              - [{beats: 8.25}, {beats: 0.6875}, G3, 50]
+              - [{beats: 9.25}, {beats: 0.75}, D4, 57]
+              - [{beats: 10.25}, {beats: 0.8125}, B4, 57]
+              - [{beats: 11.25}, {beats: 0.75}, G4, 57]
+              - [{beats: 12.25}, {beats: 0.8125}, G3, 60]
+              - [{beats: 13.25}, {beats: 0.75}, B3, 57]
+              - [{beats: 14.25}, {beats: 0.8125}, G4, 57]
+              - [{beats: 15.25}, {beats: 0.75}, E4, 57]
+              - [{beats: 16.25}, {beats: 0.8125}, G3, 60]
+              - [{beats: 16.25}, {beats: 0.6875}, E4, 50]
+              - [{beats: 17.25}, {beats: 0.75}, C4, 57]
+              - [{beats: 18.25}, {beats: 0.8125}, G4, 57]
+              - [{beats: 19.25}, {beats: 0.75}, E4, 57]
+              - [{beats: 20.25}, {beats: 0.8125}, B3, 60]
+              - [{beats: 21.25}, {beats: 0.75}, D4, 57]
+              - [{beats: 22.25}, {beats: 0.8125}, B4, 57]
+              - [{beats: 23.25}, {beats: 0.75}, G4, 57]
+              - [{beats: 24.25}, {beats: 0.8125}, A3, 60]
+              - [{beats: 25.25}, {beats: 0.75}, D4, 57]
+              - [{beats: 25.25}, {beats: 0.6875}, A3, 47]
+              - [{beats: 26.25}, {beats: 0.8125}, A4, 57]
+              - [{beats: 27.25}, {beats: 0.75}, F#4, 57]
+              - [{beats: 28.25}, {beats: 0.8125}, G3, 60]
+              - [{beats: 29.25}, {beats: 0.75}, B3, 57]
+              - [{beats: 30.25}, {beats: 0.8125}, G4, 57]
+              - [{beats: 31.25}, {beats: 0.75}, E4, 57]
+          # final_giant_solo | measures 71-76
+          - id: guitar_3_final_giant_solo
+            at: {bar: 71, beat: 1}
+            events:
+              - [{beats: 0.25}, {beats: 1.0625}, G3, 62]
+              - [{beats: 0.25}, {beats: 0.6875}, B3, 52]
+              - [{beats: 2.5}, {beats: 1}, E4, 59]
+              - [{beats: 4.5}, {beats: 1.125}, D4, 62]
+              - [{beats: 7}, {beats: 0.8125}, G4, 59]
+              - [{beats: 8.25}, {beats: 1.0625}, A3, 62]
+              - [{beats: 8.25}, {beats: 0.6875}, F#3, 52]
+              - [{beats: 10.5}, {beats: 1}, F#4, 59]
+              - [{beats: 12.5}, {beats: 1.125}, B3, 62]
+              - [{beats: 15}, {beats: 0.8125}, E4, 59]
+              - [{beats: 16.25}, {beats: 1.0625}, G3, 62]
+              - [{beats: 16.25}, {beats: 0.6875}, C4, 52]
+              - [{beats: 18.5}, {beats: 1}, E4, 59]
+              - [{beats: 20.5}, {beats: 1.125}, D4, 62]
+              - [{beats: 23}, {beats: 0.8125}, G4, 59]
+          # final_royal_impacts | measures 77-78
+          - id: guitar_3_final_royal_impacts
+            at: {bar: 77, beat: 1}
+            events:
+              - [{beats: 0.5}, {beats: 1.125}, B3, 55]
+              - [{beats: 0.5}, {beats: 0.6875}, D3, 45]
+              - [{beats: 1.75}, {beats: 0.9375}, F#4, 52]
+              - [{beats: 3.25}, {beats: 0.6875}, D4, 52]
+              - [{beats: 4.5}, {beats: 1.125}, G3, 55]
+              - [{beats: 5.75}, {beats: 0.9375}, E4, 52]
+              - [{beats: 7.25}, {beats: 0.6875}, B3, 52]
+          # loop_turnaround | measures 79-79
+          - id: guitar_3_loop_turnaround
+            at: {bar: 79, beat: 1}
+            events:
+              - [{beats: 0.5}, {beats: 1.125}, A3, 49]
+              - [{beats: 0.5}, {beats: 0.6875}, F#3, 39]
+              - [{beats: 1.75}, {beats: 0.9375}, D#4, 46]
+              - [{beats: 3.25}, {beats: 0.6875}, B3, 46]
+  # Guitar 4: Steel-string low guitar: light v2 bass tread
+  - id: guitar_4_part
+    instrument: guitar_4
+    voices:
+      - id: acoustic_low
+        clips:
+          # royal_approach | measures 1-1
+          - id: guitar_4_royal_approach
+            at: {bar: 1, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, E2, 57]
+              - [{beats: 2}, {beats: 0.9375}, E3, 57]
+              - [{beats: 3}, {beats: 0.625}, E2, 52]
+          # royal_proclamation | measures 2-3
+          - id: guitar_4_royal_proclamation
+            at: {bar: 2, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, E2, 53]
+              - [{beats: 2}, {beats: 0.9375}, E2, 53]
+              - [{beats: 3}, {beats: 0.625}, B2, 49]
+              - [{beats: 4}, {beats: 1.375}, E2, 53]
+              - [{beats: 6}, {beats: 0.9375}, E2, 53]
+              - [{beats: 7}, {beats: 0.625}, B2, 49]
+          # the_giant_takes_stage | measures 4-6
+          - id: guitar_4_the_giant_takes_stage
+            at: {bar: 4, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, E2, 56]
+              - [{beats: 2}, {beats: 0.9375}, E3, 56]
+              - [{beats: 3}, {beats: 0.625}, E2, 51]
+              - [{beats: 4}, {beats: 1.375}, E2, 56]
+              - [{beats: 6}, {beats: 0.9375}, E3, 56]
+              - [{beats: 7}, {beats: 0.625}, E2, 51]
+              - [{beats: 8}, {beats: 1.375}, E2, 56]
+              - [{beats: 10}, {beats: 0.9375}, E3, 56]
+              - [{beats: 11}, {beats: 0.625}, E2, 51]
+          # hands_of_gnu | measures 7-18
+          - id: guitar_4_hands_of_gnu
+            at: {bar: 7, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, E2, 58]
+              - [{beats: 2}, {beats: 0.9375}, E3, 58]
+              - [{beats: 3}, {beats: 0.625}, E2, 53]
+              - [{beats: 4}, {beats: 1.375}, G2, 58]
+              - [{beats: 6}, {beats: 0.9375}, G3, 58]
+              - [{beats: 7}, {beats: 0.625}, G2, 53]
+              - [{beats: 8}, {beats: 1.375}, D3, 58]
+              - [{beats: 10}, {beats: 0.9375}, D3, 58]
+              - [{beats: 11}, {beats: 0.625}, D3, 53]
+              - [{beats: 12}, {beats: 1.375}, E2, 58]
+              - [{beats: 14}, {beats: 0.9375}, E3, 58]
+              - [{beats: 15}, {beats: 0.625}, E2, 53]
+              - [{beats: 16}, {beats: 1.375}, E2, 58]
+              - [{beats: 18}, {beats: 0.9375}, E3, 58]
+              - [{beats: 19}, {beats: 0.625}, E2, 53]
+              - [{beats: 20}, {beats: 1.375}, G2, 58]
+              - [{beats: 22}, {beats: 0.9375}, G3, 58]
+              - [{beats: 23}, {beats: 0.625}, G2, 53]
+              - [{beats: 24}, {beats: 1.375}, B2, 58]
+              - [{beats: 26}, {beats: 0.9375}, B2, 58]
+              - [{beats: 27}, {beats: 0.625}, B2, 53]
+              - [{beats: 28}, {beats: 1.375}, E2, 58]
+              - [{beats: 30}, {beats: 0.9375}, E3, 58]
+              - [{beats: 31}, {beats: 0.625}, E2, 53]
+              - [{beats: 32}, {beats: 1.375}, E2, 58]
+              - [{beats: 34}, {beats: 0.9375}, E3, 58]
+              - [{beats: 35}, {beats: 0.625}, E2, 53]
+              - [{beats: 36}, {beats: 1.375}, G2, 58]
+              - [{beats: 38}, {beats: 0.9375}, G3, 58]
+              - [{beats: 39}, {beats: 0.625}, G2, 53]
+              - [{beats: 40}, {beats: 1.375}, A2, 58]
+              - [{beats: 42}, {beats: 0.9375}, A2, 58]
+              - [{beats: 43}, {beats: 0.625}, A2, 53]
+              - [{beats: 44}, {beats: 1.375}, E2, 58]
+              - [{beats: 46}, {beats: 0.9375}, E3, 58]
+              - [{beats: 47}, {beats: 0.625}, E2, 53]
+          # head_descends | measures 19-26
+          - id: guitar_4_head_descends
+            at: {bar: 19, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, A2, 54]
+              - [{beats: 2}, {beats: 0.9375}, A2, 54]
+              - [{beats: 3}, {beats: 0.625}, A2, 49]
+              - [{beats: 4}, {beats: 1.375}, G2, 54]
+              - [{beats: 6}, {beats: 0.9375}, G3, 54]
+              - [{beats: 7}, {beats: 0.625}, G2, 49]
+              - [{beats: 8}, {beats: 1.375}, E2, 54]
+              - [{beats: 10}, {beats: 0.9375}, E3, 54]
+              - [{beats: 11}, {beats: 0.625}, E2, 49]
+              - [{beats: 12}, {beats: 1.375}, B2, 54]
+              - [{beats: 14}, {beats: 0.9375}, B2, 54]
+              - [{beats: 15}, {beats: 0.625}, B2, 49]
+              - [{beats: 16}, {beats: 1.375}, C3, 54]
+              - [{beats: 18}, {beats: 0.9375}, C3, 54]
+              - [{beats: 19}, {beats: 0.625}, C3, 49]
+              - [{beats: 20}, {beats: 1.375}, G2, 54]
+              - [{beats: 22}, {beats: 0.9375}, G3, 54]
+              - [{beats: 23}, {beats: 0.625}, G2, 49]
+              - [{beats: 24}, {beats: 1.375}, D3, 54]
+              - [{beats: 26}, {beats: 0.9375}, D3, 54]
+              - [{beats: 27}, {beats: 0.625}, D3, 49]
+              - [{beats: 28}, {beats: 1.375}, E2, 54]
+              - [{beats: 30}, {beats: 0.9375}, E3, 54]
+              - [{beats: 31}, {beats: 0.625}, E2, 49]
+          # the_weight_of_knowledge | measures 27-38
+          - id: guitar_4_the_weight_of_knowledge
+            at: {bar: 27, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, E2, 58]
+              - [{beats: 2}, {beats: 0.9375}, E3, 58]
+              - [{beats: 3}, {beats: 0.625}, E2, 53]
+              - [{beats: 4}, {beats: 1.375}, D3, 58]
+              - [{beats: 6}, {beats: 0.9375}, D3, 58]
+              - [{beats: 7}, {beats: 0.625}, D3, 53]
+              - [{beats: 8}, {beats: 1.375}, G2, 58]
+              - [{beats: 10}, {beats: 0.9375}, G3, 58]
+              - [{beats: 11}, {beats: 0.625}, G2, 53]
+              - [{beats: 12}, {beats: 1.375}, B2, 58]
+              - [{beats: 14}, {beats: 0.9375}, B2, 58]
+              - [{beats: 15}, {beats: 0.625}, B2, 53]
+              - [{beats: 16}, {beats: 1.375}, E2, 58]
+              - [{beats: 18}, {beats: 0.9375}, E3, 58]
+              - [{beats: 19}, {beats: 0.625}, E2, 53]
+              - [{beats: 20}, {beats: 1.375}, D3, 58]
+              - [{beats: 22}, {beats: 0.9375}, D3, 58]
+              - [{beats: 23}, {beats: 0.625}, D3, 53]
+              - [{beats: 24}, {beats: 1.375}, A2, 58]
+              - [{beats: 26}, {beats: 0.9375}, A2, 58]
+              - [{beats: 27}, {beats: 0.625}, A2, 53]
+              - [{beats: 28}, {beats: 1.375}, E2, 58]
+              - [{beats: 30}, {beats: 0.9375}, E3, 58]
+              - [{beats: 31}, {beats: 0.625}, E2, 53]
+              - [{beats: 32}, {beats: 1.375}, E2, 58]
+              - [{beats: 34}, {beats: 0.9375}, E3, 58]
+              - [{beats: 35}, {beats: 0.625}, E2, 53]
+              - [{beats: 36}, {beats: 1.375}, G2, 58]
+              - [{beats: 38}, {beats: 0.9375}, G3, 58]
+              - [{beats: 39}, {beats: 0.625}, G2, 53]
+              - [{beats: 40}, {beats: 1.375}, D3, 58]
+              - [{beats: 42}, {beats: 0.9375}, D3, 58]
+              - [{beats: 43}, {beats: 0.625}, D3, 53]
+              - [{beats: 44}, {beats: 1.375}, E2, 58]
+              - [{beats: 46}, {beats: 0.9375}, E3, 58]
+              - [{beats: 47}, {beats: 0.625}, E2, 53]
+          # recursive_duel_scholar_i | measures 39-40
+          - id: guitar_4_recursive_duel_scholar_i
+            at: {bar: 39, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, E2, 60]
+              - [{beats: 2}, {beats: 0.9375}, E3, 60]
+              - [{beats: 3}, {beats: 0.625}, E2, 55]
+              - [{beats: 4}, {beats: 1.375}, G2, 60]
+              - [{beats: 6}, {beats: 0.9375}, G3, 60]
+              - [{beats: 7}, {beats: 0.625}, G2, 55]
+          # recursive_duel | measures 41-46
+          - id: guitar_4_recursive_duel
+            at: {bar: 41, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, D3, 61]
+              - [{beats: 2}, {beats: 0.9375}, D3, 61]
+              - [{beats: 3}, {beats: 0.625}, D3, 56]
+              - [{beats: 4}, {beats: 1.375}, E2, 61]
+              - [{beats: 6}, {beats: 0.9375}, E2, 61]
+              - [{beats: 7}, {beats: 0.625}, E2, 56]
+              - [{beats: 8}, {beats: 1.375}, C3, 61]
+              - [{beats: 10}, {beats: 0.9375}, C3, 61]
+              - [{beats: 11}, {beats: 0.625}, C3, 56]
+              - [{beats: 12}, {beats: 1.375}, G2, 61]
+              - [{beats: 14}, {beats: 0.9375}, G2, 61]
+              - [{beats: 15}, {beats: 0.625}, G2, 56]
+              - [{beats: 16}, {beats: 1.375}, B2, 61]
+              - [{beats: 18}, {beats: 0.9375}, B2, 61]
+              - [{beats: 19}, {beats: 0.625}, B2, 56]
+              - [{beats: 20}, {beats: 1.375}, E2, 61]
+              - [{beats: 22}, {beats: 0.9375}, E2, 61]
+              - [{beats: 23}, {beats: 0.625}, E2, 56]
+          # the_giant_answers | measures 47-54
+          - id: guitar_4_the_giant_answers
+            at: {bar: 47, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, E2, 55]
+              - [{beats: 2}, {beats: 0.9375}, E2, 55]
+              - [{beats: 3}, {beats: 0.625}, E2, 50]
+              - [{beats: 4}, {beats: 1.375}, D3, 55]
+              - [{beats: 6}, {beats: 0.9375}, D3, 55]
+              - [{beats: 7}, {beats: 0.625}, D3, 50]
+              - [{beats: 8}, {beats: 1.375}, C3, 55]
+              - [{beats: 10}, {beats: 0.9375}, C3, 55]
+              - [{beats: 11}, {beats: 0.625}, C3, 50]
+              - [{beats: 12}, {beats: 1.375}, E2, 55]
+              - [{beats: 14}, {beats: 0.9375}, E2, 55]
+              - [{beats: 15}, {beats: 0.625}, E2, 50]
+              - [{beats: 16}, {beats: 1.375}, E2, 55]
+              - [{beats: 18}, {beats: 0.9375}, E2, 55]
+              - [{beats: 19}, {beats: 0.625}, E2, 50]
+              - [{beats: 20}, {beats: 1.375}, G2, 55]
+              - [{beats: 22}, {beats: 0.9375}, G2, 55]
+              - [{beats: 23}, {beats: 0.625}, G2, 50]
+              - [{beats: 24}, {beats: 1.375}, A2, 55]
+              - [{beats: 26}, {beats: 0.9375}, A2, 55]
+              - [{beats: 27}, {beats: 0.625}, A2, 50]
+              - [{beats: 28}, {beats: 1.375}, E2, 55]
+              - [{beats: 30}, {beats: 0.9375}, E2, 55]
+              - [{beats: 31}, {beats: 0.625}, E2, 50]
+          # scholar_ascendant | measures 55-62
+          - id: guitar_4_scholar_ascendant
+            at: {bar: 55, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, E2, 57]
+              - [{beats: 2}, {beats: 0.9375}, E2, 57]
+              - [{beats: 3}, {beats: 0.625}, E2, 52]
+              - [{beats: 4}, {beats: 1.375}, G2, 57]
+              - [{beats: 6}, {beats: 0.9375}, G2, 57]
+              - [{beats: 7}, {beats: 0.625}, G2, 52]
+              - [{beats: 8}, {beats: 1.375}, D3, 57]
+              - [{beats: 10}, {beats: 0.9375}, D3, 57]
+              - [{beats: 11}, {beats: 0.625}, D3, 52]
+              - [{beats: 12}, {beats: 1.375}, E2, 57]
+              - [{beats: 14}, {beats: 0.9375}, E2, 57]
+              - [{beats: 15}, {beats: 0.625}, E2, 52]
+              - [{beats: 16}, {beats: 1.375}, C3, 57]
+              - [{beats: 18}, {beats: 0.9375}, C3, 57]
+              - [{beats: 19}, {beats: 0.625}, C3, 52]
+              - [{beats: 20}, {beats: 1.375}, G2, 57]
+              - [{beats: 22}, {beats: 0.9375}, G2, 57]
+              - [{beats: 23}, {beats: 0.625}, G2, 52]
+              - [{beats: 24}, {beats: 1.375}, D3, 57]
+              - [{beats: 26}, {beats: 0.9375}, D3, 57]
+              - [{beats: 27}, {beats: 0.625}, D3, 52]
+              - [{beats: 28}, {beats: 1.375}, E2, 57]
+              - [{beats: 30}, {beats: 0.9375}, E2, 57]
+              - [{beats: 31}, {beats: 0.625}, E2, 52]
+          # recursive_crescendo | measures 63-70
+          - id: guitar_4_recursive_crescendo
+            at: {bar: 63, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, E2, 60]
+              - [{beats: 2}, {beats: 0.9375}, E2, 60]
+              - [{beats: 3}, {beats: 0.625}, E2, 55]
+              - [{beats: 4}, {beats: 1.375}, B2, 60]
+              - [{beats: 6}, {beats: 0.9375}, B2, 60]
+              - [{beats: 7}, {beats: 0.625}, B2, 55]
+              - [{beats: 8}, {beats: 1.375}, G2, 60]
+              - [{beats: 10}, {beats: 0.9375}, G2, 60]
+              - [{beats: 11}, {beats: 0.625}, G2, 55]
+              - [{beats: 12}, {beats: 1.375}, E2, 60]
+              - [{beats: 14}, {beats: 0.9375}, E2, 60]
+              - [{beats: 15}, {beats: 0.625}, E2, 55]
+              - [{beats: 16}, {beats: 1.375}, C3, 60]
+              - [{beats: 18}, {beats: 0.9375}, C3, 60]
+              - [{beats: 19}, {beats: 0.625}, C3, 55]
+              - [{beats: 20}, {beats: 1.375}, G2, 60]
+              - [{beats: 22}, {beats: 0.9375}, G2, 60]
+              - [{beats: 23}, {beats: 0.625}, G2, 55]
+              - [{beats: 24}, {beats: 1.375}, D3, 60]
+              - [{beats: 26}, {beats: 0.9375}, D3, 60]
+              - [{beats: 27}, {beats: 0.625}, D3, 55]
+              - [{beats: 28}, {beats: 1.375}, E2, 60]
+              - [{beats: 30}, {beats: 0.9375}, E2, 60]
+              - [{beats: 31}, {beats: 0.625}, E2, 55]
+          # final_giant_solo | measures 71-76
+          - id: guitar_4_final_giant_solo
+            at: {bar: 71, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, E2, 62]
+              - [{beats: 2}, {beats: 0.9375}, E2, 62]
+              - [{beats: 3}, {beats: 0.625}, E2, 57]
+              - [{beats: 4}, {beats: 1.375}, G2, 62]
+              - [{beats: 6}, {beats: 0.9375}, G2, 62]
+              - [{beats: 7}, {beats: 0.625}, G2, 57]
+              - [{beats: 8}, {beats: 1.375}, D3, 62]
+              - [{beats: 10}, {beats: 0.9375}, D3, 62]
+              - [{beats: 11}, {beats: 0.625}, D3, 57]
+              - [{beats: 12}, {beats: 1.375}, E2, 62]
+              - [{beats: 14}, {beats: 0.9375}, E2, 62]
+              - [{beats: 15}, {beats: 0.625}, E2, 57]
+              - [{beats: 16}, {beats: 1.375}, C3, 62]
+              - [{beats: 18}, {beats: 0.9375}, C3, 62]
+              - [{beats: 19}, {beats: 0.625}, C3, 57]
+              - [{beats: 20}, {beats: 1.375}, G2, 62]
+              - [{beats: 22}, {beats: 0.9375}, G2, 62]
+              - [{beats: 23}, {beats: 0.625}, G2, 57]
+          # final_royal_impacts | measures 77-78
+          - id: guitar_4_final_royal_impacts
+            at: {bar: 77, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, B2, 55]
+              - [{beats: 2}, {beats: 0.9375}, B2, 55]
+              - [{beats: 3}, {beats: 0.625}, B2, 50]
+              - [{beats: 4}, {beats: 1.375}, E2, 55]
+              - [{beats: 6}, {beats: 0.9375}, E3, 55]
+              - [{beats: 7}, {beats: 0.625}, E2, 50]
+          # loop_turnaround | measures 79-79
+          - id: guitar_4_loop_turnaround
+            at: {bar: 79, beat: 1}
+            events:
+              - [{beats: 0}, {beats: 1.375}, B2, 49]
+              - [{beats: 2}, {beats: 0.9375}, B2, 49]
+              - [{beats: 3}, {beats: 0.625}, B2, 49]

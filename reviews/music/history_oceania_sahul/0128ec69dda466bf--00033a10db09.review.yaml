@@ -1,0 +1,34 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: history_oceania_sahul
+  title: Sahul
+  version_id: 0128ec69dda466bf:00033a10db09
+  render_hash: 0128ec69dda466bf
+  preview_sha256: 00033a10db09597059ce815ccad538b960f718948d7afb7675cf7bc1fa7ec66a
+  preview_path: generated/history_oceania_sahul/.versioned/0128ec69dda466bf/preview/history_oceania_sahul_0128ec69dda466bf.full_soundtrack_preview.ogg
+  manifest_path: generated/history_oceania_sahul/.versioned/0128ec69dda466bf/history_oceania_sahul_0128ec69dda466bf.adaptive_manifest.json
+  manifest_sha256: f057486af869323aa1965015b7b4c21a92b0c5e9f14f157e3793c3f681ed43a1
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/history_oceania_sahul.music.yaml
+  score_sha256_at_review: 9fb135fba6cee5e9675b210f5a00e9006a018b58048c67dbd29869aa478d33ae
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.5
+  label: Acceptable
+  notes: I wouldn't mind more didgeridoo. The solo is shrill in some places, might want a low pass filter. Decent
+    potential here.
+  issues:
+  - composition
+  - instrumentation
+  furthest_played_seconds: 117.924
+  furthest_played_fraction: 0.8598
+  created_at: '2026-11-29T16:48:58Z'
+  updated_at: '2026-11-29T16:48:58Z'
+  reviewed_at: '2026-11-29T16:48:58Z'
+history: []
