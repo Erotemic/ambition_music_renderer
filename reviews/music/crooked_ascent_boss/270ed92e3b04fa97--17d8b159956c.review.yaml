@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: crooked_ascent_boss
+  title: Crooked Ascent - Klezmer/Bartok Boss Battle
+  version_id: 270ed92e3b04fa97:17d8b159956c
+  render_hash: 270ed92e3b04fa97
+  preview_sha256: 17d8b159956c65788504fdee6c689f472c8fc6ac08499d1165930caf485e48cc
+  preview_path: generated/crooked_ascent_boss/.versioned/270ed92e3b04fa97/preview/crooked_ascent_boss_270ed92e3b04fa97.full_soundtrack_preview.ogg
+  manifest_path: generated/crooked_ascent_boss/.versioned/270ed92e3b04fa97/crooked_ascent_boss_270ed92e3b04fa97.adaptive_manifest.json
+  manifest_sha256: 62256189277a824a0a9541effd4534c9da1b07d9f625edb93458b7114a37a4ac
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/examples/crooked_ascent_boss.music.yaml
+  score_sha256_at_review: aec176f70bdf4f38bacf46932ad7a11347c5c60e146b32978104cf2535e8f42e
+  score_scope: examples
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.0
+  label: Acceptable
+  notes: It's fine, not a standout.
+  issues: []
+  furthest_played_seconds: 78.403
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-29T21:08:22Z'
+  updated_at: '2026-11-29T21:08:22Z'
+  reviewed_at: '2026-11-29T21:08:22Z'
+history: []

@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: history_atlantic_no_return
+  title: No Return
+  version_id: 47a878019af0135e:380ca56215d7
+  render_hash: 47a878019af0135e
+  preview_sha256: 380ca56215d73f215e4382640028d77f3c459fc77ad599028cfc95aaef3a9c8d
+  preview_path: generated/history_atlantic_no_return/.versioned/47a878019af0135e/preview/history_atlantic_no_return_47a878019af0135e.full_soundtrack_preview.ogg
+  manifest_path: generated/history_atlantic_no_return/.versioned/47a878019af0135e/history_atlantic_no_return_47a878019af0135e.adaptive_manifest.json
+  manifest_sha256: d51e49f468148973e0fbe77df295744fd8cc82b8801a9ae995856bce91f78557
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/history_atlantic_no_return.music.yaml
+  score_sha256_at_review: 2774766a016932e6acd94fcf3e4b1042dd9f924f7f15667b4e9d6d365263c6c3
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 4.0
+  label: Major polish
+  notes: the weight part lingers way too long. The woodblock I think works. Maybe low the volume on it a bit. collision
+    starts to get decent. But it's still a bit too empty. Certainly much closer to the right vibe though.
+  issues: []
+  furthest_played_seconds: 109.094
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-29T21:10:33Z'
+  updated_at: '2026-11-29T21:10:33Z'
+  reviewed_at: '2026-11-29T21:10:33Z'
+history: []

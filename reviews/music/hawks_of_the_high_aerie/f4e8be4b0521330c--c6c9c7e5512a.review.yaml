@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: hawks_of_the_high_aerie
+  title: Hawks of the High Aerie - Right Faction Theme
+  version_id: f4e8be4b0521330c:c6c9c7e5512a
+  render_hash: f4e8be4b0521330c
+  preview_sha256: c6c9c7e5512a932e6c8fdedd1f612e91aca34077e7d7743ad722d0bc0d9f3de4
+  preview_path: generated/hawks_of_the_high_aerie/.versioned/f4e8be4b0521330c/preview/hawks_of_the_high_aerie_f4e8be4b0521330c.full_soundtrack_preview.ogg
+  manifest_path: generated/hawks_of_the_high_aerie/.versioned/f4e8be4b0521330c/hawks_of_the_high_aerie_f4e8be4b0521330c.adaptive_manifest.json
+  manifest_sha256: d6baf2d60d76685805114d1baaf3c9e662e1246b3651fb06f60fa4ef24a37f26
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/hawks_of_the_high_aerie.music.yaml
+  score_sha256_at_review: 596b3ba49325680d7f939f800a335efce19df4213ed7cb682e22f402fe01a0d0
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 4.0
+  label: Major polish
+  notes: Too cheerful. I do want to give off the overconfident vibe, but don't want it to be taken as genuine confidence.
+    It should be self assured, but for no good reason.
+  issues: []
+  furthest_played_seconds: 80.003
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-29T21:12:47Z'
+  updated_at: '2026-11-29T21:12:47Z'
+  reviewed_at: '2026-11-29T21:12:47Z'
+history: []

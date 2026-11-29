@@ -1,0 +1,33 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: doves_of_the_commons
+  title: Doves of the Commons
+  version_id: 51b3e2075335981e:056ee772a08b
+  render_hash: 51b3e2075335981e
+  preview_sha256: 056ee772a08b501d3e0d2d8722920ec836e01fce73014a2c1eece99bd8131fdb
+  preview_path: generated/doves_of_the_commons/.versioned/51b3e2075335981e/preview/doves_of_the_commons_51b3e2075335981e.full_soundtrack_preview.ogg
+  manifest_path: generated/doves_of_the_commons/.versioned/51b3e2075335981e/doves_of_the_commons_51b3e2075335981e.adaptive_manifest.json
+  manifest_sha256: 1d24d0cddffd9d13696d23f8bce328ce13a3aa7a7b24df574552477553784c08
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/doves_of_the_commons.music.yaml
+  score_sha256_at_review: d9e201f69a560d1b072c641445d2f36be4b3535feac0cad28456ebc78b7665b0
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.0
+  label: Acceptable
+  notes: I like the claps. I think banjo is the strongest section. Maybe just make the entire song use banjo as
+    the lead, with violin as backing, that makes it work better as an upbeat, but still a background tune for a
+    town. More polish could get this one there.
+  issues: []
+  furthest_played_seconds: 99.313
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-29T21:17:36Z'
+  updated_at: '2026-11-29T21:17:36Z'
+  reviewed_at: '2026-11-29T21:17:36Z'
+history: []

@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: glasswood
+  title: Glasswood Canopy - High Branches and Old Light
+  version_id: da70c81d33c376f1:50ae218b3a09
+  render_hash: da70c81d33c376f1
+  preview_sha256: 50ae218b3a09bda502494609292cdeada94a424401ad8abb12833bd222ee06f2
+  preview_path: generated/glasswood/.versioned/da70c81d33c376f1/preview/glasswood_canopy_da70c81d33c376f1.full_soundtrack_preview.ogg
+  manifest_path: generated/glasswood/.versioned/da70c81d33c376f1/glasswood_canopy_da70c81d33c376f1.adaptive_manifest.json
+  manifest_sha256: 9e57701d5ccf05f51b85eb6a84d5d669ece15ceb13764193a8b8970c97673c67
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: null
+  score_sha256_at_review: null
+  score_scope: null
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 4.0
+  label: Major polish
+  notes: Doesn't work in a game where we have quiet lead in, tracks like this need to be loopable.  This one isn't.
+    Could be completely redone.
+  issues: []
+  furthest_played_seconds: 80.003
+  furthest_played_fraction: 1.0
+  created_at: '2026-11-29T21:13:49Z'
+  updated_at: '2026-11-29T21:13:49Z'
+  reviewed_at: '2026-11-29T21:13:49Z'
+history: []
