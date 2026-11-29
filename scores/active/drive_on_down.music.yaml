@@ -39,7 +39,7 @@ instruments:
 - {name: horns, group: brass, program: 56, volume: 94, pan: 65, expression: 108, mix_gain_db: -1, instrument_backend: {kind: sfz, optional: false, library_ref: orchestra.trumpets_staccato}}
 - {name: trombone, group: brass, program: 57, volume: 103, pan: 40, expression: 108, mix_gain_db: 0, instrument_backend: {kind: sfz, optional: false, library_ref: orchestra.trombones_staccato}}
 - {name: rhodes, group: keys, program: 4, volume: 95, pan: 38, expression: 108, mix_gain_db: -2, instrument_backend: {kind: sfz, optional: false, library_ref: epiano.rhodes}}
-- {name: guitar, group: guitar, program: 27, volume: 91, pan: 90, expression: 108, mix_gain_db: -3, instrument_backend: {kind: sfz, optional: false, library_ref: guitar.clean}}
+- {name: guitar, group: guitar, program: 27, volume: 91, pan: 90, expression: 108, mix_gain_db: -3, controls: {100: 126}, instrument_backend: {kind: sfz, optional: false, library_ref: guitar.clean}}
 - {name: bass, group: bass, program: 33, volume: 115, pan: 64, expression: 108, mix_gain_db: 2, instrument_backend: {kind: sfz, optional: false, library_ref: bass.swag}}
 - {name: drums, group: drums, volume: 110, pan: 64, expression: 108, mix_gain_db: 1, instrument_backend: {kind: sfz, optional: false, library_ref: drums.naked,
     settings: {render_timeout_s: 900}}, is_drum: true}
