@@ -53,12 +53,16 @@ THE RUSTLER (152 BPM, E minor), sections:
   rustler    24  the outlaw engine: the big kit, the trombones on the
                  rustler, a string pulse, timpani, a counter fiddle over.
 
-CLINKER FLATS (76 BPM, A minor), sections:
-  works      24  the yard and the works: a half-time big kit, anvils on the
-                 backbeat, a brake drum, a tuba riff, baritone stabs, low male
-                 voices; the clinker on a trumpet.
-  row        16  the Row and the railhead: a fingerpicked guitar, the detour
-                 in minor on the harmonica, the works far off.
+CLINKER FLATS (120 BPM, A minor), sections:
+  works      32  the yard and the works: a stomping big kit, the snare and
+                 the anvils together on the backbeat, a brake drum on every
+                 offbeat, the clinker riff on the twang in every bar, the
+                 bass on the beats; the clinker grown into a trumpet tune.
+  row        24  the Row and the railhead: a boom-chuck trot on the guitar,
+                 a side stick, the detour in minor on the harmonica, the
+                 works far off.
+  Jon on the first version (76 BPM, half time, a men's choir): "Far too
+  slow. Too self-serious (choir isn't doing it here)."
 
 LAYOUT. The first section starts the score (a silent opening is dead air in
 the radio mix and in the inspector's preview). Between sections, and after
@@ -328,7 +332,7 @@ COMMON_MASTER = """  master:
 
 
 def score_text(cue: Cue, *, title: str, description: str, notes: list[str], key: str, mode: str, default_chord: str,
-               shapes: dict, instruments: list[str], groups: list[str]) -> str:
+               shapes: dict, instruments: list[str], groups: list[str], master: str = COMMON_MASTER) -> str:
     form, play = form_and_playback(cue, shapes, set(shapes))
     note_rows = "\n".join(f"  - '{n}'" for n in notes)
     inst_rows = "\n".join(f"  - {{{row}}}" for row in instruments)
@@ -359,7 +363,7 @@ parts:
 processing:
   groups:
 {chr(10).join(groups)}
-{COMMON_MASTER}
+{master}
 playback:
   full: true
   sections:
@@ -725,106 +729,154 @@ train_text = score_text(
 # ===========================================================================
 # CLINKER FLATS
 # ===========================================================================
-flats = Cue("clinker_flats", 76, 1132, [
-    ("works", 1, 24),
-    ("row", 25, 40),
+flats = Cue("clinker_flats", 120, 1132, [
+    ("works", 1, 32),
+    ("row", 33, 56),
 ])
 t = flats.t
 c_heavy = flats.clip("heavy_kit", 3, 6)
 c_anvil = flats.clip("anvil", 4, 4)
 c_brake = flats.clip("brake", 3, 4)
-c_tuba = flats.clip("tuba", 5, 4)
 c_twang = flats.clip("twang", 4, 5)
-c_choir = flats.clip("choir", 4, 3)
 c_trumpet = flats.clip("trumpet", 7, 4)
 c_guitar = flats.clip("guitar", 6, 5)
 c_harmonica = flats.clip("harmonica", 8, 4)
 c_bass = flats.clip("bass", 5, 4)
 c_far = flats.clip("far", 4, 3)
 
-# ---- WORKS (1-24): the yard and the smelter -----------------------------------
-WORKS = ["Am", "Am", "Am", "Am", "F", "F", "E", "E", "Am", "Am", "Am", "Am",
-         "Dm", "Dm", "E", "E", "F", "G", "Am", "Am", "Dm", "Dm", "E", "E"]
+
+def clinker_riff(chord: str) -> list[int]:
+    """The clinker as a bar of eighths on the chord: up to the blue fifth (or the fifth) and back."""
+    base = root(chord, 2)
+    if base < midi("E2"):
+        base += 12
+    steps = (0, 0, 3, 5, 6, 5, 3, 0) if third(chord) == 3 else (0, 0, 4, 5, 7, 5, 4, 0)
+    return [base + s for s in steps]
+
+
+# ---- WORKS (1-32): the yard and the smelter, at work ----------------------------
+WORKS = (["Am"] * 8 + ["Am", "Am", "F", "E", "Am", "Am", "F", "E"]
+         + ["Dm", "Dm", "Am", "Am", "F", "G", "E", "E"] + ["Am", "Am", "F", "E", "Am", "Am", "Dm", "E"])
 for i, chord in enumerate(WORKS):
     bar = 1 + i
     flats.harmony[bar] = chord
-    c_heavy.note(t(bar), 0.4, KICK, 110)
-    c_heavy.note(t(bar, 1.5), 0.4, KICK, 88)
-    c_heavy.note(t(bar, 2), 0.4, SNARE, 104)
-    if bar >= 9:
-        for k in range(8):
-            c_heavy.note(t(bar, 0.5 * k), 0.15, HAT, 46 if k % 2 == 0 else 32)
-    if bar in (9, 17):
-        c_heavy.note(t(bar), 1.0, CRASH, 92)
-    if i == 23:
+    # A straight stomp: kick on one and three, the snare and the anvils together on the backbeat.
+    for at, v in ((0, 112), (1.5, 84), (2, 106)):
+        c_heavy.note(t(bar, at), 0.4, KICK, v)
+    for beat in (1, 3):
+        c_heavy.note(t(bar, beat), 0.4, SNARE, 104 if beat == 1 else 110)
+        c_anvil.note(t(bar, beat), 0.5, STRIKE + (beat == 3), 64)
+    for k in range(8):
+        c_heavy.note(t(bar, 0.5 * k), 0.15, RIDE_BELL if bar >= 17 and k % 2 == 0 else HAT, 58 if k % 2 == 0 else 40)
+    if bar in (1, 9, 17, 25):
+        c_heavy.note(t(bar), 1.0, CRASH, 96)
+    if bar % 8 == 0:
         for k in range(4):
-            c_heavy.note(t(bar, 3 + 0.25 * k), 0.2, TOM_HI if k < 2 else TOM_LO, 84 + 4 * k)
-    # The anvils on the backbeat; a brake drum on the offbeats once the works run.
-    c_anvil.note(t(bar, 1), 0.5, STRIKE, 60)
-    c_anvil.note(t(bar, 3), 0.5, STRIKE + 1, 54)
-    if bar >= 9:
-        c_brake.note(t(bar, 0.5), 0.3, STRIKE + 2, 50)
-        c_brake.note(t(bar, 2.5), 0.3, STRIKE + 4, 46)
-    # The tuba's riff: root, root, third, fourth, fifth.
-    r = low(root(chord, 1), "D1")
-    for at, step, v in ((0, 0, 92), (1, 0, 74), (1.5, third(chord), 78), (2, 5, 80), (3, 7, 84)):
-        c_tuba.note(t(bar, at), 0.45 if at in (1, 1.5) else 0.9, r + step, v)
-    if bar >= 5:
-        stab = [root(chord, 2) + (12 if root(chord, 2) < midi("E2") else 0)]
-        stab.append(stab[0] + 7)
-        c_twang.note(t(bar), 0.4, stab, 82)
-        c_twang.note(t(bar, 1.5), 0.4, stab, 74)
-    if bar >= 9 and bar % 2 == 1:
-        c_choir.note(t(bar), 7.6, [root(chord, 2) + (12 if root(chord, 2) < midi("C2") else 0) + d for d in (0, 7, 12)], 56)
-# The clinker on the trumpet, from bar 5.
-line(flats, c_trumpet, 5, [("C5", 4), ("A4", 2), ("C5", 1), ("D5", 1), ("B4", 4), ("G#4", 2), ("r", 2),
-                           ("A4", 1), ("C5", .5), ("D5", .5), ("Eb5", 1.5), ("D5", .5), ("C5", 1), ("A4", 3),
-                           ("A4", 1), ("C5", .5), ("D5", .5), ("Eb5", 1.5), ("E5", .5), ("G5", 1), ("A5", 3),
-                           ("F5", 1), ("E5", 1), ("D5", 2), ("A4", 4), ("G#4", 1), ("B4", 1), ("D5", 2), ("E5", 4),
-                           ("C5", 2), ("A4", 2), ("B4", 2), ("D5", 2),
-                           ("A4", 1), ("C5", .5), ("D5", .5), ("Eb5", 1.5), ("D5", .5), ("C5", 1), ("A4", 3),
-                           ("D5", 1), ("F5", 1), ("E5", 1), ("D5", 1), ("C5", 4), ("B4", 2), ("G#4", 2), ("E4", 4)], 86, legato=0.9)
+            c_heavy.note(t(bar, 3 + 0.25 * k), 0.2, TOM_HI if k < 2 else TOM_LO, 86 + 4 * k)
+    # The brake drum on every offbeat: the works never stop.
+    for k in range(4):
+        c_brake.note(t(bar, k + 0.5), 0.3, STRIKE + 2 + (k % 2) * 2, 52 if k % 2 else 58)
+    # The twang plays the clinker in every bar; the bass doubles its root on the beats.
+    for k, pitch in enumerate(clinker_riff(chord)):
+        c_twang.note(t(bar, 0.5 * k), 0.42, pitch, 88 if k in (0, 4) else 76)
+    r = low(root(chord, 1), "E1")
+    for beat in range(4):
+        c_bass.note(t(bar, beat), 0.8, r if beat != 3 else r + 7, 96 if beat in (0, 2) else 84)
+# The trumpet's tune, from bar 9: the clinker grown into a western melody.
+line(flats, c_trumpet, 9, [("A4", 1), ("C5", .5), ("D5", .5), ("Eb5", 1), ("D5", .5), ("C5", .5),
+                           ("A4", 3), ("r", 1),
+                           ("C5", 1), ("F5", 1), ("E5", .5), ("D5", .5), ("C5", 1),
+                           ("B4", 2), ("G#4", 1), ("E4", 1),
+                           ("A4", 1), ("C5", .5), ("D5", .5), ("Eb5", 1), ("E5", .5), ("G5", .5),
+                           ("A5", 3), ("r", 1),
+                           ("A5", 1), ("G5", .5), ("F5", .5), ("E5", 1), ("C5", 1),
+                           ("E5", 4),
+                           ("D5", 1.5), ("F5", .5), ("A5", 2),
+                           ("G5", 1), ("F5", 1), ("E5", 1), ("D5", 1),
+                           ("C5", 1.5), ("E5", .5), ("A5", 2),
+                           ("G5", 1), ("E5", 1), ("C5", 1), ("A4", 1),
+                           ("F5", 2), ("E5", 1), ("C5", 1),
+                           ("D5", 2), ("B4", 1), ("G4", 1),
+                           ("G#4", 1), ("B4", 1), ("D5", 1), ("E5", 1),
+                           ("E5", 2), ("r", 2),
+                           ("A4", 1), ("C5", .5), ("D5", .5), ("Eb5", 1), ("D5", .5), ("C5", .5),
+                           ("A4", 3), ("r", 1),
+                           ("C5", 1), ("F5", 1), ("E5", .5), ("D5", .5), ("C5", 1),
+                           ("B4", 2), ("G#4", 1), ("E4", 1),
+                           ("A4", 1), ("C5", .5), ("D5", .5), ("Eb5", 1), ("E5", .5), ("G5", .5),
+                           ("A5", 3), ("r", 1),
+                           ("F5", 1), ("E5", 1), ("D5", 1), ("A4", 1),
+                           ("B4", 2), ("G#4", 1), ("E4", 1)], 90, legato=0.9)
 
-# ---- ROW (25-40): the shacks under the works, and the line out -----------------
-ROW = ["Am", "Am", "G", "G", "F", "F", "E", "E", "Am", "Am", "C", "G", "F", "E", "Am", "E"]
+# ---- ROW (33-56): the shacks under the works, and the line out, at a trot ----------
+ROW = (["Am", "Am", "G", "G", "F", "F", "E", "E"] + ["Am", "Am", "C", "G", "F", "E", "Am", "E"]
+       + ["Dm", "Dm", "Am", "Am", "F", "G", "E", "E"])
 for i, chord in enumerate(ROW):
-    bar = 25 + i
+    bar = 33 + i
     flats.harmony[bar] = chord
     v = VOICING[chord]
-    bass_note = v[0]
     alt = next((p for p in v if (p - v[0]) % 12 == 7), v[1])
-    up = v[2:]
+    # Boom-chuck: the bass note on one and three, the chord on two and four.
     for beat in range(4):
-        c_guitar.note(t(bar, beat), 0.9, bass_note if beat % 2 == 0 else alt, 70 if beat % 2 == 0 else 62)
-        c_guitar.note(t(bar, beat + 0.5), 0.45, up[(beat + i) % len(up)], 54)
-    c_bass.note(t(bar), 3.0, low(root(chord, 1), "E1"), 62)
+        if beat % 2 == 0:
+            c_guitar.note(t(bar, beat), 0.9, v[0] if beat == 0 else alt, 74)
+        else:
+            strum(c_guitar, t(bar, beat), v[1:], 64, dur=0.45)
+            strum(c_guitar, t(bar, beat + 0.5), v[2:], 52, down=False, dur=0.3)
+    r = low(root(chord, 1), "E1")
+    c_bass.note(t(bar), 1.8, r, 88)
+    c_bass.note(t(bar, 2), 1.8, r + 7 if chord != "E" else r - 5 + 12, 80)
+    # A light kit: the side stick on the backbeat, the hat in eighths.
+    for beat in (1, 3):
+        c_heavy.note(t(bar, beat), 0.3, SIDESTICK, 74)
+    c_heavy.note(t(bar), 0.3, KICK, 80)
+    c_heavy.note(t(bar, 2), 0.3, KICK, 72)
+    for k in range(8):
+        c_heavy.note(t(bar, 0.5 * k), 0.12, HAT, 44 if k % 2 == 0 else 30)
     # The works, far off.
-    c_far.note(t(bar), 0.5, STRIKE, 44)
-    if i % 2 == 1:
-        c_far.note(t(bar, 2), 0.5, STRIKE + 1, 38)
-line(flats, c_harmonica, 27, [("G4", 1.5), ("A4", .5), ("B4", 2), ("D5", 4), ("C5", 2), ("A4", 2), ("F4", 4),
-                              ("G#4", 2), ("B4", 2), ("E5", 4),
-                              ("A4", 1), ("D5", .5), ("E5", .5), ("F5", 2), ("E5", 1), ("D5", 1), ("B4", 1), ("A4", 1),
-                              ("E5", 2), ("G5", 2), ("D5", 4), ("C5", 1), ("B4", 1), ("A4", 2), ("G#4", 4), ("A4", 4)],
-     74, legato=0.95)
+    c_far.note(t(bar, 1), 0.5, STRIKE, 46)
+    c_far.note(t(bar, 3), 0.5, STRIKE + 1, 40)
+line(flats, c_harmonica, 33, [("A4", 1), ("D5", 1), ("E5", 1), ("F5", 1),
+                              ("E5", 1.5), ("D5", .5), ("B4", 1), ("A4", 1),
+                              ("G4", 1), ("B4", 1), ("D5", 2),
+                              ("D5", 1), ("B4", 1), ("G4", 2),
+                              ("A4", 1), ("C5", 1), ("F5", 2),
+                              ("E5", 1), ("D5", 1), ("C5", 2),
+                              ("B4", 2), ("G#4", 1), ("B4", 1),
+                              ("E5", 4),
+                              ("A4", 1), ("D5", 1), ("E5", 1), ("F5", 1),
+                              ("E5", 1.5), ("D5", .5), ("C5", 1), ("A4", 1),
+                              ("G4", 1), ("C5", 1), ("E5", 2),
+                              ("D5", 2), ("B4", 2),
+                              ("C5", 1), ("F5", 1), ("A5", 2),
+                              ("G#5", 2), ("E5", 2),
+                              ("A5", 2), ("E5", 2),
+                              ("B4", 4),
+                              ("D5", 1), ("F5", 1), ("A5", 2),
+                              ("G5", 1), ("F5", 1), ("D5", 2),
+                              ("E5", 1), ("C5", 1), ("A4", 2),
+                              ("r", 4),
+                              ("A4", 1), ("C5", 1), ("F5", 1), ("E5", 1),
+                              ("D5", 1), ("B4", 1), ("G4", 2),
+                              ("G#4", 1), ("B4", 1), ("E5", 2),
+                              ("D5", 2), ("B4", 2)], 80, legato=0.92)
 
 flats_text = score_text(
     flats, title="Clinker Flats", key="A", mode="minor", default_chord="Am",
-    description="The Frontier's smelter town down the line from Halfway Siding: the yard and the works on a half-time kit with anvils on the backbeat, and the Row of shacks under them on the way to the railhead, where the town's detour turns minor on a harmonica.",
+    description="The Frontier's smelter town down the line from Halfway Siding: the yard and the works on a stomping kit with anvils on the backbeat and a brake drum on every offbeat, the clinker riff on the twang and a western trumpet over it; and the Row of shacks under them on the way to the railhead, a boom-chuck trot where the town's detour turns minor on a harmonica.",
     notes=["Jon, 2026-11-20: the Frontier needs more than two western tracks. Clinker Flats had borrowed a section of the town cue; this is its own.",
+           "Jon on the first version (5.5): far too slow, too self-serious, the choir not doing it. It is now 120 BPM, the choir and the tuba are gone, and the works stomp; the first version is scores/archive/clinker_flats_v1.music.yaml.",
            "The clinker: A C D Eb, D C A. The Row says the detour in minor: A D E F, E D B, A.",
            "The game binds the sections to rooms (Ambition music_cues.ron): works (the yard, the works), row (the Row, the railhead)."],
     shapes={
-        "works": "energy: 0.7, density: 0.65, loopable: true, role: 'the yard and the works: big kit, anvils, tuba riff, the clinker on the trumpet'",
-        "row": "energy: 0.25, density: 0.3, loopable: true, role: 'the Row and the railhead: guitar, the detour in minor on the harmonica, the works far off'",
+        "works": "energy: 0.8, density: 0.7, loopable: true, role: 'the yard and the works: a stomping kit, anvils and a brake drum, the clinker riff on the twang, the trumpet tune'",
+        "row": "energy: 0.5, density: 0.45, loopable: true, role: 'the Row and the railhead: a boom-chuck trot, the detour in minor on the harmonica, the works far off'",
     },
     instruments=[
         f"name: heavy_kit, group: heavy_kit, volume: 116, pan: 64, expression: 116, is_drum: true, {sfz('drums.big_rusty')}",
         f"name: anvil, group: metal, program: tinkle_bell, volume: 90, pan: 64, expression: 96, {vcsl('Idiophones/Struck Idiophones/Anvil')}",
         f"name: brake, group: metal, program: tinkle_bell, volume: 90, pan: 64, expression: 96, {vcsl('Idiophones/Struck Idiophones/Brake Drum')}",
-        f"name: tuba, group: tuba, program: tuba, volume: 106, pan: 64, expression: 108, {sfz('orchestra.tuba_sustain')}",
         f"name: twang, group: twang, program: clean_guitar, volume: 100, pan: 64, expression: 106, {SHINY}",
-        f"name: choir, group: choir, program: choir_aahs, volume: 96, pan: 64, expression: 100, {sfz('vpo.choir_male')}",
         f"name: trumpet, group: trumpet, program: trumpet, volume: 100, pan: 64, expression: 106, {TRUMPET_SOLO}",
         f"name: guitar, group: guitar, program: steel_guitar, volume: 100, pan: 64, expression: 104, {sfz('guitar.acoustic', 'controls: {100: 126}, ')}",
         f"name: harmonica, group: harmonica, program: 22, volume: 100, pan: 64, expression: 106, {HARMONICA_VIB}",
@@ -834,15 +886,15 @@ flats_text = score_text(
     groups=[
         group("heavy_kit", highpass=30, gain=4.0, wet=0.16, decay=1.8, compress=True),
         group("metal", highpass=200, gain=20.0, wet=0.22, decay=1.6, balance=0.3),
-        group("tuba", highpass=30, lowpass=5000, gain=2.0, wet=0.12, decay=1.4),
-        group("twang", highpass=90, gain=3.0, wet=0.2, decay=1.6, balance=-0.3),
-        group("choir", highpass=80, gain=5.0, wet=0.3, decay=2.4),
-        group("trumpet", highpass=150, gain=7.0, wet=0.28, decay=2.4, balance=0.1),
+        group("twang", highpass=90, gain=7.0, wet=0.2, decay=1.6, balance=-0.3),
+        group("trumpet", highpass=150, gain=11.0, wet=0.28, decay=2.4, balance=0.1),
         group("guitar", highpass=80, gain=2.0, wet=0.16, decay=1.8, balance=-0.25),
-        group("harmonica", highpass=180, gain=6.0, wet=0.24, decay=2.2, balance=0.1),
+        group("harmonica", highpass=180, gain=10.0, wet=0.24, decay=2.2, balance=0.1),
         group("bass", highpass=35, lowpass=3000, gain=7.0, wet=0.06, decay=1.2),
         group("far", highpass=300, lowpass=5000, gain=16.0, wet=0.5, decay=2.4, balance=0.4),
     ],
+    # The works stomp with a steady crest: the common peak target left them 2 dB louder than the other towns.
+    master=COMMON_MASTER.replace("target_peak_db: -1.5", "target_peak_db: -3.5"),
 )
 
 for cue, text in ((town, town_text), (train, train_text), (flats, flats_text)):
