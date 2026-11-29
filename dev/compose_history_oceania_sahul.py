@@ -3,44 +3,31 @@ Writes its MusicIR v3 score:
 
     python3 dev/compose_history_oceania_sahul.py scores/active/history_oceania_sahul.music.yaml
 
-Jon, 2026-11-03: "I also think we will want new music for different
-locations in the history dimension." Each region floor of the History grid
-gets its own cue; this one plays on every room of the Oceania floor, from
-Sahul (Australia and New Guinea joined, reached by sea about 50,000 years
-ago, home of the oldest continuous cultures) east to the New Guinea
-Highlands (Kuk Swamp, where people farmed taro and bananas very early). It
-is exploration music under dialogue and light fighting.
+The floor runs from Sahul (Australia and New Guinea joined, reached by sea
+about 50,000 years ago) through Lake Mungo and the eel traps of Budj Bim to
+the island stone of Nan Madol and Yap. Jon's review of the first version
+(4.0) put it with the History cues that sound like a documentary: a slow
+drone, a solo voice, nothing to move to. This version is a rock band with a
+didgeridoo in it, the way Australian bands have played with the instrument
+since the eighties: a ringing guitar riff, an acoustic guitar strumming, a
+driving bass, a kit with floor toms, clapsticks keeping the beat, and the
+didgeridoo holding its drone under all of it. The recorded drone sounds C#2,
+so the song is in C# minor, and every chord sits over that C#.
+Every melody is original.
 
-The sound goes from deep time and heat, over the sea, to green highlands.
-A didgeridoo is the drone voice of the Sahul sections: real held drones and
-breathing phrases, never barks or jokes. Its sustained samples sound C#2,
-so the cue is in C# minor and the highlands turn to the relative E major.
-Claves are the clapsticks, a slit drum is in the role of the garamut,
-bongos are in the role of the kundu hand drum, an ocean drum is the sea,
-and a choir sings without words. A marimba and a kalimba are the melodic
-colour of the highlands.
-
-C# minor (with the Dorian A#) at 84 BPM, 4/4, then E major:
-  - THE SONGLINE: a slow wordless tune that rises a fourth and settles:
-    G# C# | D# C# | E C# B | C#.
-  - THE GARDEN THEME: a syncopated marimba tune that falls a step and
-    lifts again: G# F# E F# B.
-
-Form, 64 bars, about 3:03. The file loops as a whole: bar 65 is bar 1.
-  deep_time     1-8    the didgeridoo drone, the sea far off, a low hum;
-                       clapsticks from bar 5.
-  songline      9-16   the songline in wordless voices over the drone.
-  sea_crossing  17-24  the drone stops; the ocean drum waves, the kalimba
-                       rolls, the garamut calls; the voices hold the sail.
-  ancestors     25-32  the drone returns; the songline on the low marimba,
-                       the clapsticks in eighths.
-  highlands     33-40  E major: the garden theme on the marimba over the
-                       kalimba; the kundu hand drum.
-  kuk_garden    41-48  the marimba calls and the voices answer.
-  canopy        49-56  the garden theme with the kalimba an octave below
-                       and the voices in a counter-line.
-  return        57-64  the drone again; a piece of the songline; G#
-                       leads to C# minor at bar 1.
+112 BPM, 4/4, straight eighths. C# minor. 64 bars, about 2:17.
+The didgeridoo, the clapsticks, the bass and the strumming run the whole
+file, so the loop point is one groove turning into the next. Bar 64 is the
+end of a chorus going into the riff, exactly as bar 16 goes into bar 17.
+  riff       1-8    the guitar riff: C#m C#m A B
+  hook       9-16   the chorus tune on the guitar: C#m A E B
+  riff2     17-24   the riff, a second guitar answering
+  breakdown 25-32   the kit drops to floor toms, the didgeridoo speaks in
+                    phrases, the clapsticks double; a snare build to
+  hook2     33-40   the chorus with the second guitar in harmony
+  solo      41-48   a guitar solo over F#m E A B
+  riff3     49-56   the riff
+  hook3     57-64   the chorus, into the riff at bar 1
 """
 
 from __future__ import annotations
@@ -50,12 +37,15 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
-BPM = 84
+BPM = 112
 OUT = Path(sys.argv[1])
 rng = random.Random(50000)  # years since the crossing to Sahul
 
 NOTE = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8,
         "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11}
+#: The Muldjord kit's own keymap (Data/keymap.txt): toms are 48, 47, 45 and the floor tom 41.
+KICK, SNARE, HAT, OPEN_HAT, CRASH, RIDE = 36, 38, 42, 46, 49, 51
+TOM1, TOM2, TOM3, FLOOR = 48, 47, 45, 41
 
 
 def midi(name: str) -> int:
@@ -99,304 +89,234 @@ class Clip:
         return "\n".join(lines)
 
 
-def T(n: int) -> float:
-    """The first beat of bar n, in beats."""
-    return (n - 1) * 4.0
+def T(n: int) -> F:
+    return F((n - 1) * 4)
 
 
-# Each clip carries the playable key span of its sample, so a note out of range fails here.
+FORM = [("riff", 1, 9), ("hook", 9, 17), ("riff2", 17, 25), ("breakdown", 25, 33), ("hook2", 33, 41),
+        ("solo", 41, 49), ("riff3", 49, 57), ("hook3", 57, 65)]
+END_BAR = 65
+SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
+
+RIFF_PROG = ["C#m", "C#m", "A", "B"] * 2
+HOOK_PROG = ["C#m", "A", "E", "B"] * 2
+BREAK_PROG = ["C#m"] * 8
+SOLO_PROG = ["F#m", "E", "A", "B"] * 2
+PROG = RIFF_PROG + HOOK_PROG + RIFF_PROG + BREAK_PROG + HOOK_PROG + SOLO_PROG + RIFF_PROG + HOOK_PROG
+assert len(PROG) == END_BAR - 1
+CHORD = {"C#m": ["C#", "E", "G#"], "A": ["A", "C#", "E"], "B": ["B", "D#", "F#"], "E": ["E", "G#", "B"],
+         "F#m": ["F#", "A", "C#"]}
+
+
+def root(chord: str) -> int:
+    """The bass root, between E1 and D#2."""
+    pitch = midi(f"{CHORD[chord][0]}1")
+    return pitch + 12 if pitch < midi("E1") else pitch
+
+
+def is_tone(pitch: int, chord: str) -> bool:
+    return pitch % 12 in {NOTE[n] for n in CHORD[chord]}
+
+
+# ---- Tunes -------------------------------------------------------------------------------------------------
+def sixteenths(start, names):
+    return [(start + k / 4, 0.25, n) for k, n in enumerate(names)]
+
+
+RIFF = [
+    [(0, 0.5, "C#5"), (0.5, 0.5, "E5"), (1, 0.75, "G#5"), (1.75, 0.25, "F#5"), (2, 0.5, "E5"), (2.5, 0.5, "C#5"),
+     (3, 0.5, "B4"), (3.5, 0.5, "C#5")],
+    [(0, 1, "E5"), (1.5, 0.5, "G#4"), (2, 0.5, "B4"), (2.5, 1.5, "C#5")],
+    [(0, 0.5, "C#5"), (0.5, 0.5, "E5"), (1, 0.75, "A5"), (1.75, 0.25, "G#5"), (2, 0.5, "E5"), (2.5, 0.5, "C#5"),
+     (3, 0.5, "A4"), (3.5, 0.5, "C#5")],
+    [(0, 1, "D#5"), (1, 0.5, "F#5"), (1.5, 0.5, "D#5"), (2, 0.5, "B4"), (2.5, 1.5, "F#4")],
+]
+#: The second guitar's answer in the riff's rests: two bars of quiet chime an octave up.
+ANSWER = [
+    [],
+    [(1, 0.5, "B5"), (1.5, 0.5, "G#5"), (3, 0.5, "E5"), (3.5, 0.5, "G#5")],
+    [],
+    [(2.5, 0.5, "F#5"), (3, 0.5, "B5"), (3.5, 0.5, "D#6")],
+]
+HOOK = [
+    [(0, 1.5, "G#5"), (1.5, 0.5, "B5"), (2, 1, "C#6"), (3, 0.5, "B5"), (3.5, 0.5, "G#5")],
+    [(0, 1.5, "E5"), (1.5, 0.5, "C#5"), (2, 0.5, "E5"), (2.5, 1.5, "F#5")],
+    [(0, 1, "G#5"), (1, 0.5, "B5"), (1.5, 0.5, "G#5"), (2, 1, "E5"), (3, 1, "B4")],
+    [(0, 0.5, "D#5"), (0.5, 0.5, "B4"), (1, 2, "F#5"), (3, 1, "D#5")],
+    [(0, 1.5, "G#5"), (1.5, 0.5, "B5"), (2, 1, "C#6"), (3, 0.5, "B5"), (3.5, 0.5, "G#5")],
+    [(0, 1, "E6"), (1, 0.5, "C#6"), (1.5, 0.5, "B5"), (2, 2, "A5")],
+    [(0, 1.5, "G#5"), (1.5, 0.5, "F#5"), (2, 1, "E5"), (3, 0.5, "B4"), (3.5, 0.5, "E5")],
+    [(0, 2, "F#5"), (2, 1, "D#5"), (3, 1, "B4")],
+]
+SOLO = [
+    sixteenths(0, ["A5", "G#5", "F#5", "E5"]) + [(1, 0.5, "C#5"), (1.5, 0.5, "E5"), (2, 1.5, "F#5"), (3.5, 0.5, "A5")],
+    [(0, 1, "G#5"), (1, 0.5, "B5"), (1.5, 0.5, "G#5"), (2, 0.5, "E5"), (2.5, 0.5, "F#5"), (3, 1, "G#5")],
+    [(0, 0.75, "C#6"), (0.75, 0.25, "B5"), (1, 0.5, "A5"), (1.5, 0.5, "E5"), (2, 0.5, "A5"), (2.5, 0.5, "B5"),
+     (3, 1, "C#6")],
+    [(0, 1.5, "D#6"), (1.5, 0.5, "C#6"), (2, 0.5, "B5"), (2.5, 0.5, "F#5"), (3, 1, "D#5")],
+    [(k / 3, 1 / 3, n) for k, n in enumerate(["C#6", "B5", "A5", "B5", "A5", "F#5", "A5", "F#5", "E5", "F#5",
+                                              "E5", "C#5"])],
+    sixteenths(0, ["B4", "C#5", "E5", "F#5"]) + [(1, 1, "G#5")] + sixteenths(2, ["G#5", "B5", "C#6", "D#6"])
+    + [(3, 1, "E6")],
+    [(0, 1.5, "E6"), (1.5, 0.5, "C#6"), (2, 0.5, "B5"), (2.5, 0.5, "A5"), (3, 1, "E5")],
+    [(0, 0.5, "F#5"), (0.5, 0.5, "G#5"), (1, 0.5, "A5"), (1.5, 0.5, "B5"), (2, 2, "D#6")],
+]
+
+GUITAR = (midi("E2"), midi("E6"))
+lead = Clip(0.003, 4, *GUITAR)          # green twang guitar
+second = Clip(0.004, 4, *GUITAR)        # black twang guitar
+strum = Clip(0.0, 3, *GUITAR)           # Shinyguitar acoustic, through its microphone
+bass = Clip(0.002, 3, midi("E1"), midi("G3"))
+kit = Clip(0.002, 5)
+sticks = Clip(0.004, 4, 60, 61)         # VCSL Claves, as clapsticks
 didge = Clip(0.0, 0, 60, 71)            # VCSL Didgeridoo: one recorded drone or phrase per key
-choir_f = Clip(0.008, 2, 67, 84)
-choir_m = Clip(0.008, 2, 43, 66)
-marimba = Clip(0.006, 4, 41, 97)        # VCSL Marimba
-marimba_low = Clip(0.006, 3, 41, 97)
-kalimba = Clip(0.006, 4, 59, 84)        # VCSL Kalimba, Kenya
-claves = Clip(0.006, 4, 60, 61)         # VCSL Claves: two pairs of sticks
-slit = Clip(0.008, 4, 60, 61)           # VCSL Slit Drum: 60 the high tongue, 61 the low tongue
-sea = Clip(0.0, 0, 60, 62)              # VCSL Ocean Drum: three long sustains
-bongos = Clip(0.006, 4, 60, 65)         # VCSL Bongos
-frame = Clip(0.008, 4, 60, 65)          # VCSL Frame Drum
-harmony: dict[int, str] = {}
 
 # The didgeridoo keys, and the velocity that brings each recording to one level.
-# Measured fundamentals (harmonic peaks): Sus2 C#2 +5 cents, Sus3 +13, Phrase1 -10,
-# Phrase5 +11, Phrase8 -8. Sus8 (+42 cents) and the barks are not used.
-DRONE_A, DRONE_B, BREATH_1, BREATH_5, BREATH_8 = 68, 69, 62, 64, 66
-DIDGE_VEL = {DRONE_A: 118, DRONE_B: 108, BREATH_1: 74, BREATH_5: 44, BREATH_8: 90}
+# Measured fundamentals (first version): Sus2 C#2 +5 cents, Sus3 +13, Phrase1 -10, Phrase5 +11, Phrase8 -8.
+DRONE_A, DRONE_B, PHRASE_1, PHRASE_5, PHRASE_8 = 68, 69, 62, 64, 66
+DIDGE_VEL = {DRONE_A: 118, DRONE_B: 108, PHRASE_1: 74, PHRASE_5: 44, PHRASE_8: 90}
 STICK_A, STICK_B = 60, 61
-SLIT_HI, SLIT_LO = 60, 61
-WAVE_1, WAVE_2, WAVE_3 = 60, 61, 62
-BO_HI, BO_HI_MUTE, BO_HI_ROLL, BO_LO, BO_LO_MUTE, BO_LO_ROLL = 60, 61, 62, 63, 64, 65
-FR_LOW_HIT, FR_LOW_MUTE, FR_SMALL_HIT = 61, 62, 64
 
 
-def drone(n: int, key: int, beats: float, scale: float = 1.0):
-    didge.note(T(n), beats, key, int(DIDGE_VEL[key] * scale))
+def play(tune, first_bar: int, clip: Clip, vel: int, shift: int = 0, legato=F(9, 10)):
+    for k, bar in enumerate(tune):
+        for pos, dur, name in bar:
+            clip.note(T(first_bar + k) + F(pos).limit_denominator(12), F(dur).limit_denominator(12) * legato,
+                      midi(name) + shift, vel + (6 if pos == 0 else 0))
 
 
-# ---- Harmony ------------------------------------------------------------------------------
-#: chord -> (low hum voicing, marimba bass root)
-CHORD = {
-    "C#m": (["C#3", "G#3", "E4"], "C#3"),
-    "B": (["B2", "F#3", "D#4"], "B2"),
-    "A": (["A2", "E3", "C#4"], "A2"),
-    "G#m": (["G#2", "D#3", "B3"], "G#2"),
-    "E": (["B2", "E3", "G#3"], "E3"),
-    "F#m": (["A2", "C#3", "F#3"], "F#2"),
-    "G#": (["G#2", "D#3", "C4"], "G#2"),
-    "G#sus4": (["G#2", "D#3", "C#4"], "G#2"),
-}
+def harmony_under(tune, first_bar: int, clip: Clip, vel: int):
+    """A second guitar under the tune: the nearest chord tone a third or more below each note."""
+    for k, bar in enumerate(tune):
+        chord = PROG[first_bar + k - 1]
+        for pos, dur, name in bar:
+            top = midi(name)
+            under = next(p for p in range(top - 3, top - 10, -1) if is_tone(p, chord))
+            clip.note(T(first_bar + k) + F(pos).limit_denominator(12), F(dur).limit_denominator(12) * F(9, 10),
+                      under, vel + (6 if pos == 0 else 0))
 
 
-def hum(n: int, chord: str, vel: int, beats: float = 3.9):
-    harmony[n] = chord
-    choir_m.note(T(n), beats, CHORD[chord][0], vel)
+for first in (1, 17, 49):
+    play(RIFF * 2, first, lead, 90)
+play(ANSWER * 2, 17, second, 70)
+for first in (9, 33, 57):
+    play(HOOK, first, lead, 96 if first == 33 else 92)
+harmony_under(HOOK, 33, second, 84)
+play(SOLO, 41, lead, 92)
+# The breakdown's last four bars: the riff comes back on the second guitar, an octave down, under the build.
+play(RIFF, 29, second, 66, -12)
+
+# ---- The strumming: open-position shapes, down on the beat and up between ----------------------------------
+SHAPE = {"C#m": ["C#3", "G#3", "C#4", "E4"], "A": ["A2", "E3", "A3", "C#4", "E4"], "B": ["B2", "F#3", "B3", "D#4"],
+         "E": ["E2", "B2", "E3", "G#3", "B3"], "F#m": ["F#2", "C#3", "F#3", "A3", "C#4"]}
+STRUM = [(0, "down", 0), (1, "down", -6), (1.5, "up", -16), (2.5, "up", -12), (3, "down", -6), (3.5, "up", -16)]
 
 
-def sing(clip: Clip, n0: int, phrase, vel=90, octave=0, legato=0.97):
-    """A phrase, one list of (beat, duration, note) per bar."""
-    for k, notes in enumerate(phrase):
-        for at, dur, name in notes:
-            long = dur >= 1.5
-            clip.note(T(n0 + k) + at, dur * (legato if long else 0.9), midi(name) + 12 * octave, vel + (4 if long else 0))
+def tune_at(t: F) -> set[int]:
+    """The pitch classes the lead and second guitars sound at time t."""
+    out = set()
+    for clip in (lead, second):
+        for at, dur, keys, _ in clip.events:
+            if at <= t < at + dur:
+                out.update(k % 12 for k in keys)
+    return out
 
 
-# ---- Percussion ---------------------------------------------------------------------------
-def sticks(n: int, style: str, vel=70):
-    """Clapsticks: 'pulse' is quarter notes, 'pair' adds a pair on four, 'eighths' is a steady eighth beat."""
-    t = T(n)
-    if style == "pulse":
-        for b in range(4):
-            claves.note(t + b, 0.2, STICK_A, vel - (0 if b % 2 == 0 else 10))
-    elif style == "pair":
-        for b in (0, 1, 2):
-            claves.note(t + b, 0.2, STICK_A, vel - (0 if b == 0 else 10))
-        claves.note(t + 3, 0.2, STICK_B, vel - 6)
-        claves.note(t + 3.5, 0.2, STICK_B, vel - 14)
-    elif style == "eighths":
-        for i in range(8):
-            claves.note(t + 0.5 * i, 0.2, STICK_A if i % 2 == 0 else STICK_B, vel - (0 if i % 4 == 0 else 14))
+def clear_of_tune(pitches: list[int], t: F) -> list[int]:
+    """Drop a strummed tone a half step from a tune note sounding at the same moment."""
+    near = tune_at(t)
+    return [p for p in pitches if not any((p - q) % 12 in (1, 11) for q in near)]
 
 
-def garamut(n: int, vel=84, signal=False):
-    """The slit drum: a low stroke on one; a high-high-low signal at a phrase end."""
-    slit.note(T(n), 0.8, SLIT_LO, vel)
-    if signal:
-        for at, key, dv in ((2.0, SLIT_HI, -6), (2.5, SLIT_HI, -12), (3.0, SLIT_LO, -4)):
-            slit.note(T(n) + at, 0.4, key, vel + dv)
+for n in range(1, END_BAR):
+    if SECTION[n] == "breakdown":
+        continue
+    t, chord = T(n), PROG[n - 1]
+    for pos, way, dv in STRUM:
+        notes = [midi(x) for x in SHAPE[chord]]
+        order = notes if way == "down" else list(reversed(notes[1:]))
+        for s, pitch in enumerate(clear_of_tune(order, t + F(pos))):
+            strum.note(t + F(pos) + F(s, 96), F(1, 2) if way == "up" else F(9, 10), pitch, 76 + dv)
 
+# ---- Bass: eighths on the root, a pentatonic walk at the end of each four bars ----------------------------
+for n in range(1, END_BAR):
+    t, chord = T(n), PROG[n - 1]
+    r = root(chord)
+    section = SECTION[n]
+    if section == "breakdown":
+        # Root, octave, root: a pulse that leaves room for the toms.
+        for pos, dur, step, vel in ((0, 0.75, 0, 96), (1.5, 0.5, 0, 84), (2, 0.75, 12, 88), (3.5, 0.5, 7, 80)):
+            bass.note(t + F(pos), F(dur), r + step, vel)
+        continue
+    last_of_four = n % 4 == 0
+    for k in range(8):
+        pos = F(k, 2)
+        if last_of_four and k >= 4:
+            break
+        step = 12 if k == 3 else 0
+        bass.note(t + pos, F(2, 5), r + step, 98 if k == 0 else (90 if k % 2 == 0 else 82))
+    if last_of_four:
+        # Walk up the chord into the next bar: third, fifth, sixth (or minor seventh), octave.
+        minor = chord.endswith("m")
+        for k, step in enumerate((3 if minor else 4, 7, 10 if minor else 9, 12)):
+            bass.note(t + 2 + F(k, 2), F(2, 5), r + step, 90)
 
-def kundu(n: int, vel=74, fill=False):
-    """The hand drum (bongos in the kundu's role): low on one and the and of two, highs between."""
-    t = T(n)
-    for at, key, dv in ((0, BO_LO, 0), (0.75, BO_HI_MUTE, -20), (1.5, BO_HI, -10), (2.0, BO_LO, -6),
-                        (2.5, BO_HI_MUTE, -18), (3.0, BO_HI, -8), (3.5, BO_HI_MUTE, -22)):
-        bongos.note(t + at, 0.3, key, vel + dv)
-    if fill:
-        for i, key in enumerate((BO_HI, BO_HI, BO_LO, BO_LO)):
-            bongos.note(t + 3 + 0.25 * i, 0.2, key, vel - 14 + 4 * i)
-
-
-# ---- Melodies (beat in bar, duration, note) -------------------------------------------------
-SONGLINE = [  # over C#m B A C#m | C#m B A B
-    [(0.0, 2.0, "G#4"), (2.0, 2.0, "C#5")],
-    [(0.0, 3.0, "D#5"), (3.0, 1.0, "C#5")],
-    [(0.0, 2.0, "E5"), (2.0, 1.0, "C#5"), (3.0, 1.0, "B4")],
-    [(0.0, 3.5, "C#5")],
-    [(0.0, 2.0, "E5"), (2.0, 2.0, "G#5")],
-    [(0.0, 2.0, "F#5"), (2.0, 2.0, "D#5")],
-    [(0.0, 2.0, "C#5"), (2.0, 2.0, "E5")],
-    [(0.0, 3.5, "D#5")],
-]
-SAIL = [  # sea_crossing, the voices hold long notes over A B C#m G#m | A B C#m C#m
-    [(0.0, 4.0, "E5")],
-    [(0.0, 4.0, "F#5")],
-    [(0.0, 2.0, "G#5"), (2.0, 2.0, "E5")],
-    [(0.0, 4.0, "D#5")],
-    [(0.0, 2.0, "C#5"), (2.0, 2.0, "E5")],
-    [(0.0, 3.0, "F#5"), (3.0, 1.0, "D#5")],
-    [(0.0, 4.0, "E5")],
-    [(0.0, 3.0, "G#4")],
-]
-GARDEN = [  # over E A E B | C#m A B E
-    [(0.0, 1.5, "G#5"), (1.5, 0.5, "F#5"), (2.0, 0.5, "E5"), (2.5, 1.0, "F#5"), (3.5, 0.5, "B4")],
-    [(0.0, 1.5, "C#6"), (1.5, 0.5, "B5"), (2.0, 0.5, "A5"), (2.5, 1.5, "E5")],
-    [(0.0, 0.5, "E5"), (0.5, 0.5, "F#5"), (1.0, 1.0, "G#5"), (2.0, 0.5, "B5"), (2.5, 0.5, "G#5"), (3.0, 1.0, "F#5")],
-    [(0.0, 3.0, "D#5"), (3.0, 1.0, "F#5")],
-    [(0.0, 1.5, "E5"), (1.5, 0.5, "D#5"), (2.0, 0.5, "C#5"), (2.5, 1.0, "E5"), (3.5, 0.5, "G#4")],
-    [(0.0, 1.5, "A5"), (1.5, 0.5, "G#5"), (2.0, 0.5, "F#5"), (2.5, 1.5, "C#5")],
-    [(0.0, 0.5, "D#5"), (0.5, 0.5, "E5"), (1.0, 1.0, "F#5"), (2.0, 1.0, "B5"), (3.0, 1.0, "A5")],
-    [(0.0, 3.0, "G#5")],
-]
-CALLS = [  # kuk_garden, the marimba calls over C#m . E . C#m . F#m .
-    (41, [(0.0, 0.5, "G#5"), (0.5, 0.5, "E5"), (1.0, 1.0, "C#5"), (2.0, 0.5, "E5"), (2.5, 0.5, "F#5"), (3.0, 1.0, "G#5")]),
-    (43, [(0.0, 0.5, "B5"), (0.5, 0.5, "G#5"), (1.0, 1.0, "E5"), (2.0, 0.5, "G#5"), (2.5, 0.5, "A5"), (3.0, 1.0, "B5")]),
-    (45, [(0.0, 0.5, "C#6"), (0.5, 0.5, "B5"), (1.0, 0.5, "G#5"), (1.5, 0.5, "E5"), (2.0, 1.0, "F#5"), (3.0, 1.0, "G#5")]),
-    (47, [(0.0, 0.5, "F#5"), (0.5, 0.5, "A5"), (1.0, 1.0, "C#6"), (2.0, 1.0, "B5"), (3.0, 1.0, "A5")]),
-]
-ANSWERS = [  # the voices answer over A . B . A . B
-    (42, [(0.0, 2.0, "A5"), (2.0, 2.0, "E5")]),
-    (44, [(0.0, 2.0, "B5"), (2.0, 2.0, "F#5")]),
-    (46, [(0.0, 1.0, "E5"), (1.0, 1.0, "F#5"), (2.0, 2.0, "A5")]),
-    (48, [(0.0, 3.0, "F#5")]),
-]
-COUNTER = [  # canopy, the voices hold a slow line under the garden theme
-    [(0.0, 4.0, "B4")],
-    [(0.0, 4.0, "C#5")],
-    [(0.0, 2.0, "B4"), (2.0, 2.0, "E5")],
-    [(0.0, 4.0, "D#5")],
-    [(0.0, 4.0, "C#5")],
-    [(0.0, 2.0, "C#5"), (2.0, 2.0, "E5")],
-    [(0.0, 4.0, "B4")],
-    [(0.0, 3.0, "B4")],
-]
-REMEMBER = [  # return, the songline's first half on the marimba, over C#m B A C#m
-    [(0.0, 2.0, "G#4"), (2.0, 2.0, "C#5")],
-    [(0.0, 3.0, "D#5"), (3.0, 1.0, "C#5")],
-    [(0.0, 2.0, "E5"), (2.0, 1.0, "C#5"), (3.0, 1.0, "B4")],
-    [(0.0, 3.0, "C#5")],
-]
-
-#: kalimba figures, a bar of eighths each, in the register below the marimba tune
-KALIMBA = {
-    "E": ["E4", "B4", "G#4", "B4", "E4", "B4", "G#4", "F#4"],
-    "A": ["A4", "E4", "C#5", "E4", "A4", "E4", "B4", "C#5"],
-    "B": ["B4", "F#4", "D#5", "F#4", "B4", "F#4", "C#5", "D#5"],
-    "C#m": ["C#5", "G#4", "E4", "G#4", "C#5", "G#4", "B4", "G#4"],
-    "G#m": ["B4", "G#4", "D#5", "G#4", "B4", "G#4", "F#4", "G#4"],
-    "F#m": ["F#4", "C#5", "A4", "C#5", "F#4", "C#5", "A4", "E4"],
-}
-
-
-def kalimba_bar(n: int, chord: str, vel=64, half=False):
-    for i, name in enumerate(KALIMBA[chord]):
-        if half and i % 2:
+# ---- Kit and clapsticks -----------------------------------------------------------------------------------
+FILL = [(2, TOM1), (2.25, TOM1), (2.5, TOM2), (2.75, TOM2), (3, TOM3), (3.25, TOM3), (3.5, FLOOR), (3.75, FLOOR)]
+for n in range(1, END_BAR):
+    t, section = T(n), SECTION[n]
+    first_of_section = any(n == a for _, a, _ in FORM)
+    if section == "breakdown":
+        # Floor toms and kick: a heavy, open beat; then a snare build in the last two bars.
+        kit.note(t, F(1, 2), KICK, 100)
+        kit.note(t + 2, F(1, 2), KICK, 92)
+        for pos, drum, vel in ((0, FLOOR, 96), (1.5, FLOOR, 84), (2, FLOOR, 92), (3, TOM3, 88), (3.5, TOM2, 82)):
+            kit.note(t + F(pos), F(1, 2), drum, vel)
+        if n >= 31:
+            steps = 8 if n == 31 else 16
+            for k in range(steps):
+                kit.note(t + F(4 * k, steps), F(1, 8), SNARE, 50 + (k * 40) // steps + (24 if n == 32 else 0))
+        for k in range(8):
+            sticks.note(t + F(k, 2), F(1, 8), STICK_A if k % 2 == 0 else STICK_B, 92 if k % 2 == 0 else 72)
+        continue
+    hook = section.startswith("hook")
+    loud = 84 if hook or section == "solo" else 78
+    if first_of_section:
+        kit.note(t, F(2), CRASH, loud + 24)
+    kicks = (0, 1.5, 2, 3.5) if hook else (0, 1.5, 2)
+    for pos in kicks:
+        kit.note(t + F(pos), F(1, 2), KICK, loud + (14 if pos == 0 else 6))
+    kit.note(t + 1, F(1, 4), SNARE, loud + 10)
+    fill = n % 8 == 0
+    if not fill:
+        kit.note(t + 3, F(1, 4), SNARE, loud + 12)
+    cymbal = RIDE if hook or section == "solo" else HAT
+    for k in range(8):
+        if fill and k >= 4:
+            break
+        if first_of_section and k == 0:
             continue
-        kalimba.note(T(n) + 0.5 * i, 0.9 if half else 0.45, name, vel + (8 if i % 4 == 0 else 0))
+        kit.note(t + F(k, 2), F(1, 4), cymbal, loud - (18 if k % 2 else 6))
+    if fill:
+        for pos, drum in FILL:
+            kit.note(t + F(pos), F(1, 4), drum, loud + 4 + int(pos * 3))
+    elif n % 2 == 0:
+        kit.note(t + F(7, 2), F(1, 4), FLOOR, loud - 4)  # the floor tom answers every other bar
+    # Clapsticks: the beat, every beat.
+    for k in range(4):
+        sticks.note(t + k, F(1, 8), STICK_A, 90 if k % 2 == 0 else 80)
 
+# ---- Didgeridoo: the drone, retaken every four bars, and phrases in the breakdown -------------------------
+for n in range(1, END_BAR, 4):
+    if SECTION[n] == "breakdown":
+        continue
+    key = DRONE_A if (n // 4) % 2 == 0 else DRONE_B
+    didge.note(T(n), F(16), key, DIDGE_VEL[key])
+for n, key in ((25, PHRASE_8), (27, PHRASE_1), (29, PHRASE_5), (31, PHRASE_8)):
+    didge.note(T(n), F(8), key, DIDGE_VEL[key])
 
-def walking_bass(n: int, chord: str, vel=74):
-    """The low marimba: root on one, fifth on the and of two, root again on four."""
-    root = midi(CHORD[chord][1])
-    marimba_low.note(T(n), 1.4, root, vel)
-    marimba_low.note(T(n) + 1.5, 1.0, root + 7, vel - 12)
-    marimba_low.note(T(n) + 3, 0.9, root, vel - 8)
-
-
-# ---- deep_time, 1-8 --------------------------------------------------------------------------
-for n in range(1, 9):
-    harmony[n] = "C#m"
-drone(1, DRONE_A, 15.5)
-drone(5, BREATH_1, 15.5)
-sea.note(T(1), 7.5, WAVE_1, 52)
-sea.note(T(5) + 2, 7.5, WAVE_3, 46)
-hum(3, "C#m", 46, beats=7.8)
-hum(5, "C#m", 50, beats=7.8)
-hum(7, "C#m", 52, beats=7.8)
-for n in range(5, 9):
-    sticks(n, "pulse", 56 + 3 * (n - 5))
-marimba_low.note(T(4) + 2, 1.5, "G#3", 52)
-marimba_low.note(T(8), 2.0, "C#3", 56)
-
-# ---- songline, 9-16 --------------------------------------------------------------------------
-SONG_CH = ["C#m", "B", "A", "C#m", "C#m", "B", "A", "B"]
-for k, chord in enumerate(SONG_CH):
-    n = 9 + k
-    hum(n, chord, 52)
-    sticks(n, "pair" if k % 2 else "pulse", 66)
-drone(9, DRONE_B, 13.5)
-drone(13, BREATH_8, 15.5)
-sing(choir_f, 9, SONGLINE, vel=74)
-sea.note(T(15), 6.0, WAVE_2, 40)
-
-# ---- sea_crossing, 17-24 ---------------------------------------------------------------------
-SEA_CH = ["A", "B", "C#m", "G#m", "A", "B", "C#m", "C#m"]
-for k, chord in enumerate(SEA_CH):
-    n = 17 + k
-    hum(n, chord, 54)
-    kalimba_bar(n, chord, 60 + (4 if k in (2, 6) else 0))
-    garamut(n, 80, signal=k in (3, 7))
-    marimba_low.note(T(n), 3.6, CHORD[chord][1], 60)
-sing(choir_f, 17, SAIL, vel=70)
-for n, wave in ((17, WAVE_1), (19, WAVE_2), (21, WAVE_3), (23, WAVE_1)):
-    sea.note(T(n), 7.0, wave, 66)
-
-# ---- ancestors, 25-32 -----------------------------------------------------------------------
-for k, chord in enumerate(SONG_CH):
-    n = 25 + k
-    hum(n, chord, 56)  # no high voices here: the marimba tune is in their register
-    sticks(n, "eighths", 66)
-    if k % 4 == 3:
-        garamut(n, 70, signal=True)
-drone(25, BREATH_5, 14.5)
-drone(29, DRONE_A, 15.5)
-sing(marimba, 25, SONGLINE, vel=84, legato=0.9)
-
-# ---- highlands, 33-40 -----------------------------------------------------------------------
-GARDEN_CH = ["E", "A", "E", "B", "C#m", "A", "B", "E"]
-for k, chord in enumerate(GARDEN_CH):
-    n = 33 + k
-    harmony[n] = chord
-    kalimba_bar(n, chord, 62)
-    walking_bass(n, chord, 72)
-    kundu(n, 74, fill=k == 7)
-    if k >= 4:
-        hum(n, chord, 48)
-sing(marimba, 33, GARDEN, vel=92, legato=0.9)
-
-# ---- kuk_garden, 41-48 ----------------------------------------------------------------------
-KUK_CH = ["C#m", "A", "E", "B", "C#m", "A", "F#m", "B"]
-for k, chord in enumerate(KUK_CH):
-    n = 41 + k
-    harmony[n] = chord
-    kalimba_bar(n, chord, 56, half=True)
-    walking_bass(n, chord, 70)
-    kundu(n, 70, fill=k == 7)
-    frame.note(T(n), 0.6, FR_LOW_HIT, 66)
-    frame.note(T(n) + 2, 0.5, FR_LOW_MUTE, 56)
-    if k % 2 == 0:
-        garamut(n, 72)
-for n, notes in CALLS:
-    sing(marimba, n, [notes], vel=90, legato=0.9)
-for n, notes in ANSWERS:
-    sing(choir_f, n, [notes], vel=72)
-
-# ---- canopy, 49-56 --------------------------------------------------------------------------
-for k, chord in enumerate(GARDEN_CH):
-    n = 49 + k
-    harmony[n] = chord
-    walking_bass(n, chord, 76)
-    kundu(n, 78, fill=k in (3, 7))
-    frame.note(T(n), 0.6, FR_LOW_HIT, 70)
-    frame.note(T(n) + 2, 0.5, FR_SMALL_HIT, 56)
-    sticks(n, "pair", 58)
-sing(marimba, 49, GARDEN, vel=96, legato=0.9)
-# The kalimba doubles the tune an octave below; a note below its lowest tine stays at the tune's pitch.
-for k, notes in enumerate(GARDEN):
-    for at, dur, name in notes:
-        key = midi(name) - 12 if midi(name) - 12 >= kalimba.lo else midi(name)
-        kalimba.note(T(49 + k) + at, dur * 0.9, key, 70)
-sing(choir_f, 49, COUNTER, vel=62)
-
-# ---- return, 57-64 --------------------------------------------------------------------------
-RET_CH = ["C#m", "B", "A", "C#m", "C#m", "A", "G#sus4", "G#"]
-for k, chord in enumerate(RET_CH):
-    n = 57 + k
-    if n == 64:  # the last bar stops on beat 3, so nothing rings across the loop seam
-        hum(n, chord, 46, beats=2.6)
-        marimba_low.note(T(n), 1.5, "G#2", 52)
-    else:
-        hum(n, chord, 52 - k)
-    if n <= 62:
-        sticks(n, "pulse" if n < 61 else "pair", 60 - 2 * k)
-drone(57, DRONE_A, 15.5)
-drone(61, BREATH_1, 7.0, scale=0.9)
-sea.note(T(59), 6.0, WAVE_2, 44)
-sing(marimba, 57, REMEMBER, vel=74, legato=0.9)
-garamut(60, 62)
-
-END_BAR = 65
-progression = [harmony[n] for n in range(1, END_BAR)]
+for clip in (lead, second, strum, bass, kit, sticks, didge):
+    clip.events = [(t, min(d, T(END_BAR) - t), ps, v) for t, d, ps, v in clip.events if t < T(END_BAR)]
 
 
 def part(pid: str, instrument: str, clip: Clip) -> str:
@@ -404,50 +324,51 @@ def part(pid: str, instrument: str, clip: Clip) -> str:
                       "        clips:", clip.yaml(f"{pid}_all", "          ")])
 
 
-def vcsl(path: str) -> str:
-    """An explicit VCSL program: these instruments are not in the instrument catalog."""
-    return f"instrument_backend: {{kind: sfz, sfz_glob: '**/VCSL-1.2.2-RC/{path}.sfz', settings: {{fold_to_range: false}}}}"
-
-
 def sfz(ref: str) -> str:
-    return f"instrument_backend: {{kind: sfz, library_ref: {ref}}}"
+    return f"instrument_backend: {{kind: sfz, optional: false, library_ref: {ref}}}"
 
 
-FORM = [
-    ("deep_time", 1, "Deep time: the drone and the sea far off", 0.3, 0.3),
-    ("songline", 9, "Songline: the wordless tune over the drone", 0.45, 0.45),
-    ("sea_crossing", 17, "Sea crossing: waves, kalimba and garamut", 0.6, 0.6),
-    ("ancestors", 25, "Ancestors: the songline on the marimba", 0.55, 0.6),
-    ("highlands", 33, "Highlands: the garden theme in E major", 0.7, 0.7),
-    ("kuk_garden", 41, "Kuk garden: the marimba calls, the voices answer", 0.7, 0.7),
-    ("canopy", 49, "Canopy: the garden theme, full", 0.8, 0.8),
-    ("return", 57, "Return: the drone again, back to C# minor", 0.35, 0.35),
-]
-form_lines = []
-for i, (fid, start, label, energy, density) in enumerate(FORM):
-    end = FORM[i + 1][1] if i + 1 < len(FORM) else END_BAR
-    form_lines.append(f"  - {{id: {fid}, label: '{label}', from: {{bar: {start}, beat: 1}}, to: {{bar: {end}, beat: 1}}, "
-                      f"energy: {energy}, density: {density}, role: loop_component, loopable: true}}")
-form_text = "\n".join(form_lines)
+def twang(program: str) -> str:
+    return f"instrument_backend: {{kind: sfz, optional: false, library_ref: guitar.hollowbody, sfz: '**/{program}.sfz'}}"
+
+
+def vcsl(path: str) -> str:
+    return f"instrument_backend: {{kind: sfz, optional: false, sfz_glob: '**/VCSL-1.2.2-RC/{path}.sfz', settings: {{fold_to_range: false}}}}"
+
+
+#: Group gains in dB, set from the section levels that dev/measure_stems.py reads.
+GAIN = {"lead": 18.0, "second": 12.0, "strum": -2.0, "bass": 4.5, "kit": 6.0, "sticks": 15.0, "didge": 18.0}
+ENERGY = {"riff": 0.75, "hook": 0.85, "riff2": 0.8, "breakdown": 0.6, "hook2": 0.95, "solo": 0.9, "riff3": 0.8,
+          "hook3": 0.85}
+form = "\n".join(
+    f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {ENERGY[name]}, density: 0.8, loopable: true, role: '{name}'}}"
+    for name, a, b in FORM)
+
+
+def chain(group: str, hp: int, wet: float, decay: float, extra: str = "") -> str:
+    return (f"    {group}:\n      chain:\n        - {{processor: highpass, cutoff_hz: {hp}}}\n" + extra
+            + (f"        - {{processor: reverb, wet: {wet}, decay_seconds: {decay}}}\n" if wet else "")
+            + f"        - {{processor: gain, gain_db: {GAIN[group]}}}")
+
+
+STICKS_COMP = "        - {processor: compressor, threshold_db: -24.0, ratio: 4.0, attack_ms: 1.0, release_ms: 60.0, makeup_db: 0.0, knee_db: 4.0}\n"
 
 score = f"""schema: ambition.musicir.v3
 id: history_oceania_sahul
 title: Sahul
 description: >-
-  The Oceania floor of the History dimension, from Sahul (Australia and New
-  Guinea joined, reached by sea about 50,000 years ago) to the gardens of
-  the New Guinea Highlands at Kuk Swamp. C# minor turning to E major at 84
-  BPM. A didgeridoo drone and wordless voices carry a slow songline; claves
-  are the clapsticks; an ocean drum, a kalimba and a slit drum (in the role
-  of the garamut) make the sea crossing; in the highlands a marimba has a
-  green garden tune over the kalimba and bongos in the role of the kundu.
-  Generated by dev/compose_history_oceania_sahul.py: edit that, not this
-  file.
+  The Oceania floor of the History dimension: a rock band with a didgeridoo
+  in it. A ringing guitar riff, an acoustic guitar strumming, a driving bass,
+  a kit with floor toms, clapsticks on the beat, and the didgeridoo's drone on
+  C# under every chord. A chorus tune, a breakdown where the didgeridoo speaks,
+  and a guitar solo. C# minor, 112 BPM. Generated by
+  dev/compose_history_oceania_sahul.py: edit that, not this file.
 notes:
-  - 'Jon, 2026-11-03: "I also think we will want new music for different locations in the history dimension." One cue for each region floor; this one plays on every room of the Oceania floor.'
-  - 'The file loops as a whole: bar 65 is bar 1. The last bar (G#) stops on beat 3 and leads to C# minor.'
-  - 'The didgeridoo is a drone voice only: its held drones and breathing phrases, at the key of its own fundamental (C#2). Its keys are recordings, not pitches, so it is is_drum, like the percussion.'
-  - 'All melodies are original. The VCSL instruments are explicit sfz_glob programs because they are not in the instrument catalog.'
+  - 'Jon, 2026-11-03: "I also think we will want new music for different locations in the history dimension." This cue plays on the Oceania floor rooms.'
+  - 'Form: riff 1-8, hook 9-16, riff2 17-24, breakdown 25-32, hook2 33-40, solo 41-48, riff3 49-56, hook3 57-64. The didgeridoo, clapsticks, bass and strumming run the whole file; bar 64 goes into bar 1 as bar 16 goes into bar 17.'
+  - 'The didgeridoo keys are recordings, not pitches, so it is is_drum. Its drones sound C#2, the key of the song.'
+  - 'Every melody is original. The first version (a slow drone piece at 84 BPM) is scores/archive/history_oceania_sahul_v1.music.yaml.'
+  - 'The acoustic guitar is silent unless CC100 is up; it is set to 126.'
 seed: 50000
 timebase: {{ppq: 960}}
 meter: 4/4
@@ -455,117 +376,50 @@ tempo: {BPM}
 key: C# minor
 end: {{bar: {END_BAR}, beat: 1}}
 form:
-{form_text}
+{form}
 harmony:
   every_bars: 1
   cycle: false
-  progression: [{", ".join(progression)}]
+  progression: [{", ".join(PROG)}]
 instruments:
-  - {{name: didge, group: didge, volume: 110, pan: 64, expression: 112, is_drum: true, {vcsl("Aerophones/Lip Aerophones/Didgeridoo")}}}
-  - {{name: choir_f, group: choir, program: choir_aahs, volume: 96, pan: 70, expression: 100, {sfz("vpo.choir")}}}
-  - {{name: choir_m, group: choir, program: choir_aahs, volume: 96, pan: 58, expression: 100, {sfz("vpo.choir_male")}}}
-  - {{name: marimba, group: marimba, program: marimba, volume: 104, pan: 60, expression: 108, {vcsl("Idiophones/Struck Idiophones/Marimba")}}}
-  - {{name: marimba_low, group: marimba_low, program: marimba, volume: 100, pan: 66, expression: 104, {vcsl("Idiophones/Struck Idiophones/Marimba")}}}
-  - {{name: kalimba, group: kalimba, program: kalimba, volume: 100, pan: 80, expression: 104, {vcsl("Idiophones/Plucked Idiophones/Kalimba, Kenya")}}}
-  - {{name: claves, group: sticks, volume: 100, pan: 48, expression: 104, is_drum: true, {vcsl("Idiophones/Struck Idiophones/Claves")}}}
-  - {{name: slit, group: garamut, volume: 100, pan: 56, expression: 104, is_drum: true, {vcsl("Idiophones/Struck Idiophones/Slit Drum")}}}
-  - {{name: sea, group: sea, volume: 96, pan: 64, expression: 100, is_drum: true, {vcsl("Membranophones/Other Membranophones/Ocean Drum")}}}
-  - {{name: bongos, group: kundu, volume: 100, pan: 72, expression: 104, is_drum: true, {vcsl("Membranophones/Struck Membranophones/Bongos")}}}
-  - {{name: frame, group: frame, volume: 100, pan: 64, expression: 104, is_drum: true, {vcsl("Membranophones/Struck Membranophones/Frame Drum")}}}
+  - {{name: lead, group: lead, program: clean_guitar, volume: 108, pan: 52, expression: 110, {twang("04-green_twang")}}}
+  - {{name: second, group: second, program: clean_guitar, volume: 104, pan: 84, expression: 106, {twang("07-black_twang")}}}
+  - {{name: strum, group: strum, program: steel_guitar, volume: 104, pan: 36, expression: 106, controls: {{100: 126}}, {sfz("guitar.acoustic")}}}
+  - {{name: bass, group: bass, program: fingered_bass, volume: 108, pan: 64, expression: 110, {sfz("bass.fashion")}}}
+  - {{name: kit, group: kit, is_drum: true, volume: 104, pan: 64, expression: 106, {sfz("drums.muldjord")}}}
+  - {{name: sticks, group: sticks, is_drum: true, volume: 96, pan: 74, expression: 100, {vcsl("Idiophones/Struck Idiophones/Claves")}}}
+  - {{name: didge, group: didge, is_drum: true, volume: 110, pan: 60, expression: 112, {vcsl("Aerophones/Lip Aerophones/Didgeridoo")}}}
 parts:
+{part("lead_part", "lead", lead)}
+{part("second_part", "second", second)}
+{part("strum_part", "strum", strum)}
+{part("bass_part", "bass", bass)}
+{part("kit_part", "kit", kit)}
+{part("sticks_part", "sticks", sticks)}
 {part("didge_part", "didge", didge)}
-{part("choir_f_part", "choir_f", choir_f)}
-{part("choir_m_part", "choir_m", choir_m)}
-{part("marimba_part", "marimba", marimba)}
-{part("marimba_low_part", "marimba_low", marimba_low)}
-{part("kalimba_part", "kalimba", kalimba)}
-{part("claves_part", "claves", claves)}
-{part("slit_part", "slit", slit)}
-{part("sea_part", "sea", sea)}
-{part("bongos_part", "bongos", bongos)}
-{part("frame_part", "frame", frame)}
 processing:
   groups:
-    didge:
-      chain:
-        - {{processor: highpass, cutoff_hz: 40}}
-        - {{processor: lowpass, cutoff_hz: 5000}}
-        - {{processor: compressor, threshold_db: -24.0, ratio: 2.5, attack_ms: 30.0, release_ms: 200.0, knee_db: 6.0}}
-        - {{processor: reverb, wet: 0.2, decay_seconds: 2.6}}
-        - {{processor: gain, gain_db: 9.0}}
-    choir:
-      chain:
-        - {{processor: highpass, cutoff_hz: 90}}
-        - {{processor: lowpass, cutoff_hz: 7000}}
-        - {{processor: reverb, wet: 0.32, decay_seconds: 3.0}}
-        - {{processor: gain, gain_db: 0.0}}
-    marimba:
-      chain:
-        - {{processor: highpass, cutoff_hz: 120}}
-        - {{processor: reverb, wet: 0.2, decay_seconds: 2.2}}
-        - {{processor: gain, gain_db: 3.0}}
-        - {{processor: balance, position: -0.1}}
-    marimba_low:
-      chain:
-        - {{processor: highpass, cutoff_hz: 50}}
-        - {{processor: lowpass, cutoff_hz: 3000}}
-        - {{processor: reverb, wet: 0.14, decay_seconds: 1.8}}
-        - {{processor: gain, gain_db: 0.0}}
-    kalimba:
-      chain:
-        - {{processor: highpass, cutoff_hz: 150}}
-        - {{processor: reverb, wet: 0.22, decay_seconds: 2.2}}
-        - {{processor: gain, gain_db: 6.0}}
-        - {{processor: balance, position: 0.3}}
-    sticks:
-      chain:
-        - {{processor: highpass, cutoff_hz: 200}}
-        - {{processor: reverb, wet: 0.18, decay_seconds: 1.8}}
-        - {{processor: gain, gain_db: 14.0}}
-    garamut:
-      chain:
-        - {{processor: highpass, cutoff_hz: 50}}
-        - {{processor: reverb, wet: 0.2, decay_seconds: 2.2}}
-        - {{processor: gain, gain_db: 8.0}}
-    sea:
-      chain:
-        - {{processor: highpass, cutoff_hz: 120}}
-        - {{processor: lowpass, cutoff_hz: 7000}}
-        - {{processor: reverb, wet: 0.3, decay_seconds: 3.0}}
-        - {{processor: gain, gain_db: 9.0}}
-    kundu:
-      chain:
-        - {{processor: highpass, cutoff_hz: 60}}
-        - {{processor: compressor, threshold_db: -18.0, ratio: 2.0, attack_ms: 12.0, release_ms: 90.0}}
-        - {{processor: reverb, wet: 0.14, decay_seconds: 1.6}}
-        - {{processor: gain, gain_db: 0.0}}
-    frame:
-      chain:
-        - {{processor: highpass, cutoff_hz: 40}}
-        - {{processor: reverb, wet: 0.14, decay_seconds: 1.8}}
-        - {{processor: gain, gain_db: 0.0}}
+{chain("lead", 120, 0.18, 1.4)}
+{chain("second", 140, 0.22, 1.6)}
+{chain("strum", 100, 0.1, 1.0)}
+{chain("bass", 35, 0, 0)}
+{chain("kit", 30, 0.08, 0.9)}
+{chain("sticks", 300, 0.1, 0.8, STICKS_COMP)}
+{chain("didge", 40, 0.08, 1.2)}
   master:
     chain:
       - {{processor: highpass, cutoff_hz: 30}}
-      - {{processor: compressor, threshold_db: -18.0, ratio: 2.2, attack_ms: 15.0, release_ms: 140.0, makeup_db: 1.0, knee_db: 6.0}}
+      - {{processor: compressor, threshold_db: -16.0, ratio: 2.5, attack_ms: 10.0, release_ms: 120.0, makeup_db: 1.5, knee_db: 6.0}}
       - {{processor: stereo_width, amount: 0.12}}
-      # The marimba, kalimba and hand drums make a high crest. A fast limiter takes their
-      # attack peaks down a few dB, so the cue normalizes near the other History cues.
-      - {{processor: gain, gain_db: 3.0}}
-      - processor: pedalboard
-        effects:
-          - {{effect: limiter, threshold_db: -6.0, release_ms: 60.0}}
-      - {{processor: limiter, target_peak_db: -1.5, drive: 0.9, normalize: true}}
+      - {{processor: limiter, target_peak_db: -1.0, drive: 0.9, normalize: true}}
   adaptive_sections:
     mode: composition_master
 playback:
-  # Exploring plays everything; the tune layer can drop out under dialogue.
   layers:
-    bed: [didge, choir, marimba_low, sea]
-    drums: [sticks, garamut, kundu, frame]
-    tune: [marimba, kalimba]
+    bed: [strum, bass, kit, sticks, didge]
+    tune: [lead, second]
   sections:
-    - {{id: song, form: [{", ".join(f[0] for f in FORM)}], loop: true}}
+    - {{id: song, form: [{", ".join(n for n, _, _ in FORM)}], loop: true}}
 """
 OUT.write_text(score)
 print(f"wrote {OUT}: {END_BAR - 1} bars, about {(END_BAR - 1) * 4 * 60 / BPM:.0f} s")
