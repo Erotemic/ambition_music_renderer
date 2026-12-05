@@ -19,14 +19,23 @@ times i cubed in B. The bridge is the three cube roots of unity, D, F sharp
 and B flat, a third of the way round each. Then i to the fourth is one: home
 in D, with the twin in harmony, into the riff it began on.
 
-3/4 at 168 BPM, 56 bars, about 1:00.
+Jon on the second version (5.0): "I like the roots of unity idea. And the
+"roots" part is genuinely fun, maybe we can extend it with more roots? And
+have them with smoother transitions?" So the bridge now walks every order of
+root that divides twelve: the square roots (D, A flat), the cube roots (D,
+F sharp, B flat), the fourth roots (D, F, A flat, B) and the sixth roots (the
+whole-tone climb D E F# Ab Bb C). Each sweep starts on the chord tone
+nearest where the last one ended, the strings voice-lead from triad to
+triad, and the bass walks into every new root.
+
+3/4 at 168 BPM, 72 bars, about 1:17.
   riff     1-8    the waltz riff in D: oom-chug-chug
   one      9-16   the theme in D, the answer on the twin
   i       17-24   times i: F
   minus   25-32   times i squared: G sharp minor, the theme inverted
   minus_i 33-40   times i cubed: B
-  roots   41-48   the cube roots of unity: D, F sharp, B flat, sweeps over held strings
-  home    49-56   i to the fourth: D, lead and twin in thirds, into the riff
+  roots   41-64   the roots of unity, square to sixth, sweeps over a string chorale; the turn on A
+  home    65-72   i to the fourth: D, lead and twin in thirds, into the riff
 """
 
 from __future__ import annotations
@@ -86,9 +95,14 @@ def T(n: int) -> F:
     return (n - 1) * BAR
 
 
-FORM = [("riff", 1, 9), ("one", 9, 17), ("i", 17, 25), ("minus", 25, 33), ("minus_i", 33, 41), ("roots", 41, 49),
-        ("home", 49, 57)]
-END_BAR = 57
+FORM = [("riff", 1, 9), ("one", 9, 17), ("i", 17, 25), ("minus", 25, 33), ("minus_i", 33, 41), ("roots", 41, 65),
+        ("home", 65, 73)]
+END_BAR = 73
+#: The roots of unity of every order that divides twelve, as keys a twelfth of a turn apart, then the turn home.
+ROOTS = [("square", ["D", "D", "Ab", "Ab"]), ("cube", ["D", "D", "F#", "F#", "Bb", "Bb"]),
+         ("fourth", ["D", "F", "Ab", "B"]), ("sixth", ["D", "E", "F#", "Ab", "Bb", "C"]), ("turn", ["D", "D", "A", "A"])]
+ROOT_CHORDS = [c for _, cs in ROOTS for c in cs]
+assert len(ROOT_CHORDS) == 24
 SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
 
 # The theme's harmony in D, as degrees: I I IV V vi IV V V.
@@ -103,7 +117,7 @@ def prog(shift: int, degrees=DEGREES) -> list[str]:
 
 
 ROTATION = {"one": 0, "i": 3, "minus": 6, "minus_i": 9, "home": 0}
-PROG = (prog(0) + prog(0) + prog(3) + prog(0, MIRROR) + prog(9) + ["D", "D", "F#", "F#", "Bb", "Bb", "D", "A"] + prog(0))
+PROG = (prog(0) + prog(0) + prog(3) + prog(0, MIRROR) + prog(9) + ROOT_CHORDS + prog(0))
 assert len(PROG) == END_BAR - 1
 
 
@@ -167,19 +181,37 @@ theme(9, twin, "D4", 0, False, 84)  # an octave under: the real and imaginary pa
 theme(17, lead, "D5", 3, False, 102)
 theme(25, lead, "G#5", 0, True, 102)
 theme(33, lead, "D5", 9 - 12, False, 104)
-theme(49, lead, "D5", 0, False, 108)
-theme(49, twin, "D5", 0, False, 96, harmony=2)
+theme(65, lead, "D5", 0, False, 108)
+theme(65, twin, "D5", 0, False, 96, harmony=2)
 
-# The cube roots of unity: each a bar of sweeps up its triad and down again, while the strings hold all three.
-for n in range(41, 49):
+# The roots of unity: a bar of sixteenth sweeps on each root's triad. Each sweep starts on the chord tone nearest
+# where the last one ended and turns the other way, so the keys hand over by common tones and half steps.
+last, direction = midi("D5"), 1
+for n in range(41, 65):
     chord = PROG[n - 1]
-    tones = triad(chord, "D4")
-    sweep = tones + [p + 12 for p in tones]
-    line = sweep + sweep[-2:0:-1]
-    for i in range(12):
-        lead.note(T(n) + F(i, 4), F(1, 5), line[i % len(line)], 94 + (8 if i % 6 == 0 else 0))
-strings.note(T(41), 7 * BAR - F(1, 4), ["D4", "F#4", "Bb4"], 76)  # all three roots at once
-strings.note(T(48), BAR - F(1, 8), triad("A", "C#4"), 72)  # the turn home
+    pool = [p for p in range(midi("G3"), midi("A5") + 1) if (p - root_of(chord)) % 12 in
+            ((0, 3, 7) if chord.endswith("m") else (0, 4, 7))]
+    start = min(pool, key=lambda p: (abs(p - last), p))
+    idx = pool.index(start)
+    if direction > 0 and idx + 5 >= len(pool) or direction < 0 and idx - 5 < 0:
+        direction = -direction
+    idx = min(idx, len(pool) - 6) if direction > 0 else max(idx, 5)  # room for the run, as near the last note as fits
+    line = [pool[idx + direction * j] for j in range(6)] + [pool[idx + direction * j] for j in range(5, -1, -1)]
+    for i, p in enumerate(line):
+        lead.note(T(n) + F(i, 4), F(1, 5), p, 94 + (8 if i % 6 == 0 else 0))
+    last, direction = line[-1], -direction
+# The strings move with the least motion from triad to triad, a voice-led chorale under the sweeps.
+voices = triad("D", "D4")
+for n in range(41, 65):
+    chord = PROG[n - 1]
+    tones = [p for p in range(midi("A3"), midi("D5") + 1) if (p - root_of(chord)) % 12 in
+             ((0, 3, 7) if chord.endswith("m") else (0, 4, 7))]
+    nxt = []
+    for v in voices:
+        best = min((p for p in tones if p not in nxt and (p % 12) not in {q % 12 for q in nxt}), key=lambda p: abs(p - v))
+        nxt.append(best)
+    voices = sorted(nxt)
+    strings.note(T(n), BAR - F(1, 16), voices, 74)
 def clear_of_tune(at, dur, pitches: list[int]) -> list[int]:
     """The strings' chord without any tone a half step from a lead or twin note sounding over it."""
     sounding = {m % 12 for t, d, ms, _ in lead.events + twin.events if t < at + dur and at < t + d for m in ms}
@@ -187,7 +219,7 @@ def clear_of_tune(at, dur, pitches: list[int]) -> list[int]:
     return kept if kept else pitches[:1]
 
 
-for n in range(49, 57):  # half a bar at a time, so a passing note only thins the half it passes through
+for n in range(65, 73):  # half a bar at a time, so a passing note only thins the half it passes through
     for half in (F(0), F(3, 2)):
         strings.note(T(n) + half, F(3, 2) - F(1, 16), clear_of_tune(T(n) + half, F(3, 2), triad(PROG[n - 1], "C4")), 70)
 
@@ -232,7 +264,17 @@ for n in range(1, END_BAR):
     if section == "roots":
         for r in (rhythm_l, rhythm_r):
             r.note(t, BAR - F(1, 8), pc, accent)
-        bass.note(t, BAR - F(1, 8), pc[0] - 12 if pc[0] - 12 >= midi("B0") else pc[0], 108)
+        low = pc[0] - 12 if pc[0] - 12 >= midi("B0") else pc[0]
+        bass.note(t, F(2) - F(1, 8), low, 108)
+        nxt = PROG[n] if n < END_BAR - 1 else PROG[0]
+        if nxt != chord:  # the bass walks into the next root: the turn made smooth
+            target = midi("E2") + (root_of(nxt) - 4) % 12
+            target = target - 12 if target - 12 >= midi("B0") else target
+            third = 3 if chord.endswith("m") else 4
+            step = min((low + d for d in (third, 7, third - 12, -5) if low + d >= midi("B0")), key=lambda p: abs(p - target))
+            bass.note(t + 2, F(9, 10), step, 98)  # the current chord's tone nearest the next root
+        else:
+            bass.note(t + 2, F(9, 10), low + 7, 96)
     else:
         # Oom on one (the chord rung), then chug-chug: palm-muted root eighths with the chord on two and three.
         for i in range(6):
@@ -248,7 +290,7 @@ for n in range(1, END_BAR):
             bass.note(t + at, dur if i else F(9, 10), pc[0], 104 if i % 2 == 0 else 92)
     style = "half" if section == "roots" else ("drive" if section in ("minus", "minus_i", "home") else "waltz")
     drums(n, style)
-    if n in (1, 9, 17, 25, 33, 41, 49):
+    if n in (1, 9, 17, 25, 33, 41, 45, 51, 55, 61, 65):
         kit.note(t, F(3, 5), CRASH, 118)
     if n % 8 == 0:
         fill(n)
@@ -321,12 +363,14 @@ description: >-
   The heavy sibling of The Argand Waltz: a metal waltz on its palindrome
   theme, rotated as multiplication by i rotates the plane, a minor third a
   quarter turn: D, F, G sharp minor (minus one: the theme mirrored), B; then
-  the cube roots of unity (D, F sharp, B flat) and home. Emily guitars
+  the roots of unity of every order that divides twelve (square, cube,
+  fourth and sixth roots: sweeps that hand over by common tones over a
+  voice-led string chorale and a walking bass) and home. Emily guitars
   through a TS9 and a JCM800, a Black and Green twin, growly bass, Muldjord
   kit. 3/4, 168 BPM. Generated by dev/compose_argand_overdrive.py: edit that,
   not this file.
 notes:
-  - 'Form: riff 1-8, one 9-16 (D), i 17-24 (F), minus 25-32 (G# minor, inverted), minus_i 33-40 (B), roots 41-48, home 49-56; home runs into the riff in D.'
+  - 'Form: riff 1-8, one 9-16 (D), i 17-24 (F), minus 25-32 (G# minor, inverted), minus_i 33-40 (B), roots 41-64 (square, cube, fourth and sixth roots of unity, then the turn), home 65-72; home runs into the riff in D.'
   - 'The theme is The Argand Waltz''s; the rig is The Iron Toccata''s. The first version is scores/archive/argand_overdrive_v1.music.yaml.'
 seed: 1806
 timebase: {{ppq: 960}}
