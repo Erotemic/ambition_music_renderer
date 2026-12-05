@@ -1,0 +1,34 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: billions_and_billions
+  title: Billions and Billions
+  version_id: a390d8e205b4ed04:77097f0bba4c
+  render_hash: a390d8e205b4ed04
+  preview_sha256: 77097f0bba4cc4c996d84b916cdc76772b7e1220830cea81efe4874a92f1a760
+  preview_path: generated/billions_and_billions/.versioned/a390d8e205b4ed04/preview/billions_and_billions_a390d8e205b4ed04.full_soundtrack_preview.ogg
+  manifest_path: generated/billions_and_billions/.versioned/a390d8e205b4ed04/billions_and_billions_a390d8e205b4ed04.adaptive_manifest.json
+  manifest_sha256: 95bdd27135168c46816656a77059b33e0e07b89b07c942d3765fe47d0629807b
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/billions_and_billions.music.yaml
+  score_sha256_at_review: 175670a407b471397e1ea8f3a6994dac439dd4f35ef2683a2e56dfa4c4858978
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.9
+  label: Acceptable
+  notes: Feels like there is some dissonance or bad interaction between some instruments, noticeably late in voyage,
+    early in star stuff, really throughout there are weird interaction or tuning issues. Certainly more the feel
+    I was looking for, but this song needs to be fantastic. Good enough isn't good enough. NO CHOIR! Feel like we
+    want some salamander chords in addition to good surge xt synths.
+  issues: []
+  furthest_played_seconds: 214.235
+  furthest_played_fraction: 1.0
+  created_at: '2026-12-05T18:05:30Z'
+  updated_at: '2026-12-05T18:05:30Z'
+  reviewed_at: '2026-12-05T18:05:30Z'
+history: []
