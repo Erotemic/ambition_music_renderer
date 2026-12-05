@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: eureka_electric_waltz
+  title: The Electric Waltz
+  version_id: 1be0d819f93bb4ea:6ad04156198a
+  render_hash: 1be0d819f93bb4ea
+  preview_sha256: 6ad04156198ac337de3603ac985f89077ddd28b997681614de518a4fce6b54f0
+  preview_path: generated/eureka_electric_waltz/.versioned/1be0d819f93bb4ea/preview/eureka_electric_waltz_1be0d819f93bb4ea.full_soundtrack_preview.ogg
+  manifest_path: generated/eureka_electric_waltz/.versioned/1be0d819f93bb4ea/eureka_electric_waltz_1be0d819f93bb4ea.adaptive_manifest.json
+  manifest_sha256: e83f7a4e0244a5a54fe1a66253a5ae2f8db2e79393c0a96cded6e12c2d2fc860
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/eureka_electric_waltz.music.yaml
+  score_sha256_at_review: ce24aa2fe3bb97839395eeb42bf567557ca00aa48d898ebe16ea5585fbb1c8b7
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.0
+  label: Acceptable
+  notes: Very reasonable.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T02:38:14Z'
+  updated_at: '2026-12-05T02:38:14Z'
+  reviewed_at: '2026-12-05T02:38:14Z'
+history: []

@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: shatter_the_iron_sky
+  title: Shatter the Iron Sky
+  version_id: 414723deb10e7922:eaafa580d3e5
+  render_hash: 414723deb10e7922
+  preview_sha256: eaafa580d3e5d49e57abd7769dfa64a2334fad67195a03a355d303dc2891c523
+  preview_path: generated/shatter_the_iron_sky/.versioned/414723deb10e7922/preview/shatter_the_iron_sky_414723deb10e7922.full_soundtrack_preview.ogg
+  manifest_path: generated/shatter_the_iron_sky/.versioned/414723deb10e7922/shatter_the_iron_sky_414723deb10e7922.adaptive_manifest.json
+  manifest_sha256: 64439bcb7bf637b2c3ae6fce7b8d32adb98dd8edde6033bf3f0f5149abc234c1
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/shatter_the_iron_sky.music.yaml
+  score_sha256_at_review: b99fa99f94f10f165c129521da3872c4762852ad926956337ad5b27cb1337ff0
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 3.1
+  label: Major polish
+  notes: Honestly, I thought I deleted this song. It never got there, had an idea, but it doesn't execute it well,
+    needs major revision.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T03:02:52Z'
+  updated_at: '2026-12-05T03:02:52Z'
+  reviewed_at: '2026-12-05T03:02:52Z'
+history: []

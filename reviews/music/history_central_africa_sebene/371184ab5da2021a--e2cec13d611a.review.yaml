@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: history_central_africa_sebene
+  title: Sebene
+  version_id: 371184ab5da2021a:e2cec13d611a
+  render_hash: 371184ab5da2021a
+  preview_sha256: e2cec13d611aa277f6f4d7a60961ab759941c5f4811271a48dde1e99b68bcad3
+  preview_path: generated/history_central_africa_sebene/.versioned/371184ab5da2021a/preview/history_central_africa_sebene_371184ab5da2021a.full_soundtrack_preview.ogg
+  manifest_path: generated/history_central_africa_sebene/.versioned/371184ab5da2021a/history_central_africa_sebene_371184ab5da2021a.adaptive_manifest.json
+  manifest_sha256: e6acc9f56232ba0737b65e5378e6f028fd7446d1390bd7ca393cb39a2f9ac93f
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/history_central_africa_sebene.music.yaml
+  score_sha256_at_review: 374736a58a0a8ca8844b76eba187b7e9387b8c5774c14633d03d083b8dac6fe0
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: false
+current:
+  score: 5.5
+  label: Acceptable
+  notes: needs work.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T03:01:01Z'
+  updated_at: '2026-12-05T03:01:01Z'
+  reviewed_at: '2026-12-05T03:01:01Z'
+history: []

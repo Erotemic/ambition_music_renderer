@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: public_domain_ode_to_joy_source_exact_control
+  title: Public Domain Control — Ode to Joy, Source-Exact SATB Timing
+  version_id: 1063711a3cb675cf:69e2d1faace4
+  render_hash: 1063711a3cb675cf
+  preview_sha256: 69e2d1faace42e2e7ee64de67fe6e3e5b2f71087525db841ad6e04ed9ff5708d
+  preview_path: generated/public_domain_ode_to_joy_source_exact_control/.versioned/1063711a3cb675cf/preview/public_domain_ode_to_joy_source_exact_control_1063711a3cb675cf.full_soundtrack_preview.ogg
+  manifest_path: generated/public_domain_ode_to_joy_source_exact_control/.versioned/1063711a3cb675cf/public_domain_ode_to_joy_source_exact_control_1063711a3cb675cf.adaptive_manifest.json
+  manifest_sha256: b83b8a50a3846a7921beba6d9753bde4c87fbf206481e381658662b8eddddbaa
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/public_domain_ode_to_joy_source_exact_control.music.yaml
+  score_sha256_at_review: c749ff590fd23ccf94ea932fc110ce50f94be210743b43e9191481f15959fafe
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: false
+current:
+  score: 6.0
+  label: Acceptable
+  notes: seems correct.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T03:09:20Z'
+  updated_at: '2026-12-05T03:09:20Z'
+  reviewed_at: '2026-12-05T03:09:20Z'
+history: []

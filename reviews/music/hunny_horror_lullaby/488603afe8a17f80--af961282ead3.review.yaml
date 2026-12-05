@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: hunny_horror_lullaby
+  title: Hunny's Lullaby
+  version_id: 488603afe8a17f80:af961282ead3
+  render_hash: 488603afe8a17f80
+  preview_sha256: af961282ead3420773475fab02e49f17f4eac07141428d689b50efad32b223c2
+  preview_path: generated/hunny_horror_lullaby/.versioned/488603afe8a17f80/preview/hunny_horror_lullaby_488603afe8a17f80.full_soundtrack_preview.ogg
+  manifest_path: generated/hunny_horror_lullaby/.versioned/488603afe8a17f80/hunny_horror_lullaby_488603afe8a17f80.adaptive_manifest.json
+  manifest_sha256: 367e25a2d29e9d504feb2afc9f87fb1438e0f1d885a7a672aa42c661da808885
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/hunny_horror_lullaby.music.yaml
+  score_sha256_at_review: 10658ab3b44fbd990d3d6793eec391211728e99f2626035094d8cbeeaa938311
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.0
+  label: Acceptable
+  notes: bit trope-y, but it works. It will work better if timed out correctly for intro / boss beats when we really
+    build out the fight.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T02:54:11Z'
+  updated_at: '2026-12-05T02:54:11Z'
+  reviewed_at: '2026-12-05T02:54:11Z'
+history: []

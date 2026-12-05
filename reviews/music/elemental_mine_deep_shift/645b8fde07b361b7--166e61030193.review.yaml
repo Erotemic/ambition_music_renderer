@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: elemental_mine_deep_shift
+  title: The Deep Shift
+  version_id: 645b8fde07b361b7:166e61030193
+  render_hash: 645b8fde07b361b7
+  preview_sha256: 166e61030193baadef90b86b17272510d5633ebe37147fa5c099b169dcfc1fa2
+  preview_path: generated/elemental_mine_deep_shift/.versioned/645b8fde07b361b7/preview/elemental_mine_deep_shift_645b8fde07b361b7.full_soundtrack_preview.ogg
+  manifest_path: generated/elemental_mine_deep_shift/.versioned/645b8fde07b361b7/elemental_mine_deep_shift_645b8fde07b361b7.adaptive_manifest.json
+  manifest_sha256: 582f5f4dc7218f150104d18ac5d386e4c9ab1b2247a069d94da16b738ceb114c
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/elemental_mine_deep_shift.music.yaml
+  score_sha256_at_review: ef6567d287fc67a818b1827849f75c20f0aa45555231ab470d92d01e4d8b7501
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.6
+  label: Acceptable
+  notes: Fine song, but doesn't make me want to play a game.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T03:10:52Z'
+  updated_at: '2026-12-05T03:10:52Z'
+  reviewed_at: '2026-12-05T03:10:52Z'
+history: []

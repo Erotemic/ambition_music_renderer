@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: hobford_barrow
+  title: The Barrow
+  version_id: bfdcf10c3511bd61:1a62f708ce7a
+  render_hash: bfdcf10c3511bd61
+  preview_sha256: 1a62f708ce7a61e03f4e7a301f68b7949730c64a6ea122d147d3a7736dddbefd
+  preview_path: generated/hobford_barrow/.versioned/bfdcf10c3511bd61/preview/hobford_barrow_bfdcf10c3511bd61.full_soundtrack_preview.ogg
+  manifest_path: generated/hobford_barrow/.versioned/bfdcf10c3511bd61/hobford_barrow_bfdcf10c3511bd61.adaptive_manifest.json
+  manifest_sha256: 0f4d7df3ec2e79831da949868e592776162492772dd46d67e55c6213e21776fa
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/hobford_barrow.music.yaml
+  score_sha256_at_review: ca36b4f127b8148c8d66768a7a62d979523a449aa2729fa053ce2054fb4e8f44
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.9
+  label: Acceptable
+  notes: atmospheric, but doesn't make me want to play a game. Feels sad and gloomy, not the feel I want in the
+    game.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T02:37:39Z'
+  updated_at: '2026-12-05T02:37:39Z'
+  reviewed_at: '2026-12-05T02:37:39Z'
+history: []

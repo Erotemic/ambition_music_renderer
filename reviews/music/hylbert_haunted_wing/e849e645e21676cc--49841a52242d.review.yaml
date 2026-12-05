@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: hylbert_haunted_wing
+  title: The Haunted Wing
+  version_id: e849e645e21676cc:49841a52242d
+  render_hash: e849e645e21676cc
+  preview_sha256: 49841a52242d80d73a8a7f03d1276c31ecc7ec75f4e286e5d37d05ab9137d762
+  preview_path: generated/hylbert_haunted_wing/.versioned/e849e645e21676cc/preview/hylbert_haunted_wing_e849e645e21676cc.full_soundtrack_preview.ogg
+  manifest_path: generated/hylbert_haunted_wing/.versioned/e849e645e21676cc/hylbert_haunted_wing_e849e645e21676cc.adaptive_manifest.json
+  manifest_sha256: 3b57c0b7792f05b32592faecf27352edcf1a926b70333a67b87521de8af81c5b
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/hylbert_haunted_wing.music.yaml
+  score_sha256_at_review: 027d9adf850d22b894c2acb1f881f79601c6a9f76ee83c4a6a68d5a8cb04bd68
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 7.0
+  label: Strong
+  notes: Very good level music for the gram reaper boss
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T02:51:47Z'
+  updated_at: '2026-12-05T02:51:47Z'
+  reviewed_at: '2026-12-05T02:51:47Z'
+history: []

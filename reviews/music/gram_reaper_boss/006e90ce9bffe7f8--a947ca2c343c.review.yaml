@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: gram_reaper_boss
+  title: The Gram Reaper (Boss)
+  version_id: 006e90ce9bffe7f8:a947ca2c343c
+  render_hash: 006e90ce9bffe7f8
+  preview_sha256: a947ca2c343c9ad6a6b993ce57f9e504679159ce6c32c28f167585ab9e5072df
+  preview_path: generated/gram_reaper_boss/.versioned/006e90ce9bffe7f8/preview/gram_reaper_boss_006e90ce9bffe7f8.full_soundtrack_preview.ogg
+  manifest_path: generated/gram_reaper_boss/.versioned/006e90ce9bffe7f8/gram_reaper_boss_006e90ce9bffe7f8.adaptive_manifest.json
+  manifest_sha256: 1e8c78ffb760ef9ec9ba3e52ec11154ac909947545e6fa9153e6275f61e1cba6
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/gram_reaper_boss.music.yaml
+  score_sha256_at_review: 7e9c71f5e84523cb3c2d3a64abef4440c7b7ce86fb677e7dfd0313f84db0090e
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 7.0
+  label: Strong
+  notes: Oh, yeah, I'm digging it. This has some pazzaz.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T02:43:01Z'
+  updated_at: '2026-12-05T02:43:01Z'
+  reviewed_at: '2026-12-05T02:43:01Z'
+history: []

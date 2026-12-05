@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: nine_lives_at_midnight
+  title: Nine Lives at Midnight
+  version_id: cb4d02fe45c85222:c65439041939
+  render_hash: cb4d02fe45c85222
+  preview_sha256: c65439041939a1a549a716f2707b96a02bb0fe3163bd543437a3e4f97f5306b8
+  preview_path: generated/nine_lives_at_midnight/.versioned/cb4d02fe45c85222/preview/nine_lives_at_midnight_cb4d02fe45c85222.full_soundtrack_preview.ogg
+  manifest_path: generated/nine_lives_at_midnight/.versioned/cb4d02fe45c85222/nine_lives_at_midnight_cb4d02fe45c85222.adaptive_manifest.json
+  manifest_sha256: bf867faeea4cb4f47360cb41b91f026335185025b9f570c6a0032bd354712c2d
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/nine_lives_at_midnight.music.yaml
+  score_sha256_at_review: 5ea9b3422c6c0fc0b598b2177775fe601050f2bb79be2a2eed025fbca80d0b04
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.0
+  label: Acceptable
+  notes: It works, might be useful at some point in the game. Feels like it probably wants a compositional pass
+    to clean up some of the sloppier areas.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T03:04:22Z'
+  updated_at: '2026-12-05T03:04:22Z'
+  reviewed_at: '2026-12-05T03:04:22Z'
+history: []

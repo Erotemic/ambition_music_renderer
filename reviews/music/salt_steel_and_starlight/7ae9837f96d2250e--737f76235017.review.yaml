@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: salt_steel_and_starlight
+  title: Salt, Steel, and Starlight
+  version_id: 7ae9837f96d2250e:737f76235017
+  render_hash: 7ae9837f96d2250e
+  preview_sha256: 737f76235017d80cf52f425cfb989ee83460f669b5f2258553fffb0572acd605
+  preview_path: generated/salt_steel_and_starlight/.versioned/7ae9837f96d2250e/preview/salt_steel_and_starlight_7ae9837f96d2250e.full_soundtrack_preview.ogg
+  manifest_path: generated/salt_steel_and_starlight/.versioned/7ae9837f96d2250e/salt_steel_and_starlight_7ae9837f96d2250e.adaptive_manifest.json
+  manifest_sha256: 3ea224b5a294bbb7499eb1bdd004aeba262173342742183195cb754621e7582a
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/salt_steel_and_starlight.music.yaml
+  score_sha256_at_review: 63e6c5f5c42f8eced9014289f0dc247967d9aa7f3f8b4107b17132f3cdcea756
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.0
+  label: Acceptable
+  notes: Sloppy. Needs a major composition pass.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T03:06:09Z'
+  updated_at: '2026-12-05T03:06:09Z'
+  reviewed_at: '2026-12-05T03:06:09Z'
+history: []

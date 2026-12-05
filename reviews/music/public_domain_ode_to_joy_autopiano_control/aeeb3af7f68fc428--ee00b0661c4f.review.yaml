@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: public_domain_ode_to_joy_autopiano_control
+  title: Public Domain Control — Ode to Joy, Exact Rhythmic Timing
+  version_id: aeeb3af7f68fc428:ee00b0661c4f
+  render_hash: aeeb3af7f68fc428
+  preview_sha256: ee00b0661c4fcd0c8d048f6f7b44d8bf54f1220e242193d2117a4e8affbbeae4
+  preview_path: generated/public_domain_ode_to_joy_autopiano_control/.versioned/aeeb3af7f68fc428/preview/public_domain_ode_to_joy_autopiano_control_aeeb3af7f68fc428.full_soundtrack_preview.ogg
+  manifest_path: generated/public_domain_ode_to_joy_autopiano_control/.versioned/aeeb3af7f68fc428/public_domain_ode_to_joy_autopiano_control_aeeb3af7f68fc428.adaptive_manifest.json
+  manifest_sha256: fe1f70a8181f7df58f0fbedb0aa8c62e58735b293b0d09f0e4c522c68d0d4ee0
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/public_domain_ode_to_joy_autopiano_control.music.yaml
+  score_sha256_at_review: 07fdbd439132ad2c722a83e4ad3102275464c1077a36cf16117e9e9dd3fccff5
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: false
+current:
+  score: 6.1
+  label: Acceptable
+  notes: Also seems correct, not sure why we have 2 versions. This one seems better.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T03:09:44Z'
+  updated_at: '2026-12-05T03:10:21Z'
+  reviewed_at: '2026-12-05T03:10:21Z'
+history: []

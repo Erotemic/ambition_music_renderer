@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: static_has_a_favorite_song
+  title: Static Has a Favorite Song
+  version_id: 05ff562c7745fb24:78faa0278d66
+  render_hash: 05ff562c7745fb24
+  preview_sha256: 78faa0278d660e2c3a04c81307e89df5411a6783ac673f54b829c5247b9ce6cb
+  preview_path: generated/static_has_a_favorite_song/.versioned/05ff562c7745fb24/preview/static_has_a_favorite_song_05ff562c7745fb24.full_soundtrack_preview.ogg
+  manifest_path: generated/static_has_a_favorite_song/.versioned/05ff562c7745fb24/static_has_a_favorite_song_05ff562c7745fb24.adaptive_manifest.json
+  manifest_sha256: 7a439f4e5332b70d93b9dfc345185f29fae546a8b7cffe2fd6287c50bb283259
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/static_has_a_favorite_song.music.yaml
+  score_sha256_at_review: 6bdeaa620108b3ac1e6953f49466a9dd76ed8fbe0fb1f9747ad015cd300f16da
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 8.0
+  label: Strong
+  notes: Not a fan of the lead instrument, it sounds to sqeezy idk, but maybe it's fine. I prefer the guitar groove
+    and groove2.  But otherwise this is much much better. The dial is kinda cool.
+  issues: []
+  furthest_played_seconds: 27.265
+  furthest_played_fraction: 0.2059
+  created_at: '2026-12-05T02:35:37Z'
+  updated_at: '2026-12-05T02:35:37Z'
+  reviewed_at: '2026-12-05T02:35:37Z'
+history: []

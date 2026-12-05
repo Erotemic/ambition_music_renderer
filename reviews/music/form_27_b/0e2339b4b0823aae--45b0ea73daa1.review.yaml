@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: form_27_b
+  title: Form 27-B
+  version_id: 0e2339b4b0823aae:45b0ea73daa1
+  render_hash: 0e2339b4b0823aae
+  preview_sha256: 45b0ea73daa1f5d1f2fb9d1bcf3e48df7ae57fd078ab95900d81a0d4733cc65f
+  preview_path: generated/form_27_b/.versioned/0e2339b4b0823aae/preview/form_27_b_0e2339b4b0823aae.full_soundtrack_preview.ogg
+  manifest_path: generated/form_27_b/.versioned/0e2339b4b0823aae/form_27_b_0e2339b4b0823aae.adaptive_manifest.json
+  manifest_sha256: 9ba6f4f81a466ac7bf58dca303084cbc2f51e37f2557db49478213eb7f866c73
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/form_27_b.music.yaml
+  score_sha256_at_review: c198033952612115a9ad4ccdfa327a773e79e0eb65b98d93d78ccd2310e1c161
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.2
+  label: Acceptable
+  notes: Just doesn't sound cohesive.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T02:58:02Z'
+  updated_at: '2026-12-05T02:58:02Z'
+  reviewed_at: '2026-12-05T02:58:02Z'
+history: []

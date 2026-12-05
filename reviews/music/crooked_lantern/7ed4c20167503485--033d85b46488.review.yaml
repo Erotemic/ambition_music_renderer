@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: crooked_lantern
+  title: The Crooked Lantern
+  version_id: 7ed4c20167503485:033d85b46488
+  render_hash: 7ed4c20167503485
+  preview_sha256: 033d85b46488819beaf937e515087bf569b7a820a72c9434d503780a6009c479
+  preview_path: generated/crooked_lantern/.versioned/7ed4c20167503485/preview/crooked_lantern_7ed4c20167503485.full_soundtrack_preview.ogg
+  manifest_path: generated/crooked_lantern/.versioned/7ed4c20167503485/crooked_lantern_7ed4c20167503485.adaptive_manifest.json
+  manifest_sha256: 43c27d84636421f03ffbc046969814b571c31033d7747c1a917afb037fdee188
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/crooked_lantern.music.yaml
+  score_sha256_at_review: 8345f8da863cf66511262a185499dbaf244540d3c871a3f9f6cadeadc88df311
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.9
+  label: Acceptable
+  notes: its fine
+  issues: []
+  furthest_played_seconds: 87.275
+  furthest_played_fraction: 1.0
+  created_at: '2026-12-05T02:37:01Z'
+  updated_at: '2026-12-05T02:37:01Z'
+  reviewed_at: '2026-12-05T02:37:01Z'
+history: []

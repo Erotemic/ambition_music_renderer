@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: history_pacific_island_reggae
+  title: Reef Break
+  version_id: 6f51a2fbcd84e82f:5ff8154833fb
+  render_hash: 6f51a2fbcd84e82f
+  preview_sha256: 5ff8154833fb68cded864b5c106490bf907af6cc899033b26cd2e583f1bbf988
+  preview_path: generated/history_pacific_island_reggae/.versioned/6f51a2fbcd84e82f/preview/history_pacific_island_reggae_6f51a2fbcd84e82f.full_soundtrack_preview.ogg
+  manifest_path: generated/history_pacific_island_reggae/.versioned/6f51a2fbcd84e82f/history_pacific_island_reggae_6f51a2fbcd84e82f.adaptive_manifest.json
+  manifest_sha256: bdb4d7be365cdc57c6f589b5833cf66485a00995aa7edde09a8b2c661865666f
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/history_pacific_island_reggae.music.yaml
+  score_sha256_at_review: 849469e15aee5d523e55bf2b514b6b5020a7a5492cc56ee9e78afb970660132f
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.3
+  label: Acceptable
+  notes: fine, but boring, and kinda bad in some spots
+  issues: []
+  furthest_played_seconds: 3.845
+  furthest_played_fraction: 0.04
+  created_at: '2026-12-05T02:59:40Z'
+  updated_at: '2026-12-05T02:59:40Z'
+  reviewed_at: '2026-12-05T02:59:40Z'
+history: []

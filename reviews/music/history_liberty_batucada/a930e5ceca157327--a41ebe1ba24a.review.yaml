@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: history_liberty_batucada
+  title: Liberty Batucada
+  version_id: a930e5ceca157327:a41ebe1ba24a
+  render_hash: a930e5ceca157327
+  preview_sha256: a41ebe1ba24a25355b9f9bf8f3446ff453a02f32ac359a28b75974995a77f26d
+  preview_path: generated/history_liberty_batucada/.versioned/a930e5ceca157327/preview/history_liberty_batucada_a930e5ceca157327.full_soundtrack_preview.ogg
+  manifest_path: generated/history_liberty_batucada/.versioned/a930e5ceca157327/history_liberty_batucada_a930e5ceca157327.adaptive_manifest.json
+  manifest_sha256: 4068f761c48805f8e3f65b80b6dce68ac3d625508b615d6457b2a0e96961398e
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/history_liberty_batucada.music.yaml
+  score_sha256_at_review: 4f42178239e29af431c4335c2beeabddbaa8057ecda4ee497e5b444fadfbf829
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.9
+  label: Acceptable
+  notes: Very serviceable. I may need to listen a few times.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T02:55:16Z'
+  updated_at: '2026-12-05T02:55:16Z'
+  reviewed_at: '2026-12-05T02:55:16Z'
+history: []

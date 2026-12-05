@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: liszt_hungarian_rhapsody_no2_orchestra
+  title: Liszt — Hungarian Rhapsody No. 2, S.244/2 — full orchestra
+  version_id: 047c168811ffde8d:bc7db51f913b
+  render_hash: 047c168811ffde8d
+  preview_sha256: bc7db51f913b85fcc521838848566b09e95de6c6615ff1045dcf490ef7f40402
+  preview_path: generated/liszt_hungarian_rhapsody_no2_orchestra/.versioned/047c168811ffde8d/preview/liszt_hungarian_rhapsody_no2_orchestra_047c168811ffde8d.full_soundtrack_preview.ogg
+  manifest_path: generated/liszt_hungarian_rhapsody_no2_orchestra/.versioned/047c168811ffde8d/liszt_hungarian_rhapsody_no2_orchestra_047c168811ffde8d.adaptive_manifest.json
+  manifest_sha256: cbe405e5b76b345ab0ff094dd4b8d89e5f437c86d19d7c5b8d3d821d837350c8
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/liszt_hungarian_rhapsody_no2_orchestra.music.yaml
+  score_sha256_at_review: c622e9197c51395ab69c1cc97613dfc21c03234ccee73754c5f8836a53ff7c0e
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.0
+  label: Acceptable
+  notes: This version has problems compared to the piano versions. The midi instruments don't voice the piece correctly
+    in many cases. There are noticeable errors. This song should not be used. The piano version is fine to use.
+  issues: []
+  furthest_played_seconds: 53.014
+  furthest_played_fraction: 0.1007
+  created_at: '2026-12-05T03:07:15Z'
+  updated_at: '2026-12-05T03:07:15Z'
+  reviewed_at: '2026-12-05T03:07:15Z'
+history: []

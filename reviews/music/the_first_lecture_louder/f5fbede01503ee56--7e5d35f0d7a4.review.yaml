@@ -1,0 +1,33 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: the_first_lecture_louder
+  title: The First Lecture, Louder
+  version_id: f5fbede01503ee56:7e5d35f0d7a4
+  render_hash: f5fbede01503ee56
+  preview_sha256: 7e5d35f0d7a46ccbf32867aade6e9f222f19cc71825ac882eaca923e5a9c56c6
+  preview_path: generated/the_first_lecture_louder/.versioned/f5fbede01503ee56/preview/the_first_lecture_louder_f5fbede01503ee56.full_soundtrack_preview.ogg
+  manifest_path: generated/the_first_lecture_louder/.versioned/f5fbede01503ee56/the_first_lecture_louder_f5fbede01503ee56.adaptive_manifest.json
+  manifest_sha256: 1d1eb0373c68dadfc0d9e1ca18b8025310f077130114c7662f2770c7dc675526
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/the_first_lecture_louder.music.yaml
+  score_sha256_at_review: 983d0b498b8c249a43233110dfee5024265b8747b17099202272d692492051c3
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.2
+  label: Acceptable
+  notes: Concept is interesting, but I kinda don't like the intro or really the composition. It's not bad, just
+    not what I think I really want, maybe I would need something like it, but it feels very pomp in a way that I'm
+    less interested in.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T02:57:02Z'
+  updated_at: '2026-12-05T02:57:02Z'
+  reviewed_at: '2026-12-05T02:57:02Z'
+history: []

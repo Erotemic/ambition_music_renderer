@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: local_17
+  title: Local 17
+  version_id: 9b2620eee3d317e3:6e657540cf14
+  render_hash: 9b2620eee3d317e3
+  preview_sha256: 6e657540cf144308a37f8fa3a033f1d9713fe21b6f34f63cb2384d518d65ee4b
+  preview_path: generated/local_17/.versioned/9b2620eee3d317e3/preview/local_17_9b2620eee3d317e3.full_soundtrack_preview.ogg
+  manifest_path: generated/local_17/.versioned/9b2620eee3d317e3/local_17_9b2620eee3d317e3.adaptive_manifest.json
+  manifest_sha256: c18c78330ecbf9cd8b2e001a7b8a531458ad477e29dffd381ef88952bbf38421
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/local_17.music.yaml
+  score_sha256_at_review: 5a015b654e1e0b01b25be761410084ab32a7d1b3fc02134cb9886483bf8a27fa
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.7
+  label: Acceptable
+  notes: works pretty well.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T02:55:49Z'
+  updated_at: '2026-12-05T02:55:49Z'
+  reviewed_at: '2026-12-05T02:55:49Z'
+history: []

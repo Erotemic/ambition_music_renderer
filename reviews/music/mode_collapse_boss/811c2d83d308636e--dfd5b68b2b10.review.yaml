@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: mode_collapse_boss
+  title: Mode Collapse
+  version_id: 811c2d83d308636e:dfd5b68b2b10
+  render_hash: 811c2d83d308636e
+  preview_sha256: dfd5b68b2b1080a4e3e6600777558e95a73bd1501d197ebb51e33149cb93d0b6
+  preview_path: generated/mode_collapse_boss/.versioned/811c2d83d308636e/preview/mode_collapse_boss_811c2d83d308636e.full_soundtrack_preview.ogg
+  manifest_path: generated/mode_collapse_boss/.versioned/811c2d83d308636e/mode_collapse_boss_811c2d83d308636e.adaptive_manifest.json
+  manifest_sha256: 2cec64dbc05f129c3bd11b2747103c426a402453b82a523c1bb1483b524503b2
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/mode_collapse_boss.music.yaml
+  score_sha256_at_review: c6aa75e3d9aca1297db6e90aeeb3dc20e6f5c3ee63165f79dcb2e396667ee757
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 6.0
+  label: Acceptable
+  notes: very fine.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T02:52:57Z'
+  updated_at: '2026-12-05T02:52:57Z'
+  reviewed_at: '2026-12-05T02:52:57Z'
+history: []

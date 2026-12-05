@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: ninety_five_more_years_orchestral_fury
+  title: Ninety-Five More Years — Orchestral Fury
+  version_id: ed4bc91eb72b6989:d4ed25dfca0f
+  render_hash: ed4bc91eb72b6989
+  preview_sha256: d4ed25dfca0fecda742f1086cef05f5318d64dde62663cf33aaa5d4c867aa8a2
+  preview_path: generated/ninety_five_more_years_orchestral_fury/.versioned/ed4bc91eb72b6989/preview/ninety_five_more_years_orchestral_fury_ed4bc91eb72b6989.full_soundtrack_preview.ogg
+  manifest_path: generated/ninety_five_more_years_orchestral_fury/.versioned/ed4bc91eb72b6989/ninety_five_more_years_orchestral_fury_ed4bc91eb72b6989.adaptive_manifest.json
+  manifest_sha256: 774f7b134f601d5c3ca831c03b8a1ffb9576c2b6a1c436e49eaef674214c8bcd
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/ninety_five_more_years_orchestral_fury.music.yaml
+  score_sha256_at_review: 7b0844a40a6a19a4f52cf3722c5e7f346b5069e400dbe1813dc8d06398148480
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.0
+  label: Acceptable
+  notes: Really wants major polish / rework.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T03:07:47Z'
+  updated_at: '2026-12-05T03:07:47Z'
+  reviewed_at: '2026-12-05T03:07:47Z'
+history: []

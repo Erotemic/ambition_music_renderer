@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: series_a_bloodbath
+  title: Series A Bloodbath - The Term Sheet Has Teeth
+  version_id: b3f605391ee8c664:977d319cfa10
+  render_hash: b3f605391ee8c664
+  preview_sha256: 977d319cfa107cf9b4d62d22786b2e7f610bb273725a0e82b3a702553cc217f8
+  preview_path: generated/series_a_bloodbath/.versioned/b3f605391ee8c664/preview/series_a_bloodbath_b3f605391ee8c664.full_soundtrack_preview.ogg
+  manifest_path: generated/series_a_bloodbath/.versioned/b3f605391ee8c664/series_a_bloodbath_b3f605391ee8c664.adaptive_manifest.json
+  manifest_sha256: ed97d67c4688af327f06591620094c9ac1dd4ef005db4c655336ca6ae631efd9
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/series_a_bloodbath.music.yaml
+  score_sha256_at_review: 341d74492c870b3f761d2dee8d7f831da35223237be28a701f00398e6592cc0e
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: false
+current:
+  score: 5.0
+  label: Acceptable
+  notes: Too shrill, music composition itself is fine. Loss pass might help.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-11-30T03:57:22Z'
+  updated_at: '2026-11-30T03:57:22Z'
+  reviewed_at: '2026-11-30T03:57:22Z'
+history: []

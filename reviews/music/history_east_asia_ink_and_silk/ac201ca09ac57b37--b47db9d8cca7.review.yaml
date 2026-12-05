@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: history_east_asia_ink_and_silk
+  title: Ink and Silk
+  version_id: ac201ca09ac57b37:b47db9d8cca7
+  render_hash: ac201ca09ac57b37
+  preview_sha256: b47db9d8cca77108fcea755e994e70b28b12640bd17c1d997f095358e197c62f
+  preview_path: generated/history_east_asia_ink_and_silk/.versioned/ac201ca09ac57b37/preview/history_east_asia_ink_and_silk_ac201ca09ac57b37.full_soundtrack_preview.ogg
+  manifest_path: generated/history_east_asia_ink_and_silk/.versioned/ac201ca09ac57b37/history_east_asia_ink_and_silk_ac201ca09ac57b37.adaptive_manifest.json
+  manifest_sha256: 5716df7e5303d0c195e4d0df1cf309e5ee58b0ec07a715ca0bbca5f77c5d77be
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/history_east_asia_ink_and_silk.music.yaml
+  score_sha256_at_review: 8a934673b9d24496ff42c10f8185f266d14852f781ca28bffb90e95e23e71a62
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: false
+current:
+  score: 5.0
+  label: Acceptable
+  notes: kinda of a low key downer, not sure if we are going to want this level of severity in the game.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T03:02:07Z'
+  updated_at: '2026-12-05T03:02:07Z'
+  reviewed_at: '2026-12-05T03:02:07Z'
+history: []
