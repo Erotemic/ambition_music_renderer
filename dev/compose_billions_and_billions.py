@@ -36,18 +36,25 @@ What the tuning measurement of that render's stems found, and what changed:
     under (see `clear`).
 The choir is gone; the Salamander grand plays chords throughout.
 
+Jon, 2026-12-05, of that version: "The tuning issue is gone, but we need to
+make this a standout. We need to add more vangelis feel." The random high
+star bells were piercing: gone (the dot's line is now on the grand). The
+sequencer is now an octave oscillation, sixteenths swinging between the root
+and its octave, and sits forward; the grand's arpeggios are louder and roll
+under the second voyage statement and the summit too.
+
 D major at 72 BPM, 60 bars, the whole song loops:
   first_light    1-8   the boom; brass swells and piano chords over a D pedal:
-                       D, G/D, Bb/D, C/D; star bells; the sequencer wakes
-  voyage         9-24  the voyage theme on the synth lead, twice, over piano
-                       chords that push on the "and" of 2; the second time it
-                       turns to Bb and C and lands high on D
+                       D, G/D, Bb/D, C/D; the octave oscillation wakes
+  voyage         9-24  the voyage theme on the synth lead, twice: first over
+                       piano chords pushed on the "and" of 2, then over the
+                       grand's rolls, turning to Bb and C and landing high
   starstuff     25-32  the grand rolls, the brass has the starstuff theme
                        over Bm G D A, half-time drum hits
-  pale_blue_dot 33-40  the pulse stops; bells and soft piano over Bbmaj7 C
+  pale_blue_dot 33-40  the pulse stops; the grand alone, high, over Bbmaj7 C
                        Dsus2, the tempo eases to 60 and returns through a roll
   summit        41-56  the voyage theme with everything: lead and brass in
-                       octaves, driving piano chords
+                       octaves over the grand's rolls and the octave pulse
   afterglow     57-60  the pedal chords again, thinning, back to the boom
 """
 
@@ -73,7 +80,6 @@ BRASS_PATCH = "Luna/Brass/Analog Brass"
 STRINGS_PATCH = "Luna/Strings/Synthier Strings"
 WARM_PATCH = "Pads/MKS-70 Warm Pad"
 SEQ_PATCH = "Polysynths/FM Poly"  # sounds an octave under the written key
-BELLS_PATCH = "Luna/Bells/Tubular Bellsish"
 BASS_PATCH = "Basses/Sub 1"
 
 
@@ -132,7 +138,6 @@ strings = Clip(0.0, 0)
 warm = Clip(0.0, 0)
 piano = Clip(0.003, 4)
 seq = Clip(0.0, 3)
-bells = Clip(0.002, 6)
 bass = Clip(0.0, 2)
 boomer = Clip(0.0, 3)
 kit = Clip(0.002, 3)
@@ -213,7 +218,7 @@ STARSTUFF_TUNE = [
     [(0.0, 4.0, "G5")],
     [(0.0, 4.0, "A5")],
 ]
-#: The bells' line in the dot, the top of each chord, slow.
+#: The grand's line in the dot, the top of each chord, slow.
 DOT_BELLS = [
     [(0.0, 4.0, "A5")], [(0.0, 2.0, "G5"), (2.0, 2.0, "E5")], [(0.0, 4.0, "E5")],
     [(0.0, 2.0, "F#5"), (2.0, 2.0, "A5")], [(0.0, 2.0, "Bb5"), (2.0, 2.0, "G5")],
@@ -288,22 +293,17 @@ def bass_bar(n: int, chord: str, vel: int, pulse: bool, pedal: bool = False):
 
 
 def sequencer(n: int, chord: str, vel: int, pedal: bool = False):
-    """Sixteenths on chord tones only: root, octave, fifth, octave, and the third on the last
-    sixteenth of each beat (a sus chord's fourth or second)."""
+    """The octave oscillation: sixteenths swinging between the root and its octave, the low note
+    accented on each beat."""
     root = midi(("D" if pedal else ROOT[chord]) + "3")
     if root > midi("G3"):
         root -= 12
-    pcs = chord_pcs(chord)
-    third = [p for p in pcs if p not in (root % 12, (root + 7) % 12)]
     for i in range(16):
         step = i % 4
-        if step == 3 and third:
-            key = root + 12 + ((third[(i // 4) % len(third)] - root) % 12)
-        else:
-            key = (root, root + 12, root + 7, root + 12)[step]
+        key = root + (12 if i % 2 else 0)
         start = T(n) + 0.25 * i
         if clear([key], start, start + 0.25):
-            seq.note(start, 0.16, key + 12, vel + (10 if step == 0 else 0))  # FM Poly: written up
+            seq.note(start, 0.18, key + 12, vel + (12 if step == 0 else (4 if step == 2 else 0)))  # FM Poly: written up
 
 
 def piano_chord(n: int, chord: str, at: float, beats: float, vel: int, octave_bass: bool = True, top: bool = True):
@@ -343,19 +343,6 @@ def piano_roll(n: int, chord: str, vel: int):
             piano.note(start, dur, key, vel + (10 if i % 4 == 0 else 0) - (6 if i >= 8 else 0))
 
 
-def stars(n: int, chord: str, count: int, vel: int):
-    """Star bells: chord tones at random eighths, high, never against a sung note."""
-    slots = rng.sample(range(8), count)
-    for s in sorted(slots):
-        at = T(n) + 0.5 * s
-        choices = [p for p in chord_pcs(chord) if clear([60 + p], at, at + 1.5)]
-        if not choices:
-            continue
-        p = rng.choice(choices)
-        key = midi("D6") + ((p - NOTE["D"]) % 12) - (12 if rng.random() < 0.4 else 0)
-        bells.note(at, 1.5, key, vel + rng.randint(-8, 8))
-
-
 KICK, SNARE, CRASH = 36, 38, 49
 GRAN_CASSA = 60  # orchestra.bass_drum maps its hits to key 60
 
@@ -393,7 +380,7 @@ for k, notes in enumerate(STARSTUFF_TUNE):
         MELODY.append((start, start + dur, midi(name)))
 for k, notes in enumerate(DOT_BELLS):
     for at, dur, name in notes:
-        bells.note(T(33 + k) + at, dur, midi(name), 80)
+        piano.note(T(33 + k) + at, dur, midi(name), 74)
         MELODY.append((T(33 + k) + at, T(33 + k) + at + dur, midi(name)))
 sing(41, VOYAGE_A, 104, brass_double=1)
 sing(49, VOYAGE_A[:4] + VOYAGE_B, 108, brass_double=1)
@@ -410,9 +397,8 @@ for k, chord in enumerate(PEDAL):
     bass_bar(n, chord, 82, pulse=False, pedal=True)
     if k >= 2:
         strings_bar(n, chord, 60 + 4 * k)
-    stars(n, chord, min(1 + k // 2, 3), 60)
-    if k >= 6:
-        sequencer(n, chord, 52 + 8 * (k - 6), pedal=True)
+    if k >= 4:
+        sequencer(n, chord, 50 + 6 * (k - 4), pedal=True)
 drum_roll(8, 2.0, 40, 92, start=2.0)
 cymbal_swell(8, 2.0, 30, 80, start=2.0)
 
@@ -420,7 +406,11 @@ cymbal_swell(8, 2.0, 30, 80, start=2.0)
 for k, chord in enumerate(VOYAGE_1 + VOYAGE_2):
     n = 9 + k
     sequencer(n, chord, 66 + (6 if k >= 8 else 0))
-    piano_push(n, chord, 76 + (6 if k >= 8 else 0))
+    if k < 8:
+        piano_push(n, chord, 76)
+    else:  # the second statement: the grand rolls, a chord on the bar
+        piano_roll(n, chord, 84)
+        piano_chord(n, chord, 0.0, 1.0, 78, top=False)
     warm_bar(n, chord, 64)
     strings_bar(n, chord, 66 + (8 if k >= 8 else 0))
     bass_bar(n, chord, 88, pulse=k >= 8)
@@ -430,21 +420,19 @@ for k, chord in enumerate(VOYAGE_1 + VOYAGE_2):
         kit.note(T(n) + 2.0, 0.5, SNARE, 90)
     if k >= 12:
         brass_swell(n, chord, 1, 78)
-    stars(n, chord, 1, 50)
 drum_roll(24, 2.0, 44, 100, start=2.0)
 
 # starstuff: the grand rolls under the brass's tune, half-time drums
 for k, chord in enumerate(STARSTUFF):
     n = 25 + k
-    piano_roll(n, chord, 76)
-    piano_chord(n, chord, 0.0, 1.0, 70, top=False)
+    piano_roll(n, chord, 88)
+    piano_chord(n, chord, 0.0, 1.0, 76, top=False)
     strings_bar(n, chord, 70, shift=24)
     warm_bar(n, chord, 60)
     sequencer(n, chord, 60)
     bass_bar(n, chord, 90, pulse=True)
     boom(n, 0.0, 100, crash=k == 0)
     kit.note(T(n) + 2.0, 0.5, SNARE, 98)
-    stars(n, chord, 1, 48)
 
 # pale_blue_dot: the pulse stops; bells and soft piano over the flat side, then the roll back
 for k, chord in enumerate(DOT):
@@ -453,8 +441,6 @@ for k, chord in enumerate(DOT):
     warm_bar(n, chord, 64)
     strings_bar(n, chord, 54 + 2 * k)
     bass_bar(n, chord, 74, pulse=False)
-    if k >= 4:
-        stars(n, chord, 1, 46)
     if k >= 6:
         sequencer(n, chord, 48 + 10 * (k - 6))
 drum_roll(39, 8.0, 30, 104)
@@ -464,7 +450,9 @@ cymbal_swell(40, 4.0, 24, 92)
 for k, chord in enumerate(VOYAGE_1 + VOYAGE_2):
     n = 41 + k
     sequencer(n, chord, 72)
-    piano_drive(n, chord, 76)
+    piano_roll(n, chord, 86)
+    piano_chord(n, chord, 0.0, 1.45, 82)
+    piano_chord(n, chord, 1.5, 1.0, 72, octave_bass=False)
     strings_bar(n, chord, 80)
     warm_bar(n, chord, 62)
     bass_bar(n, chord, 92, pulse=True)
@@ -482,7 +470,6 @@ for k, chord in enumerate(AFTERGLOW):
     strings_bar(n, chord, 66 - 4 * k)
     bass_bar(n, chord, 80, pulse=False, pedal=True)
     sequencer(n, chord, 60 - 6 * k, pedal=True)
-    stars(n, chord, 2, 54)
 cymbal_swell(60, 2.0, 24, 70, start=2.0)
 
 progression = [harmony.get(n, "D") for n in range(1, RING_END)]
@@ -503,11 +490,11 @@ def sfz(ref: str) -> str:
 
 ECHO = round(60000 / BPM * 0.75)  # a dotted eighth
 form_rows = [
-    ("first_light", 1, 9, 0.35, 0.3, "the boom; brass swells and piano chords over a D pedal; star bells; the sequencer wakes"),
+    ("first_light", 1, 9, 0.35, 0.3, "the boom; brass swells and piano chords over a D pedal; the octave oscillation wakes"),
     ("voyage", 9, 25, 0.65, 0.6, "the voyage theme on the synth lead, twice, over piano pushes; the second turns to Bb and C"),
     ("starstuff", 25, 33, 0.85, 0.8, "the grand rolls, the brass has the starstuff theme, half-time drums"),
-    ("pale_blue_dot", 33, 41, 0.3, 0.3, "bells and soft piano over Bbmaj7 C Dsus2, slower; a drum roll back"),
-    ("summit", 41, 57, 1.0, 1.0, "the voyage theme with everything: lead and brass in octaves, driving piano"),
+    ("pale_blue_dot", 33, 41, 0.3, 0.3, "the grand alone, high, over Bbmaj7 C Dsus2, slower; a drum roll back"),
+    ("summit", 41, 57, 1.0, 1.0, "the voyage theme with everything: lead and brass in octaves over rolls and the octave pulse"),
     ("afterglow", 57, 61, 0.4, 0.35, "the pedal chords, thinning, back to the boom at bar 1"),
 ]
 ring_row = "  - {id: ring, from: {bar: 61, beat: 1}, to: {bar: 64, beat: 1}, energy: 0.1, density: 0.0, role: 'silence: the loop tail, the reverb rings into it and is added onto bar 1'}"
@@ -520,18 +507,18 @@ title: Billions and Billions
 description: >-
   Carl Stargan's song: a cosmic synth-and-piano theme in D major at 72 BPM.
   It opens on a bass-drum boom under analog brass and grand-piano chords over
-  a D pedal (D, G/D, Bb/D, C/D) while star bells come out one by one. A
-  sequencer wakes and the synth lead sings the voyage theme, long notes with a
-  delayed vibrato, over piano chords pushed on the "and" of 2; the second time
-  it turns to Bb and C and lands high. The grand rolls under the brass's
-  starstuff theme; the pale blue dot is bells and soft piano over Bbmaj7 C
-  Dsus2, slower; the summit is the voyage theme with lead and brass in
-  octaves over driving piano chords. The whole song loops. Generated by
+  a D pedal (D, G/D, Bb/D, C/D). A synth octave oscillation wakes and the
+  synth lead sings the voyage theme, long notes with a delayed vibrato, over
+  piano chords pushed on the "and" of 2, then over the grand's rolls; the
+  second time it turns to Bb and C and lands high. The grand rolls under the
+  brass's starstuff theme; the pale blue dot is the grand alone, high, over
+  Bbmaj7 C Dsus2, slower; the summit is the voyage theme with lead and brass
+  in octaves over the rolls and the octave pulse. The whole song loops. Generated by
   dev/compose_billions_and_billions.py: edit that, not this file.
 notes:
   - 'Form: first_light 1-8, voyage 9-24, starstuff 25-32, pale_blue_dot 33-40, summit 41-56, afterglow 57-60, ring 61-63 (the silent loop tail); the afterglow ends on C/D and hands to the boom on D at bar 1.'
   - 'Tempo: 72, easing to 60 across bar 32 for the dot, back to 72 across bars 37-40.'
-  - 'Layered for a room: bed (warm pad, string pad, bass), motion (sequencer, piano), tune (lead, bells), power (brass), drums (kit, bass drum).'
+  - 'Layered for a room: bed (warm pad, string pad, bass), motion (sequencer, piano), tune (lead), power (brass), drums (kit, bass drum).'
 seed: 1934
 timebase: {{ppq: 960}}
 meter: 4/4
@@ -555,7 +542,6 @@ instruments:
   - {{name: warm, group: pad, program: pad_warm, volume: 96, pan: 64, expression: 100, {surge(WARM_PATCH)}}}
   - {{name: piano, group: piano, program: acoustic_grand_piano, volume: 108, pan: 64, expression: 112, {sfz("freepats.salamander_grand")}}}
   - {{name: seq, group: seq, program: lead_saw, volume: 96, pan: 64, expression: 100, {surge(SEQ_PATCH)}}}
-  - {{name: bells, group: bells, program: tubular_bells, volume: 100, pan: 64, expression: 104, {surge(BELLS_PATCH)}}}
   - {{name: bass, group: bass, program: synth_bass_1, volume: 110, pan: 64, expression: 112, {surge(BASS_PATCH)}}}
   - {{name: boomer, group: boom, volume: 110, pan: 64, expression: 112, is_drum: true, {sfz("orchestra.bass_drum")}}}
   - {{name: kit, group: drums, volume: 120, pan: 64, expression: 118, is_drum: true, {sfz("drums.muldjord")}}}
@@ -566,7 +552,6 @@ parts:
 {part("warm_part", "warm", warm)}
 {part("piano_part", "piano", piano)}
 {part("seq_part", "seq", seq)}
-{part("bells_part", "bells", bells)}
 {part("bass_part", "bass", bass)}
 {part("boomer_part", "boomer", boomer)}
 {part("kit_part", "kit", kit)}
@@ -610,18 +595,9 @@ processing:
         - {{processor: lowpass, cutoff_hz: 3200}}
         - processor: pedalboard
           effects:
-            - {{effect: delay, delay_ms: {ECHO}, feedback: 0.15, mix: 0.18}}
-        - {{processor: reverb, wet: 0.22, decay_seconds: 3.0}}
-        - {{processor: gain, gain_db: -14.0}}
-    bells:
-      chain:
-        - {{processor: highpass, cutoff_hz: 300}}
-        - processor: pedalboard
-          effects:
-            - {{effect: delay, delay_ms: {ECHO * 2}, feedback: 0.15, mix: 0.18}}
-        - {{processor: reverb, wet: 0.36, decay_seconds: 4.5, damping_hz: 6000}}
-        - {{processor: gain, gain_db: -10.0}}
-        - {{processor: balance, position: 0.2}}
+            - {{effect: delay, delay_ms: {ECHO}, feedback: 0.2, mix: 0.22}}
+        - {{processor: reverb, wet: 0.24, decay_seconds: 3.0}}
+        - {{processor: gain, gain_db: -6.0}}
     bass:
       chain:
         - {{processor: highpass, cutoff_hz: 28}}
@@ -648,6 +624,7 @@ processing:
         bands:
           - {{type: low_shelf, hz: 140, q: 0.7, db: -2.5}}
           - {{type: peak, hz: 3500, q: 0.7, db: 3.0}}
+          - {{type: high_shelf, hz: 5500, q: 0.7, db: 4.0}}
       - {{processor: compressor, threshold_db: -24.0, ratio: 2.2, attack_ms: 20.0, release_ms: 160.0, makeup_db: 1.5, knee_db: 6.0}}
       - {{processor: stereo_width, amount: 0.2}}
       - {{processor: limiter, target_peak_db: -1.5, drive: 1.2, normalize: true}}
@@ -657,7 +634,7 @@ playback:
   layers:
     bed: [pad, bass]
     motion: [seq, piano]
-    tune: [lead, bells]
+    tune: [lead]
     power: [brass]
     drums: [drums, boom]
   sections:
