@@ -1657,20 +1657,20 @@ parts:
           - id: brass_part_all
             at: {bar: 1, beat: 1}
             events:
-              - [53279/3840, 1/12, [67, 71, 74], 85]
-              - [30479/1920, 1/12, [60, 64, 67], 89]
-              - [34319/1920, 1/12, [67, 71, 74], 86]
-              - [38161/1920, 1/12, [60, 64, 67], 88]
-              - [83999/3840, 1/12, [67, 71, 74], 91]
-              - [91679/3840, 1/12, [60, 64, 67], 92]
-              - [99359/3840, 1/12, [67, 71, 74], 87]
-              - [223/8, 1/12, [60, 64, 67], 84]
-              - [271/8, 1/12, [67, 71, 74], 90]
-              - [137761/3840, 1/12, [60, 64, 67], 91]
-              - [145439/3840, 1/12, [67, 71, 74], 89]
-              - [153119/3840, 1/12, [60, 64, 67], 92]
-              - [160799/3840, 1/12, [67, 71, 74], 89]
-              - [168479/3840, 1/12, [60, 64, 67], 86]
+              - [53279/3840, 1/12, [67, 74], 85]
+              - [30479/1920, 1/12, [60, 67], 89]
+              - [34319/1920, 1/12, [67, 74], 86]
+              - [38161/1920, 1/12, [60, 67], 88]
+              - [83999/3840, 1/12, [67, 74], 91]
+              - [91679/3840, 1/12, [60, 67], 92]
+              - [99359/3840, 1/12, [67, 74], 87]
+              - [223/8, 1/12, [60, 67], 84]
+              - [271/8, 1/12, [67, 74], 90]
+              - [137761/3840, 1/12, [60, 67], 91]
+              - [145439/3840, 1/12, [67, 74], 89]
+              - [153119/3840, 1/12, [60, 67], 92]
+              - [160799/3840, 1/12, [67, 74], 89]
+              - [168479/3840, 1/12, [60, 67], 86]
   - id: kit_part
     instrument: kit
     voices:
@@ -2695,30 +2695,55 @@ processing:
     rhythm:
       chain:
         - {processor: highpass, cutoff_hz: 200}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 3000, q: 0.7, db: -3.0}
+            - {type: high_shelf, hz: 6000, q: 0.7, db: -3.0}
+        - {processor: lowpass, cutoff_hz: 5000}
         - {processor: reverb, wet: 0.12, decay_seconds: 1.0}
         - {processor: gain, gain_db: 7.5}
     lead:
       chain:
         - {processor: highpass, cutoff_hz: 220}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 3000, q: 0.7, db: -3.0}
+            - {type: high_shelf, hz: 6000, q: 0.7, db: -3.0}
+        - {processor: lowpass, cutoff_hz: 5500}
         - {processor: reverb, wet: 0.18, decay_seconds: 1.4}
-        - {processor: gain, gain_db: 8.5}
+        - {processor: gain, gain_db: 7.5}
     bass:
       chain:
         - {processor: highpass, cutoff_hz: 35}
-        - {processor: gain, gain_db: 3.0}
+        - {processor: gain, gain_db: 6.0}
     likembe:
       chain:
         - {processor: highpass, cutoff_hz: 200}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 3500, q: 0.7, db: -4.0}
+            - {type: high_shelf, hz: 6000, q: 0.7, db: -3.0}
+        - {processor: lowpass, cutoff_hz: 5000}
         - {processor: reverb, wet: 0.2, decay_seconds: 1.6}
         - {processor: gain, gain_db: 10.0}
     brass:
       chain:
         - {processor: highpass, cutoff_hz: 140}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 3000, q: 0.7, db: -4.0}
+            - {type: high_shelf, hz: 6000, q: 0.7, db: -3.0}
+        - {processor: lowpass, cutoff_hz: 6000}
         - {processor: reverb, wet: 0.14, decay_seconds: 1.0}
         - {processor: gain, gain_db: 8.0}
     drums:
       chain:
         - {processor: highpass, cutoff_hz: 30}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 3500, q: 0.7, db: -1.5}
+            - {type: high_shelf, hz: 6000, q: 0.7, db: -4.0}
+        - {processor: lowpass, cutoff_hz: 11000}
         - {processor: reverb, wet: 0.08, decay_seconds: 0.9}
         - {processor: gain, gain_db: 0.0}
   master:

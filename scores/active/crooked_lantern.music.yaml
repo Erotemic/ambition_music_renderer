@@ -790,11 +790,21 @@ processing:
     violin:
       chain:
         - {processor: highpass, cutoff_hz: 180}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 3000, q: 0.7, db: -4.0}
+            - {type: high_shelf, hz: 6000, q: 0.7, db: -3.0}
+        - {processor: lowpass, cutoff_hz: 5500}
         - {processor: reverb, wet: 0.24, decay_seconds: 1.8}
         - {processor: gain, gain_db: 10.0}
     clarinet:
       chain:
         - {processor: highpass, cutoff_hz: 150}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 2800, q: 0.7, db: -3.0}
+            - {type: high_shelf, hz: 6000, q: 0.7, db: -3.0}
+        - {processor: lowpass, cutoff_hz: 6000}
         - {processor: reverb, wet: 0.24, decay_seconds: 1.8}
         - {processor: gain, gain_db: 7.0}
     guitar:

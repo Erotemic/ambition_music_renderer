@@ -239,8 +239,20 @@ form = "\n".join(
     for name, a, b in FORM)
 
 
+#: Jon, 2026-12-05: 5.9, "its fine". The violin and the clarinet put 4-5 dB more of the mix
+#: between 2 and 5 kHz than his favourite cues do: each loses its bite at 3 kHz and its top.
+TAME = {"violin": (5500, -4.0, 3000), "clarinet": (6000, -3.0, 2800)}
+
+
 def chain(group: str, hp: int, wet: float, decay: float) -> str:
-    return (f"    {group}:\n      chain:\n        - {{processor: highpass, cutoff_hz: {hp}}}\n"
+    tame = ""
+    if group in TAME:
+        lp, db, hz = TAME[group]
+        tame = (f"        - processor: parametric_eq\n          bands:\n"
+                f"            - {{type: peak, hz: {hz}, q: 0.7, db: {db}}}\n"
+                f"            - {{type: high_shelf, hz: 6000, q: 0.7, db: -3.0}}\n"
+                f"        - {{processor: lowpass, cutoff_hz: {lp}}}\n")
+    return (f"    {group}:\n      chain:\n        - {{processor: highpass, cutoff_hz: {hp}}}\n" + tame
             + f"        - {{processor: reverb, wet: {wet}, decay_seconds: {decay}}}\n"
             + f"        - {{processor: gain, gain_db: {GAIN[group]}}}")
 

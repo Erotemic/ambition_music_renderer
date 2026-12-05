@@ -181,7 +181,11 @@ for n in list(range(13, 29, 2)) + list(range(33, 45, 2)):
 # The brass: stabs on the "and" of 4 in the sebene, every other bar.
 for n in list(range(13, 29)) + list(range(33, 45)):
     if n % 2 == 0:
-        brass.note(T(n) + F(7, 2), F(1, 3), tones(PROG[n % 48], 4), 88)
+        # The stab pushes the next chord; a tone a half step from the chord still sounding
+        # (the likembe's C under a G chord's B) waits for the downbeat.
+        now = {x % 12 for x in tones(PROG[n - 1], 4)}
+        push = [x for x in tones(PROG[n % 48], 4) if all((x - y) % 12 not in (1, 11) for y in now)]
+        brass.note(T(n) + F(7, 2), F(1, 3), push, 88)
 
 # ---- The drums: a soft rumba, then the cavacha ------------------------------------------------------
 for n in range(1, 49):
@@ -249,7 +253,10 @@ def surge(patch: str) -> str:
 #: The Kenyan kalimba's own tuning, measured for `history_atlantic_no_return`.
 KALIMBA_TUNING = {59: 9, 60: 9, 61: 10, 62: 10, 63: 0, 72: 0, 73: -19, 74: -19, 75: -27, 76: -27, 77: 0, 84: 0}
 #: group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"rhythm": 7.5, "lead": 8.5, "bass": 3.0, "likembe": 10.0, "brass": 8.0, "drums": 0.0}
+#: Jon, 2026-12-05: 5.5, "needs work". The mix had 9 dB more above 5 kHz than his favourite
+#: cues (the likembe, the guitars' runs, the trumpets and the cavacha's hats): each loses its
+#: top end and its bite at 3 kHz.
+GAIN = {"rhythm": 7.5, "lead": 7.5, "bass": 6.0, "likembe": 10.0, "brass": 8.0, "drums": 0.0}
 #: Shinyguitar's acoustic programs are silent while CC100 (pickup to microphone
 #: blend) is 0. The guitars set it, and every sampled backend here is not
 #: optional, so a silent one stops the render instead of falling back to General MIDI.
@@ -303,11 +310,21 @@ processing:
     rhythm:
       chain:
         - {{processor: highpass, cutoff_hz: 200}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3000, q: 0.7, db: -3.0}}
+            - {{type: high_shelf, hz: 6000, q: 0.7, db: -3.0}}
+        - {{processor: lowpass, cutoff_hz: 5000}}
         - {{processor: reverb, wet: 0.12, decay_seconds: 1.0}}
         - {{processor: gain, gain_db: {GAIN["rhythm"]}}}
     lead:
       chain:
         - {{processor: highpass, cutoff_hz: 220}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3000, q: 0.7, db: -3.0}}
+            - {{type: high_shelf, hz: 6000, q: 0.7, db: -3.0}}
+        - {{processor: lowpass, cutoff_hz: 5500}}
         - {{processor: reverb, wet: 0.18, decay_seconds: 1.4}}
         - {{processor: gain, gain_db: {GAIN["lead"]}}}
     bass:
@@ -317,16 +334,31 @@ processing:
     likembe:
       chain:
         - {{processor: highpass, cutoff_hz: 200}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3500, q: 0.7, db: -4.0}}
+            - {{type: high_shelf, hz: 6000, q: 0.7, db: -3.0}}
+        - {{processor: lowpass, cutoff_hz: 5000}}
         - {{processor: reverb, wet: 0.2, decay_seconds: 1.6}}
         - {{processor: gain, gain_db: {GAIN["likembe"]}}}
     brass:
       chain:
         - {{processor: highpass, cutoff_hz: 140}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3000, q: 0.7, db: -4.0}}
+            - {{type: high_shelf, hz: 6000, q: 0.7, db: -3.0}}
+        - {{processor: lowpass, cutoff_hz: 6000}}
         - {{processor: reverb, wet: 0.14, decay_seconds: 1.0}}
         - {{processor: gain, gain_db: {GAIN["brass"]}}}
     drums:
       chain:
         - {{processor: highpass, cutoff_hz: 30}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3500, q: 0.7, db: -1.5}}
+            - {{type: high_shelf, hz: 6000, q: 0.7, db: -4.0}}
+        - {{processor: lowpass, cutoff_hz: 11000}}
         - {{processor: reverb, wet: 0.08, decay_seconds: 0.9}}
         - {{processor: gain, gain_db: {GAIN["drums"]}}}
   master:

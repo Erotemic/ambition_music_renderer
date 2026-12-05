@@ -164,7 +164,7 @@ HOOK = [
 #: The cannon's horns in B minor: stabs, with timpani under them.
 CANNON = [
     [(0, 0.5, "B4"), (1.5, 0.5, "B4"), (3, 1, "D5")],
-    [(0, 0.5, "C#5"), (0.5, 0.5, "D5"), (1, 1, "F#5")],
+    [(0, 0.5, "B4"), (0.5, 0.5, "D5"), (1, 1, "F#5")],
     [(0, 0.5, "G5"), (1.5, 0.5, "F#5"), (3, 1, "D5")],
     [(0, 1, "C#5"), (1, 1, "A#4"), (2, 2, "F#4")],
     [(0, 0.5, "B4"), (1.5, 0.5, "B4"), (3, 1, "D5")],
@@ -183,11 +183,22 @@ def third_below(p: int) -> int:
     return p - (p % 12 - D_MAJOR[(step - 2) % 7]) % 12
 
 
+def under(p: int, chord: str) -> int:
+    """The sax's second note: a chord tone a third to a fourth below, else the scale's third
+    (a diatonic third alone put C# under E over G, against the organ's D)."""
+    pcs = {midi(f"{q}2") % 12 for q in CHORD[chord]}
+    for below in (p - 3, p - 4, p - 5):
+        if below % 12 in pcs:
+            return below
+    return third_below(p)
+
+
 def play(rows, first_bar, clip, vel, shift=0, harmony=False):
     for k, bar in enumerate(rows):
+        chord = PROG[first_bar + k - 1]
         for pos, length, name in bar:
             p = midi(name) + shift
-            pitches = [p, third_below(p)] if harmony else [p]
+            pitches = [p, under(p, chord)] if harmony else [p]
             clip.note(T(first_bar + k) + F(pos), F(length) * F(9, 10), pitches, vel + (6 if pos == 0 else 0))
 
 
@@ -260,7 +271,10 @@ def surge(patch: str) -> str:
 
 
 #: group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"guitar": 5.5, "organ": -14.0, "bass": 4.0, "brass": 7.0, "sax": 5.0, "drums": 1.0}
+#: Jon, 2026-11-25: 5.1, "Balance is off, composition is off." The mix had 6-8 dB more above
+#: 2 kHz than his favourite cues (the skank, the staccato trumpets, the hats at 160): each
+#: loses its top end and its bite at 3 kHz, and the bass comes up under the horns.
+GAIN = {"guitar": 5.5, "organ": -14.0, "bass": 8.0, "brass": 7.0, "sax": 5.0, "drums": 1.0}
 #: Shinyguitar's acoustic programs are silent while CC100 (pickup to microphone
 #: blend) is 0. The guitars set it, and every sampled backend here is not
 #: optional, so a silent one stops the render instead of falling back to General MIDI.
@@ -317,6 +331,11 @@ processing:
     guitar:
       chain:
         - {{processor: highpass, cutoff_hz: 150}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3000, q: 0.7, db: -3.0}}
+            - {{type: high_shelf, hz: 6000, q: 0.7, db: -3.0}}
+        - {{processor: lowpass, cutoff_hz: 5000}}
         - {{processor: reverb, wet: 0.14, decay_seconds: 1.2}}
         - {{processor: gain, gain_db: {GAIN["guitar"]}}}
     organ:
@@ -330,16 +349,31 @@ processing:
     brass:
       chain:
         - {{processor: highpass, cutoff_hz: 120}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3000, q: 0.7, db: -4.0}}
+            - {{type: high_shelf, hz: 6000, q: 0.7, db: -3.0}}
+        - {{processor: lowpass, cutoff_hz: 6000}}
         - {{processor: reverb, wet: 0.18, decay_seconds: 1.4}}
         - {{processor: gain, gain_db: {GAIN["brass"]}}}
     sax:
       chain:
         - {{processor: highpass, cutoff_hz: 140}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 2800, q: 0.7, db: -2.0}}
+            - {{type: high_shelf, hz: 6000, q: 0.7, db: -3.0}}
+        - {{processor: lowpass, cutoff_hz: 6000}}
         - {{processor: reverb, wet: 0.18, decay_seconds: 1.4}}
         - {{processor: gain, gain_db: {GAIN["sax"]}}}
     drums:
       chain:
         - {{processor: highpass, cutoff_hz: 30}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3500, q: 0.7, db: -1.5}}
+            - {{type: high_shelf, hz: 6000, q: 0.7, db: -4.0}}
+        - {{processor: lowpass, cutoff_hz: 11000}}
         - {{processor: reverb, wet: 0.1, decay_seconds: 1.0}}
         - {{processor: gain, gain_db: {GAIN["drums"]}}}
   master:
