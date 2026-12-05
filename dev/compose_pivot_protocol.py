@@ -1,27 +1,26 @@
-"""Pivot Protocol: one pitch deck, four keys. A tech-bro banger for the radio.
-Writes its MusicIR v3 score:
+"""Pivot Protocol: the keynote funk of a startup that pivots without changing. Writes its MusicIR v3 score:
 
     python3 dev/compose_pivot_protocol.py scores/active/pivot_protocol.music.yaml
 
-Jon on the first version (2.2): "Has that weird llm-y melody." It was 7/4
-electroclash whose lead noodled stepwise without saying anything. This one
-has a riff: a two-bar figure with a hole in it, answered by a talking synth.
+Jon gave the first version 2.2 ("Has that weird llm-y melody") and the
+second, electroclash on Surge synths that modulated into a new key every
+eight bars (scores/archive/pivot_protocol_v2.music.yaml), 2.3: "I don't
+like the instruments used. It doesn't feel good at all. It's still bleh,
+moves around to much." So this one stays put and plays real instruments:
+the slick funk a startup walks on stage to, A Dorian at 108, an alto sax
+hook doubled by trumpets, chicken-scratch guitar, a Rhodes, a syncopated
+bass, a tight kit. The pivot is now one joke, once: after the bridge the
+whole band stops dead for a bar (the company announces its pivot), and then
+plays exactly the same groove again.
 
-The joke is a music-theory pun. A pivot chord is a chord that belongs to two
-keys, the hinge a modulation turns on. The startup never changes its deck:
-the same riff and answer come round five times, and every eight bars a pivot
-chord swings them into a new key with a new pitch.
-  core     1-8    A minor: the riff, the talking answer
-  rebrand  9-16   C major: the same deck, every note moved up a third, sunnier
-  hype    17-24   E flat major: a supersaw arpeggio, synth brass, more of everything
-  burn    25-32   C minor: half time, the riff on a lonely electric piano
-  core2   33-40   A minor again, "back to our core business", with a counter-riff
-Pivots: Dm7-G7 (iv of A minor, ii of C), Fm7-Bb7 (iv of C borrowed, ii of
-E flat), Fm7-G7 (ii of E flat, iv of C minor), and Ab-E7, whose hinge is one
-note, A flat being G sharp. Bar 40 (F, E7) turns into bar 1 the way bar 32
-turns into bar 33. Every melody here is original.
-
-126 BPM, 4/4, straight sixteenths, 40 bars, about 1:16.
+108 BPM, 4/4. A Dorian. 40 bars, 1:29; the whole file loops.
+  intro    1-4    guitar and kit
+  deck     5-12   the hook on sax, the vamp on A minor and D
+  traction 13-20  the hook, brass stabs answering
+  roadmap  21-28  the bridge: F, G, E minor, A minor, the sax singing
+  pivot    29     the band stops; one honk
+  deck2    30-37  the same groove, with trumpets on the hook
+  tag      38-40  the vamp, back to bar 1
 """
 
 from __future__ import annotations
@@ -33,14 +32,15 @@ from pathlib import Path
 
 from score_record import write_score
 
-BPM = 126
+BPM = 108
+BEATS = 4
 OUT = Path(sys.argv[1])
-rng = random.Random(2008)  # the year every company found it had always been a platform
+rng = random.Random(2026120509)
 
-NOTE = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9, "Bb": 10, "B": 11}
-KICK, SNARE = 36, 38  # the notes the Surge drum patches are voiced at (as in the earnings call)
-HAT, OPEN_HAT, CRASH = 42, 46, 49
-CLAP = 60
+NOTE = {"C": 0, "C#": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "A": 9, "Bb": 10, "B": 11}
+KICK, SNARE, HAT, OPEN_HAT, CRASH = 36, 38, 42, 46, 49
+TOMS = (48, 47, 45, 41)
+CLAP, CLAP_2 = 60, 61
 
 
 def midi(name: str) -> int:
@@ -54,241 +54,205 @@ def frac(beats) -> str:
     return f"{value.numerator}/{value.denominator}"
 
 
-def frac_beats(beats) -> str:
-    v = F(beats).limit_denominator(960)
-    return str(v.numerator) if v.denominator == 1 else f"{v.numerator}/{v.denominator}"
-
-
 class Clip:
-    def __init__(self, drift: float = 0.0, vel_jitter: int = 0):
+    def __init__(self, drift: float, vel_jitter: int, lo: int, hi: int):
         self.events: list[tuple] = []
-        self.drift = drift
-        self.vel_jitter = vel_jitter
-        self.cc: list[tuple[F, int]] = []
+        self.drift, self.vel_jitter, self.lo, self.hi = drift, vel_jitter, lo, hi
 
-    def note(self, at, dur, pitches, vel, shift: int = 0):
+    def note(self, at, dur, pitches, vel):
         at = F(at).limit_denominator(960)
         if self.drift and at > 0:
             at += F(rng.uniform(-self.drift, self.drift)).limit_denominator(960)
         at = max(F(0), at)
         vel = max(1, min(127, int(vel + (rng.randint(-self.vel_jitter, self.vel_jitter) if self.vel_jitter else 0))))
-        if isinstance(pitches, (int, str)):
-            pitches = [pitches]
-        self.events.append((at, F(dur), [(p if isinstance(p, int) else midi(p)) + shift for p in pitches], vel))
+        keys = [pitches] if isinstance(pitches, int) else [p if isinstance(p, int) else midi(p) for p in pitches]
+        for k in keys:
+            if not self.lo <= k <= self.hi:
+                raise ValueError(f"key {k} at beat {float(at)} is outside {self.lo}-{self.hi}")
+        if keys:
+            self.events.append((at, F(dur).limit_denominator(960), keys, vel))
 
     def yaml(self, clip_id: str, indent: str) -> str:
-        lines = [f"{indent}- id: {clip_id}", f"{indent}  at: {{bar: 1, beat: 1}}"]
-        if self.cc:
-            points = dict(self.cc)
-            pts = ", ".join(f"[{{beats: {frac_beats(t)}}}, {v}]" for t, v in sorted(points.items()))
-            lines += [f"{indent}  automation:",
-                      f"{indent}    - {{id: {clip_id}_cc1, cc: 1, interpolation: linear, resolution: 1/16, points: [{pts}]}}"]
-        lines.append(f"{indent}  events:")
+        lines = [f"{indent}- id: {clip_id}", f"{indent}  at: {{bar: 1, beat: 1}}", f"{indent}  events:"]
         for at, dur, pitches, vel in sorted(self.events, key=lambda e: (e[0], e[2])):
             pitch = pitches[0] if len(pitches) == 1 else "[" + ", ".join(str(p) for p in pitches) + "]"
             lines.append(f"{indent}    - [{frac(at)}, {frac(dur)}, {pitch}, {vel}]")
         return "\n".join(lines)
 
 
-def T(n: int) -> F:
-    return F((n - 1) * 4)
+def T(n) -> F:
+    return F(BEATS) * (F(n) - 1)
 
 
-FORM = [("core", 1, 9), ("rebrand", 9, 17), ("hype", 17, 25), ("burn", 25, 33), ("core2", 33, 41)]
+FORM = [("intro", 1, 5), ("deck", 5, 13), ("traction", 13, 21), ("roadmap", 21, 29), ("pivot", 29, 30),
+        ("deck2", 30, 38), ("tag", 38, 41)]
 END_BAR = 41
 SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
+START = {name: a for name, a, _ in FORM}
+VAMP = ["Am7", "D9"] * 4
+HARMONY = {"intro": ["Am7", "D9", "Am7", "D9"], "deck": VAMP, "traction": VAMP,
+           "roadmap": ["Fmaj7", "G6", "Em7", "Am7", "Fmaj7", "G6", "Bm7b5", "E7"], "pivot": ["E7"],
+           "deck2": VAMP, "tag": ["Am7", "D9", "E7"]}
+PROG = [c for name, _, _ in FORM for c in HARMONY[name]]
+assert len(PROG) == END_BAR - 1
+CHORD = {"Am7": ("A", "C", "E", "G"), "D9": ("D", "F#", "A", "C", "E"), "Fmaj7": ("F", "A", "C", "E"),
+         "G6": ("G", "B", "D", "E"), "Em7": ("E", "G", "B", "D"), "Bm7b5": ("B", "D", "F", "A"),
+         "E7": ("E", "G#", "B", "D")}
 
-# Chords per bar: a list of (beat, chord).
-BARS = [
-    [(0, "Am")], [(0, "Am")], [(0, "Fmaj7")], [(0, "G")], [(0, "Am")], [(0, "Am")], [(0, "Fmaj7")], [(0, "Dm7"), (2, "G7")],
-    [(0, "C")], [(0, "C")], [(0, "Fmaj7")], [(0, "F/G")], [(0, "C")], [(0, "C")], [(0, "Fmaj7")], [(0, "Fm7"), (2, "Bb7")],
-    [(0, "Eb")], [(0, "Eb")], [(0, "Abmaj7")], [(0, "Ab/Bb")], [(0, "Eb")], [(0, "Eb")], [(0, "Abmaj7")], [(0, "Fm7"), (2, "G7")],
-    [(0, "Cm")], [(0, "Cm")], [(0, "Abmaj7")], [(0, "Bb")], [(0, "Cm")], [(0, "Cm")], [(0, "Abmaj7")], [(0, "Ab"), (2, "E7")],
-    [(0, "Am")], [(0, "Am")], [(0, "Fmaj7")], [(0, "G")], [(0, "Am")], [(0, "Am")], [(0, "Fmaj7")], [(0, "F"), (2, "E7")],
+#: The hook (four bars) over the vamp. (bar, beat, beats, note)
+HOOK = [
+    (0, 0, F(1, 2), "E4"), (0, F(1, 2), F(1, 4), "G4"), (0, F(3, 4), F(3, 4), "A4"), (0, F(3, 2), F(1, 2), "G4"),
+    (0, 2, F(1, 2), "E4"), (0, F(5, 2), F(1, 2), "D4"), (0, 3, F(3, 4), "E4"), (0, F(15, 4), F(1, 4), "G4"),
+    (1, 0, F(1, 2), "F#4"), (1, F(1, 2), F(1, 2), "A4"), (1, 1, F(1, 2), "C5"), (1, F(3, 2), 1, "B4"),
+    (1, F(5, 2), F(1, 2), "A4"), (1, 3, 1, "F#4"),
+    (2, 0, F(1, 2), "E4"), (2, F(1, 2), F(1, 4), "G4"), (2, F(3, 4), F(3, 4), "A4"), (2, F(3, 2), F(1, 2), "G4"),
+    (2, 2, F(1, 2), "E4"), (2, F(5, 2), F(1, 2), "D4"), (2, 3, F(3, 4), "E4"), (2, F(15, 4), F(1, 4), "G4"),
+    (3, 0, F(1, 2), "F#4"), (3, F(1, 2), F(1, 2), "A4"), (3, 1, F(1, 2), "C5"), (3, F(3, 2), F(1, 2), "D5"), (3, 2, 2, "E5"),
 ]
-assert len(BARS) == END_BAR - 1
-CHORD = {
-    "Am": ["A", "C", "E"], "Fmaj7": ["F", "A", "C", "E"], "G": ["G", "B", "D"], "Dm7": ["D", "F", "A", "C"], "G7": ["G", "B", "D", "F"],
-    "C": ["C", "E", "G"], "Am7": ["A", "C", "E", "G"], "Fm7": ["F", "Ab", "C", "Eb"], "Bb7": ["Bb", "D", "F", "Ab"],
-    "Eb": ["Eb", "G", "Bb"], "Cm7": ["C", "Eb", "G", "Bb"], "Bb": ["Bb", "D", "F"], "Cm": ["C", "Eb", "G"],
-    "Abmaj7": ["Ab", "C", "Eb", "G"], "Ab": ["Ab", "C", "Eb"], "E7": ["E", "G#", "B", "D"], "F": ["F", "A", "C"],
-    # The riff moved up a third holds the tonic over the fifth: a triad over the fifth in the bass.
-    "F/G": ["F", "A", "C"], "Ab/Bb": ["Ab", "C", "Eb"],
-}
-#: Where each section's riff sits, as (semitones, diatonic thirds up) from the A minor original.
-#: C major is A minor with every note moved up a scale third: the same deck, rebranded.
-KEY = {"core": (0, 0), "rebrand": (0, 1), "hype": (3, 1), "burn": (3, 0), "core2": (0, 0)}
-A_MINOR = [9, 11, 0, 2, 4, 5, 7]
-
-
-def up_a_third(pitch: int) -> int:
-    """The note two steps up the A minor scale (every riff note is in it)."""
-    octave, pc = divmod(pitch, 12)
-    i = A_MINOR.index(pc)
-    target = A_MINOR[(i + 2) % 7]
-    out = 12 * octave + target
-    return out + 12 if out < pitch else out
-
-
-def place(pitch: int, section: str) -> int:
-    semis, thirds = KEY[section]
-    for _ in range(thirds):
-        pitch = up_a_third(pitch)
-    return pitch + semis
-
-
-def chord_at(n: int, beat) -> str:
-    current = BARS[n - 1][0][1]
-    for at, name in BARS[n - 1]:
-        if beat >= at:
-            current = name
-    return current
-
-
-def close(chord: str, low: str) -> list[int]:
-    floor = midi(low)
-    return sorted(floor + (NOTE[name] - floor) % 12 for name in CHORD[chord])
-
-
-def root(chord: str, low: str = "E1") -> int:
-    chord = chord.split("/")[-1]
-    name = chord[:2] if len(chord) > 1 and chord[1] in "b#" else chord[0]
-    pitch = 12 * (midi(low) // 12) + NOTE[name]
-    return pitch + 12 if pitch < midi(low) else pitch
-
-
-# ---- The deck ------------------------------------------------------------------------------------------
-#: The riff: a pickup jab, a hole on beat two, a climb, and a fall onto the seventh.
-RIFF = [
-    [(0, 0.5, "A4"), (0.75, 0.25, "A4"), (1.5, 0.5, "C5"), (2, 0.5, "E5"), (2.75, 0.75, "D5"), (3.5, 0.5, "C5")],
-    [(0, 0.75, "D5"), (0.75, 0.75, "C5"), (1.5, 0.5, "A4"), (2, 2, "G4")],
-    [(0, 0.5, "A4"), (0.75, 0.25, "A4"), (1.5, 0.5, "C5"), (2, 0.5, "E5"), (2.75, 0.75, "D5"), (3.5, 0.5, "C5")],
-    [(0, 0.75, "D5"), (0.75, 0.75, "E5"), (1.5, 0.5, "G5"), (2, 2, "A5")],
-]
-#: The talking synth's answer, a word per note.
-ANSWER = [
-    [(0, 0.5, "E5"), (0.5, 0.5, "E5"), (1, 0.5, "D5"), (1.5, 1, "C5"), (2.5, 0.5, "D5"), (3, 1, "E5")],
-    [(0, 0.75, "A5"), (0.75, 0.75, "G5"), (1.5, 2.5, "E5")],
-    [(0, 0.5, "C5"), (0.5, 0.5, "C5"), (1, 0.5, "A4"), (1.5, 1, "C5"), (2.5, 0.5, "E5"), (3, 1, "A5")],
-]
-#: The counter-riff in the last section: high, sparse, on the riff's holes.
-COUNTER = [
-    [(1, 0.5, "E6"), (3, 0.5, "G6")], [(1, 0.5, "E6"), (2.5, 1.5, "C6")],
-    [(1, 0.5, "E6"), (3, 0.5, "A6")], [(1, 0.5, "B5"), (2.5, 1.5, "D6")],
+#: The roadmap (eight bars), sung on the sax.
+ROADMAP = [
+    (0, 0, F(3, 2), "A4"), (0, F(3, 2), F(1, 2), "C5"), (0, 2, 2, "E5"),
+    (1, 0, F(3, 2), "D5"), (1, F(3, 2), F(1, 2), "B4"), (1, 2, 2, "G4"),
+    (2, 0, 1, "B4"), (2, 1, F(1, 2), "D5"), (2, F(3, 2), F(1, 2), "E5"), (2, 2, 2, "G5"),
+    (3, 0, 3, "E5"), (3, 3, 1, "C5"),
+    (4, 0, F(3, 2), "C5"), (4, F(3, 2), F(1, 2), "E5"), (4, 2, 2, "A5"),
+    (5, 0, F(3, 2), "B4"), (5, F(3, 2), F(1, 2), "D5"), (5, 2, 2, "E5"),
+    (6, 0, 2, "D5"), (6, 2, 2, "F5"),
+    (7, 0, 2, "G#4"), (7, 2, 1, "B4"), (7, 3, 1, "D5"),
 ]
 
-lead = Clip(0.002, 3)
-talk = Clip(0.002, 2)
-keys = Clip(0.003, 4)
-arp = Clip(0.0, 3)
-brass = Clip(0.002, 3)
-stabs = Clip(0.002, 4)
-bass = Clip(0.002, 3)
-kick = Clip(0.0, 2)
-snare = Clip(0.002, 3)
-claps = Clip(0.003, 5)
-hats = Clip(0.002, 6)
+sax = Clip(0.004, 3, midi("A2"), midi("C6"))
+trumpets = Clip(0.003, 3, midi("E4"), midi("E6"))
+trombones = Clip(0.004, 3, midi("E2"), midi("F4"))
+guitar = Clip(0.003, 3, midi("E3"), midi("A5"))
+rhodes = Clip(0.004, 3, midi("C3"), midi("C6"))
+bass = Clip(0.003, 3, midi("E1"), midi("G3"))
+kit = Clip(0.003, 4, 35, 59)
+claps = Clip(0.004, 6, 60, 61)
 
 
-def play(tune, first_bar: int, clip: Clip, vel: int, section: str, shift: int = 0, legato=F(9, 10)):
-    for k, bar in enumerate(tune):
-        for pos, dur, name in bar:
-            clip.note(T(first_bar + k) + F(pos), F(dur) * legato, place(midi(name), section) + shift,
-                      vel + (6 if pos == 0 else 0))
+def tones(chord: str, lo: int, hi: int) -> list[int]:
+    return [p for p in range(lo, hi + 1) if p % 12 in {NOTE[x] for x in CHORD[chord]}]
 
 
-def talk_phrase(tune, first_bar: int, section: str, vel: int):
-    """The answer, each note opening its mouth: CC1 swept up across the note and shut after it."""
-    for k, bar in enumerate(tune):
-        for pos, dur, name in bar:
-            at = T(first_bar + k) + F(pos)
-            talk.note(at, F(dur) * F(9, 10), place(midi(name), section), vel + (6 if pos == 0 else 0))
-            talk.cc += [(at, 18), (at + F(dur) * F(3, 5), 104), (at + F(dur) * F(19, 20), 30)]
+def root_at(chord: str, floor: str) -> int:
+    base = midi(floor)
+    return next(p for p in range(base, base + 12) if p % 12 == NOTE[CHORD[chord][0]])
 
 
-def pivot_bar(n: int, clip: Clip, vel: int, low: str):
-    """The pivot bar's tune: the third of each of its two chords, held, so the hinge is heard."""
-    for beat in (0, 2):
-        chord = chord_at(n, beat)
-        third = midi(low) + (NOTE[CHORD[chord][1]] - midi(low)) % 12
-        clip.note(T(n) + beat, F(19, 10), third, vel + (4 if beat == 0 else 8))
-        talk.cc += [(T(n) + beat, 18), (T(n) + beat + F(6, 5), 110), (T(n) + beat + F(19, 10), 30)]
+SUNG: dict[int, set[int]] = {}
 
 
-for name, a, _ in FORM:
-    if name == "burn":
-        play(RIFF, a, keys, 84, name)
-        play(ANSWER, a + 4, keys, 78, name)
-    else:
-        play(RIFF, a, lead, 96 if name != "core2" else 102, name)
-        talk_phrase(ANSWER, a + 4, name, 94)
-    pivot_bar(a + 7, keys if name == "burn" else talk, 84, "A4" if name != "burn" else "E4")
-play(COUNTER, 33, lead, 78, "core2")
-play(COUNTER, 37, lead, 74, "core2")
-# The hype: synth brass doubles the riff an octave down (the JX-10 sounds an octave below the
-# written note, so it is written at the riff's octave), and a supersaw arpeggio runs sixteenths.
-play(RIFF, 17, brass, 90, "hype")
-for n in range(17, 25):
-    for i in range(16):
-        beat = F(i, 4)
-        chord = chord_at(n, beat)
-        tones = close(chord, "Eb5")
-        seq = [tones[0], tones[1], tones[-1], tones[1], tones[0] + 12, tones[-1], tones[1], tones[-1]]
-        arp.note(T(n) + beat, F(1, 5), seq[i % 8], 70 + (10 if i % 4 == 0 else 0))
+def melody(clip: Clip, a: int, notes, vel: int, shift: int = 0, legato=F(9, 10), mark: bool = True):
+    for bar, beat, length, name in notes:
+        clip.note(T(a + bar) + beat, F(length) * legato, midi(name) + shift, vel + (6 if F(beat) % 1 == 0 else 0))
+        if mark and length >= F(1, 2):
+            SUNG.setdefault(a + bar, set()).add(midi(name) + shift)
 
-# ---- The rhythm section --------------------------------------------------------------------------------
+
+def clear(voicing: list[int], n: int) -> list[int]:
+    sung = SUNG.get(n, set())
+    return [p for p in voicing if all((p == s or abs(p - s) > 2) and min((p - s) % 12, (s - p) % 12) != 1 for s in sung)]
+
+
+def shell(chord: str, lo: str, hi: str, count: int = 3) -> list[int]:
+    out: list[int] = []
+    for p in tones(chord, midi(lo), midi(hi)):
+        if p % 12 != NOTE[CHORD[chord][0]] and p % 12 not in {q % 12 for q in out}:
+            out.append(p)
+    return out[:count]
+
+
+# ---- The tunes -------------------------------------------------------------------------------------
+for name, a, b in FORM:
+    if name in ("deck", "traction", "deck2"):
+        for k in (0, 4):
+            melody(sax, a + k, HOOK, 96)
+            if name == "deck2":
+                melody(trumpets, a + k, HOOK, 88, 12, F(4, 5), mark=False)
+            if name == "traction":  # the brass answers the hook's held bars
+                for bar in (1, 3):
+                    chord = PROG[a + k + bar - 1]
+                    for beat in (F(5, 2), F(7, 2)):
+                        trumpets.note(T(a + k + bar) + beat, F(1, 4), shell(chord, "F4", "F5"), 94)
+                        trombones.note(T(a + k + bar) + beat, F(1, 4), shell(chord, "G2", "G3"), 90)
+    if name == "roadmap":
+        melody(sax, a, ROADMAP, 92, legato=F(19, 20))
+        for k in range(8):
+            trombones.note(T(a + k), F(39, 10), shell(PROG[a + k - 1], "G2", "G3"), 64)
+    if name == "pivot":
+        sax.note(T(a), F(3, 4), midi("E4"), 110)
+        trumpets.note(T(a), F(1, 2), [midi("G#4"), midi("B4"), midi("D5")], 100)
+        trombones.note(T(a), F(1, 2), [midi("E2"), midi("B2"), midi("D3")], 100)
+
+# ---- The band --------------------------------------------------------------------------------------
+BASS_RIFF = [(0, F(3, 4), 0), (F(3, 4), F(1, 4), 0), (F(3, 2), F(1, 2), 7), (2, F(1, 4), 10), (F(5, 2), F(1, 2), 12),
+             (3, F(1, 2), 10), (F(7, 2), F(1, 2), 7)]
 for n in range(1, END_BAR):
-    section, t = SECTION[n], T(n)
-    pivot = len(BARS[n - 1]) > 1 and n % 8 == 0
-    half = section == "burn"
-    lift = {"core": 0, "rebrand": 4, "hype": 8, "burn": -6, "core2": 8}[section]
-    # Bass: eighths bouncing an octave, the root on the beat; the burn holds roots in half time.
-    for i in range(8):
-        beat = F(i, 2)
-        r = root(chord_at(n, beat), "E1")
-        if half:
-            if i in (0, 4):
-                bass.note(t + beat, F(17, 10), r, 96)
-            continue
-        pitch = r + (12 if i % 2 else 0)
-        if i == 7 and not pivot and "/" not in chord_at(n, beat):  # the last eighth: the fifth, a spring
-            pitch = r + 7
-        bass.note(t + beat, F(2, 5), pitch, (96 if i % 2 == 0 else 84) + lift // 2)
-    # Offbeat chord stabs (not in the burn: the electric piano is alone with it).
-    if not half:
-        for pos in (F(1, 2), F(3, 2), F(5, 2), F(7, 2)):
-            stabs.note(t + pos, F(1, 5), close(chord_at(n, pos), "E4"), 76 + lift)
-    else:
-        keys.note(t, F(31, 8), close(chord_at(n, 0), "C3"), 58)
-    # Drums.
-    if half:
-        for pos in (0, F(5, 2)):
-            kick.note(t + pos, F(1, 4), KICK, 104)
-        snare.note(t + 2, F(1, 4), SNARE, 96)
-        claps.note(t + 2, F(1, 4), CLAP, 92)
-        for i in range(4):
-            hats.note(t + i + F(1, 2), F(1, 4), OPEN_HAT, 54)
+    t, chord, section = T(n), PROG[n - 1], SECTION[n]
+    k = n - START[section]
+    r = root_at(chord, "E1")
+    r = r + 12 if r < midi("A1") else r
+    if section == "pivot":
+        bass.note(t, F(1, 2), root_at("E7", "E1") + 12, 104)
+        guitar.note(t, F(1, 4), shell("E7", "E3", "D4"), 96)
+        kit.note(t, F(1, 2), KICK, 110)
+        kit.note(t, F(2), CRASH, 104)
+        for i, tom in enumerate(TOMS):  # and back in
+            kit.note(t + 3 + F(i, 4), F(1, 4), tom, 90 + 4 * i)
         continue
-    for b in range(4):
-        kick.note(t + b, F(1, 4), KICK, 112 if b == 0 else 104)
-    for b in (1, 3):
-        snare.note(t + b, F(1, 4), SNARE, 100 + lift // 2)
-        claps.note(t + b, F(1, 4), CLAP, 96 + lift // 2)
-    for i in range(16):
-        if i % 4 == 2:
-            hats.note(t + F(i, 4), F(1, 4), OPEN_HAT, 70 + lift)
-        elif i % 4 != 0 or section in ("hype", "core2"):
-            hats.note(t + F(i, 4), F(1, 8), HAT, (58 if i % 2 else 50) + lift)
-    if pivot:  # the hinge: a snare run up the last two beats
+    vamp = chord in ("Am7", "D9")
+    # The guitar: chicken-scratch sixteenths, the chord on the accents.
+    if section != "intro" or k >= 0:
+        v = clear(shell(chord, "E3", "E4"), n)
+        for s in range(16):
+            pos = F(s, 4)
+            accent = s in (0, 3, 6, 10, 13)
+            guitar.note(t + pos, F(1, 8) if not accent else F(1, 5), v, 84 if accent else 46)
+    if section == "intro" and k < 2:
+        pass
+    elif vamp or section == "tag":
+        for beat, length, semis in BASS_RIFF:
+            key = r + semis
+            if semis == 10 and chord == "E7":
+                key = r + 10
+            bass.note(t + beat, length, key, 98 if beat == 0 else 84)
+    else:
         for i in range(8):
-            snare.note(t + 2 + F(i, 4), F(1, 8), SNARE, 60 + 6 * i)
-    if n in (1, 9, 17, 33):
-        hats.note(t, F(2), CRASH, 96)
+            bass.note(t + F(i, 2), F(2, 5), r + (7 if i in (3, 7) else 0), 94 if i % 2 == 0 else 80)
+    # The Rhodes: a stab on one and a push on the "and" of two; held in the bridge.
+    if section in ("deck", "traction", "deck2", "tag") or (section == "intro" and k >= 2):
+        rv = clear(shell(chord, "G3", "G4", 4), n)
+        rhodes.note(t, F(1, 2), rv, 74)
+        rhodes.note(t + F(3, 2), F(3, 4), rv, 68)
+    elif section == "roadmap":
+        rhodes.note(t, F(39, 10), clear(shell(chord, "G3", "G4", 4), n), 66)
 
-for clip in (lead, talk, keys, arp, brass, stabs, bass, kick, snare, claps, hats):
+    # ---- The kit ----
+    for s in range(16):
+        pos = F(s, 4)
+        vel = 74 if s % 4 == 0 else (60 if s % 2 == 0 else 44)
+        kit.note(t + pos, F(1, 6), OPEN_HAT if s == 14 else HAT, vel)
+    if section == "intro" and k < 2:
+        kit.note(t, F(1, 2), KICK, 90)
+        kit.note(t + 2, F(1, 2), KICK, 84)
+        continue
+    for pos in (0, F(3, 4), F(5, 2)):
+        kit.note(t + pos, F(1, 2), KICK, 100 if pos == 0 else 86)
+    for pos in (1, 3):
+        kit.note(t + pos, F(1, 2), SNARE, 100)
+    for pos in (F(7, 4), F(13, 4), F(15, 4)):
+        kit.note(t + pos, F(1, 6), SNARE, 40)
+    if section in ("traction", "deck2"):
+        for pos in (1, 3):
+            claps.note(t + pos + F(1, 48), F(1, 2), CLAP if pos == 1 else CLAP_2, 88)
+    if k == 0 and section != "intro":
+        kit.note(t, F(2), CRASH, 96)
+
+ALL = {"sax": sax, "trumpets": trumpets, "trombones": trombones, "guitar": guitar, "rhodes": rhodes, "bass": bass,
+       "kit": kit, "claps": claps}
+for clip in ALL.values():
     clip.events = [(t, min(d, T(END_BAR) - t), ps, v) for t, d, ps, v in clip.events if t < T(END_BAR)]
-talk.cc = [(t, v) for t, v in talk.cc if t <= T(END_BAR)]
-talk.cc.insert(0, (F(0), 18))
 
 
 def part(pid: str, instrument: str, clip: Clip) -> str:
@@ -300,42 +264,82 @@ def sfz(ref: str) -> str:
     return f"instrument_backend: {{kind: sfz, optional: false, library_ref: {ref}}}"
 
 
-def surge(patch: str) -> str:
-    return f"instrument_backend: {{kind: surge, patch: '{patch}'}}"
+def glob(path: str) -> str:
+    return f"instrument_backend: {{kind: sfz, optional: false, sfz_glob: '{path}', settings: {{fold_to_range: false}}}}"
 
 
-def vcsl(path: str) -> str:
-    return f"instrument_backend: {{kind: sfz, optional: false, sfz_glob: '**/VCSL-1.2.2-RC/{path}.sfz', settings: {{fold_to_range: false}}}}"
-
+SHINY = glob("**/Shinyguitar/Shinyguitar/Programs/electric_one.sfz")
+BABY_BLUE = glob("**/BlackAndBlueBasses/Programs/04-babyblue_warm.sfz")
+CLAPS = glob("**/VCSL-1.2.2-RC/Idiophones/Struck Idiophones/Claps.sfz")
 
 #: Group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"lead": 5.0, "talk": 0.0, "keys": 5.0, "arp": -4.0, "brass": 1.0, "stabs": -2.0, "bass": -2.0, "kick": -1.0,
-        "snare": 0.0, "claps": 12.0, "hats": 6.0}
+GAIN = {"sax": 4.0, "trumpets": 7.0, "trombones": 6.0, "guitar": 2.5, "rhodes": -1.0, "bass": 2.0, "kit": 4.5,
+        "claps": 12.0}
+
+
+def chain(group: str, hp: int, wet: float, decay: float, lowpass: int = 0, pos: float = 0.0) -> str:
+    lp = f"        - {{processor: lowpass, cutoff_hz: {lowpass}}}\n" if lowpass else ""
+    return (f"    {group}:\n      chain:\n        - {{processor: highpass, cutoff_hz: {hp}}}\n" + lp
+            + f"        - {{processor: reverb, wet: {wet}, decay_seconds: {decay}}}\n"
+            + f"        - {{processor: gain, gain_db: {GAIN[group]}}}\n"
+            + f"        - {{processor: balance, position: {pos}}}")
+
+
+SAX_CHAIN = f"""    sax:
+      chain:
+        - {{processor: highpass, cutoff_hz: 140}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3000, q: 0.7, db: -3.0}}
+        - {{processor: lowpass, cutoff_hz: 7000}}
+        - {{processor: compressor, threshold_db: -20.0, ratio: 2.5, attack_ms: 8.0, release_ms: 120.0, makeup_db: 2.0}}
+        - {{processor: reverb, wet: 0.18, decay_seconds: 1.4}}
+        - {{processor: gain, gain_db: {GAIN["sax"]}}}
+        - {{processor: balance, position: 0.05}}"""
+
+GUITAR_CHAIN = f"""    guitar:
+      chain:
+        - processor: lv2
+          plugin_uri: http://guitarix.sourceforge.net/plugins/gx_redeye#chump
+          binary: lv2apply
+          channel_mode: dual_mono
+          params: {{Gain: 0.3, Tone: 0.55, Volume: 0.5}}
+        - {{processor: highpass, cutoff_hz: 160}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 2600, q: 0.8, db: -3.0}}
+        - {{processor: lowpass, cutoff_hz: 5000}}
+        - {{processor: compressor, threshold_db: -22.0, ratio: 3.0, attack_ms: 4.0, release_ms: 80.0, makeup_db: 2.0}}
+        - {{processor: reverb, wet: 0.12, decay_seconds: 1.0}}
+        - {{processor: gain, gain_db: {GAIN["guitar"]}}}
+        - {{processor: balance, position: -0.4}}"""
+
+CLAPS_CHAIN = f"""    claps:
+      chain:
+        - {{processor: highpass, cutoff_hz: 200}}
+        - {{processor: compressor, threshold_db: -26.0, ratio: 6.0, attack_ms: 0.5, release_ms: 60.0, makeup_db: 0.0}}
+        - {{processor: reverb, wet: 0.22, decay_seconds: 1.3}}
+        - {{processor: gain, gain_db: {GAIN["claps"]}}}"""
+
+ENERGY = {"intro": 0.5, "deck": 0.75, "traction": 0.85, "roadmap": 0.65, "pivot": 0.2, "deck2": 0.95, "tag": 0.7}
 form = "\n".join(
-    f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {0.5 if name == 'burn' else 0.85}, density: 0.8, loopable: true, role: '{name}'}}"
+    f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {ENERGY[name]}, density: 0.75, loopable: true, role: '{name}'}}"
     for name, a, b in FORM)
-
-
-def chain(group: str, hp: int, wet: float, decay: float) -> str:
-    return (f"    {group}:\n      chain:\n        - {{processor: highpass, cutoff_hz: {hp}}}\n"
-            + (f"        - {{processor: reverb, wet: {wet}, decay_seconds: {decay}}}\n" if wet else "")
-            + f"        - {{processor: gain, gain_db: {GAIN[group]}}}")
-
 
 score = f"""schema: ambition.musicir.v3
 id: pivot_protocol
 title: Pivot Protocol
 description: >-
-  Electroclash for a startup that never changes its pitch deck: one riff and
-  a talking-synth answer come round five times, and every eight bars a pivot
-  chord swings them into a new key (A minor, C major, E flat major, C minor,
-  and back to the core business). 126 BPM. Generated by
-  dev/compose_pivot_protocol.py: edit that, not this file.
+  The keynote funk of a startup that pivots without changing: A Dorian at
+  108 BPM, an alto sax hook doubled by trumpets, chicken-scratch guitar, a
+  Rhodes, a syncopated bass, a tight kit and claps; a bridge on F, G and E
+  minor, then the band stops dead for one bar (the pivot) and plays exactly
+  the same groove again. Generated by dev/compose_pivot_protocol.py: edit
+  that, not this file.
 notes:
-  - 'Form: core 1-8 (A minor), rebrand 9-16 (C major), hype 17-24 (E flat major), burn 25-32 (C minor, half time), core2 33-40 (A minor); the pivot chords sit in bars 8, 16, 24, 32 and 40.'
-  - 'Every melody here is original. The first version is scores/archive/pivot_protocol_v1.music.yaml.'
-  - 'The JX-10 brass sounds an octave below the written note.'
-seed: 2008
+  - 'Form: intro 1-4, deck 5-12, traction 13-20, roadmap 21-28, pivot 29, deck2 30-37, tag 38-40; the whole file loops.'
+  - 'Every melody here is original. The earlier versions are scores/archive/pivot_protocol_v1.music.yaml and _v2.'
+seed: 2026120509
 timebase: {{ppq: 960}}
 meter: 4/4
 tempo: {BPM}
@@ -346,58 +350,45 @@ form:
 harmony:
   every_bars: 1
   cycle: false
-  progression: [{", ".join(bar[0][1] for bar in BARS)}]
+  progression: [{", ".join(PROG)}]
 instruments:
-  - {{name: lead, group: lead, program: lead_square, volume: 100, pan: 60, expression: 104, {surge("Luna/Leads/Moogy Staccato")}}}
-  - {{name: talk, group: talk, program: lead_voice, volume: 100, pan: 68, expression: 104, {surge("Leads/Talky 1 MW")}}}
-  - {{name: keys, group: keys, program: electric_piano_1, volume: 104, pan: 56, expression: 106, {sfz("epiano.rhodes")}}}
-  - {{name: arp, group: arp, program: lead_saw, volume: 96, pan: 74, expression: 100, {surge("Luna/Leads/JP8K Supersaw")}}}
-  - {{name: brass, group: brass, program: synth_brass_1, volume: 100, pan: 52, expression: 104, {surge("Brass/JX-10 Double Brass")}}}
-  - {{name: stabs, group: stabs, program: clavinet, volume: 100, pan: 44, expression: 104, {surge("Luna/Keys/Clavish")}}}
-  - {{name: bass, group: bass, program: synth_bass_1, volume: 108, pan: 64, expression: 110, {surge("Luna/Basses/Chonky Analog Bass 2")}}}
-  - {{name: kick, group: kick, program: synth_drum, volume: 110, pan: 64, expression: 110, {surge("Percussion/Kick 909ish")}}}
-  - {{name: snare, group: snare, program: synth_drum, volume: 104, pan: 62, expression: 106, {surge("Percussion/Snare Tight")}}}
-  - {{name: claps, group: claps, is_drum: true, volume: 100, pan: 66, expression: 104, {vcsl("Idiophones/Struck Idiophones/Claps")}}}
-  - {{name: hats, group: hats, is_drum: true, volume: 100, pan: 88, expression: 104, {sfz("drums.muldjord")}}}
+  - {{name: sax, group: sax, program: alto_sax, volume: 104, pan: 66, expression: 110, {sfz("winds.tenor_sax")}}}
+  - {{name: trumpets, group: trumpets, program: trumpet, volume: 98, pan: 76, expression: 104, {sfz("orchestra.trumpets_sustain")}}}
+  - {{name: trombones, group: trombones, program: trombone, volume: 98, pan: 52, expression: 104, {sfz("orchestra.trombones_sustain")}}}
+  - {{name: guitar, group: guitar, program: clean_guitar, volume: 100, pan: 36, expression: 104, controls: {{100: 0, 107: 0}}, {SHINY}}}
+  - {{name: rhodes, group: rhodes, program: electric_piano_1, volume: 98, pan: 80, expression: 102, {sfz("epiano.rhodes")}}}
+  - {{name: bass, group: bass, program: fingered_bass, volume: 110, pan: 64, expression: 112, {BABY_BLUE}}}
+  - {{name: kit, group: kit, is_drum: true, volume: 108, pan: 64, expression: 106, {sfz("drums.muldjord")}}}
+  - {{name: claps, group: claps, is_drum: true, volume: 100, pan: 58, expression: 104, {CLAPS}}}
 parts:
-{part("lead_part", "lead", lead)}
-{part("talk_part", "talk", talk)}
-{part("keys_part", "keys", keys)}
-{part("arp_part", "arp", arp)}
-{part("brass_part", "brass", brass)}
-{part("stabs_part", "stabs", stabs)}
-{part("bass_part", "bass", bass)}
-{part("kick_part", "kick", kick)}
-{part("snare_part", "snare", snare)}
-{part("claps_part", "claps", claps)}
-{part("hats_part", "hats", hats)}
+{chr(10).join(part(f"{c}_part", c, clip) for c, clip in ALL.items())}
 processing:
   groups:
-{chain("lead", 150, 0.12, 1.0)}
-{chain("talk", 150, 0.14, 1.2)}
-{chain("keys", 90, 0.22, 1.8)}
-{chain("arp", 250, 0.18, 1.2)}
-{chain("brass", 140, 0.12, 1.0)}
-{chain("stabs", 200, 0.08, 0.8)}
-{chain("bass", 35, 0, 0)}
-{chain("kick", 30, 0, 0)}
-{chain("snare", 120, 0.1, 0.8)}
-{chain("claps", 200, 0.12, 0.9)}
-{chain("hats", 400, 0.06, 0.6)}
+{SAX_CHAIN}
+{chain("trumpets", 250, 0.18, 1.4, 7000, 0.3)}
+{chain("trombones", 80, 0.18, 1.4, 4500, -0.2)}
+{GUITAR_CHAIN}
+{chain("rhodes", 120, 0.16, 1.4, 6000, 0.3)}
+{chain("bass", 35, 0.04, 1.0, 3500)}
+{chain("kit", 30, 0.1, 1.0, 9000)}
+{CLAPS_CHAIN}
   master:
     chain:
       - {{processor: highpass, cutoff_hz: 30}}
-      - {{processor: compressor, threshold_db: -16.0, ratio: 2.5, attack_ms: 10.0, release_ms: 120.0, makeup_db: 1.5, knee_db: 6.0}}
+      - processor: parametric_eq
+        bands:
+          - {{type: peak, hz: 3400, q: 0.8, db: -2.0}}
+      - {{processor: compressor, threshold_db: -18.0, ratio: 2.0, attack_ms: 15.0, release_ms: 150.0, makeup_db: 1.0, knee_db: 6.0}}
       - {{processor: stereo_width, amount: 0.12}}
-      - {{processor: limiter, target_peak_db: -3.5, drive: 0.9, normalize: true}}
+      - {{processor: limiter, target_peak_db: -3.0, drive: 1.0, normalize: true}}
   adaptive_sections:
     mode: composition_master
 playback:
   layers:
-    bed: [stabs, bass, kick, snare, claps, hats]
-    tune: [lead, talk, keys, arp, brass]
+    bed: [guitar, rhodes, bass, kit, claps]
+    tune: [sax, trumpets, trombones]
   sections:
-    - {{id: song, form: [{", ".join(n for n, _, _ in FORM)}], loop: true}}
+    - {{id: keynote, form: [{", ".join(n for n, _, _ in FORM)}], loop: true}}
 """
 write_score(OUT, score)
-print(f"wrote {OUT}: {END_BAR - 1} bars, about {(END_BAR - 1) * 4 * 60 / BPM:.0f} s")
+print(f"wrote {OUT}: {END_BAR - 1} bars, about {(END_BAR - 1) * BEATS * 60 / BPM:.0f} s")
