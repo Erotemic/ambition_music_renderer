@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: scaling_laws
+  title: Scaling Laws
+  version_id: d08a53018d92b3c8:fac8b224c853
+  render_hash: d08a53018d92b3c8
+  preview_sha256: fac8b224c853e4e6271c4ce91490a7c171118e187477503dfac77f33069e6989
+  preview_path: generated/scaling_laws/.versioned/d08a53018d92b3c8/preview/scaling_laws_d08a53018d92b3c8.full_soundtrack_preview.ogg
+  manifest_path: generated/scaling_laws/.versioned/d08a53018d92b3c8/scaling_laws_d08a53018d92b3c8.adaptive_manifest.json
+  manifest_sha256: 3eae6d1d2f376f62bf25366cb22d9f8d2542c6d932c46909afe9ccbb2e3c6c5b
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/scaling_laws.music.yaml
+  score_sha256_at_review: f405988dd711e0d7d54aec1b8386a55f848d449eb221819b2efa1240b9aae7d3
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.0
+  label: Acceptable
+  notes: Note sure I like the new marimba. The song is more coherent, but I wanted something that retained a the
+    alternating  / oscillation synth feel.
+  issues: []
+  furthest_played_seconds: 80.003
+  furthest_played_fraction: 1.0
+  created_at: '2026-12-05T15:29:07Z'
+  updated_at: '2026-12-05T15:29:07Z'
+  reviewed_at: '2026-12-05T15:29:07Z'
+history: []

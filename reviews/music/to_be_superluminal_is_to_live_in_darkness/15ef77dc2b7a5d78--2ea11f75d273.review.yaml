@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: to_be_superluminal_is_to_live_in_darkness
+  title: To Be Superluminal Is to Live in Darkness
+  version_id: 15ef77dc2b7a5d78:2ea11f75d273
+  render_hash: 15ef77dc2b7a5d78
+  preview_sha256: 2ea11f75d27348c418e70c0a73c6b33ad8a7a675886b3cf234a03e4f96bb24af
+  preview_path: generated/to_be_superluminal_is_to_live_in_darkness/.versioned/15ef77dc2b7a5d78/preview/to_be_superluminal_is_to_live_in_darkness_15ef77dc2b7a5d78.full_soundtrack_preview.ogg
+  manifest_path: generated/to_be_superluminal_is_to_live_in_darkness/.versioned/15ef77dc2b7a5d78/to_be_superluminal_is_to_live_in_darkness_15ef77dc2b7a5d78.adaptive_manifest.json
+  manifest_sha256: a8609497a0b2e18729126bbc0467d129e4f482ac289e83b3ae3b527005c72d78
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/to_be_superluminal_is_to_live_in_darkness.music.yaml
+  score_sha256_at_review: a55758cb886dbfe2ff44a4beea0e5a4cf04ec1134406e508ca5eda1d634d6414
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.0
+  label: Acceptable
+  notes: growl bass is should not be a go-to instrument. It only works in very specific circumstances.  Remove the
+    choir from this song too. It is overused in these game tracks.
+  issues: []
+  furthest_played_seconds: 72.003
+  furthest_played_fraction: 1.0
+  created_at: '2026-12-05T15:30:53Z'
+  updated_at: '2026-12-05T15:30:53Z'
+  reviewed_at: '2026-12-05T15:30:53Z'
+history: []

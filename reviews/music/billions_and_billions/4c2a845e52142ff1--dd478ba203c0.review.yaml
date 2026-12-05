@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: billions_and_billions
+  title: Billions and Billions
+  version_id: 4c2a845e52142ff1:dd478ba203c0
+  render_hash: 4c2a845e52142ff1
+  preview_sha256: dd478ba203c071a02f0c6e8b26f2e14dfd3f86ea637c7e16e841927db29b0df2
+  preview_path: generated/billions_and_billions/.versioned/4c2a845e52142ff1/preview/billions_and_billions_4c2a845e52142ff1.full_soundtrack_preview.ogg
+  manifest_path: generated/billions_and_billions/.versioned/4c2a845e52142ff1/billions_and_billions_4c2a845e52142ff1.adaptive_manifest.json
+  manifest_sha256: 210773f183a6a67903afe45e2170d92a836b717edca5c8510745632478c360e9
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/billions_and_billions.music.yaml
+  score_sha256_at_review: dd0b77222b0814b1e8abce4ef95a04e22072af6e64bd2e4d8233a0728d86e79c
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.8
+  label: Acceptable
+  notes: This is very similar to what it was. I'm looking for more of a vangelis feel.
+  issues: []
+  furthest_played_seconds: 2.402
+  furthest_played_fraction: 0.0147
+  created_at: '2026-12-05T15:37:11Z'
+  updated_at: '2026-12-05T15:37:11Z'
+  reviewed_at: '2026-12-05T15:37:11Z'
+history: []

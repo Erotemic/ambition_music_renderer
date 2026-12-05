@@ -1,0 +1,34 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: you_are_too_slow
+  title: You Are Too Slow
+  version_id: 6cf52b7da6ace4d0:34de92605fcc
+  render_hash: 6cf52b7da6ace4d0
+  preview_sha256: 34de92605fcc40dd34138931f586b81cd66a90c990f97fdd7d33d3a2f6145337
+  preview_path: generated/you_are_too_slow/.versioned/6cf52b7da6ace4d0/preview/you_are_too_slow_6cf52b7da6ace4d0.full_soundtrack_preview.ogg
+  manifest_path: generated/you_are_too_slow/.versioned/6cf52b7da6ace4d0/you_are_too_slow_6cf52b7da6ace4d0.adaptive_manifest.json
+  manifest_sha256: 3f29c40548ff7be5bdd401862e112e8c1eca9cca94e542f9498e900314392c8f
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/you_are_too_slow.music.yaml
+  score_sha256_at_review: fc073023db6fb4ff97777a5839b188ea4f9756856d4fdf876cb14bc6d351184f
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.0
+  label: Acceptable
+  notes: Again with bass.growly. Use something better. It feels like the balance is off on this song. I like the
+    duel part of the dash2, that is kinda nice. I can't tell what insturment the rhythm is but it seems off. We
+    should push it to feeling more like a sanic video game song. Maybe more chiptune of a feel. WE don't have to
+    take it too far away from where it is though.
+  issues: []
+  furthest_played_seconds: 66.003
+  furthest_played_fraction: 1.0
+  created_at: '2026-12-05T15:34:26Z'
+  updated_at: '2026-12-05T15:34:26Z'
+  reviewed_at: '2026-12-05T15:34:26Z'
+history: []
