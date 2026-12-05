@@ -1,2532 +1,1752 @@
-schema: ambition.musicir.v1
+schema: ambition.musicir.v3
 id: cedar_light_guitar_study
 created: {at: '2026-08-07T23:44:22-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@9c65ff6968cc'}
-composed: {at: '2026-08-07T23:44:22-04:00', by: 'GPT', basis: unsigned, commit: 'ambition_music_renderer@9c65ff6968cc'}
-title: Cedar Light - Angelic Full Ensemble
-seed: 202608072047
-notes: 'Large-ensemble revision of Cedar Light. The long-ringing open-position acoustic rhythm guitar remains the spine, but
-  the song now opens at full scale: audible fingerpicked acoustic, electric bass, active folk kit, orchestral bass drum/snare/cymbal
-  and timpani, Sonatina strings and brass, Etherealwinds harp, flute color, and a two-register choir. The roughly 3:45 form
-  develops continuously by changing voicings, countermelodies, choir register, drum weight, and orchestral density rather
-  than by withholding the ensemble at the beginning.'
-tempo:
-  bpm: 94
-meter:
-  beats_per_bar: 4
-  beat_unit: 4
-render:
-  sample_rate: 48000
-  ogg_quality: 6
-  metadata_markers:
-  - id: skybreak
-    label: Skybreak - full choir and ensemble
-    bar: 1
-  - id: sunlit_drive
-    label: Sunlit drive
-    bar: 9
-  - id: gathered_voices
-    label: Gathered voices
-    bar: 17
-  - id: earthward_turn
-    label: Earthward modal turn
-    bar: 25
-  - id: first_ascent
-    label: First ascent
-    bar: 33
-  - id: white_choir
-    label: White choir bloom
-    bar: 41
-  - id: break_open
-    label: Break-open crest
-    bar: 49
-  - id: wide_valley
-    label: Wide valley
-    bar: 57
-  - id: final_ascent
-    label: Final ascent
-    bar: 65
-  - id: great_open
-    label: Last great open
-    bar: 73
-  - id: afterglow
-    label: Angelic afterglow
-    bar: 81
-  - id: final_ring
-    label: Long final ring
-    bar: 88
-  sfizz:
-    library_roots:
-    - /data/audio-tools/sfz
-    - /data/audio-tools
-    fallback_backend: pretty-midi
-constraints:
-  voice_leading: minimize_motion
-  no_clusters: true
-postprocess:
-  gain_db: -2.0
-  highpass_hz: 38
-  lowpass_hz: 13800
-  high_shelf_hz: 6900
-  high_shelf_db: 0.2
-  transient_tame: 0.025
-  reverb_wet: 0.0
-  stereo_width: 0.03
-  compressor_threshold_db: -20.0
-  compressor_ratio: 1.35
-  compressor_attack_ms: 38.0
-  compressor_release_ms: 250.0
-  compressor_makeup_db: 0.2
-  compressor_knee_db: 8.0
-  limiter_drive: 0.8
-  normalize: true
-  target_peak_db: -6.0
-stem_postprocess:
-  highpass_hz: 34
-  lowpass_hz: 14200
-  transient_tame: 0.01
-  reverb_wet: 0.0
-  stereo_width: 0.0
-  normalize: false
-  target_peak_db: -3.5
-group_postprocess:
-  guitar_body:
-    gain_db: -0.5
-    highpass_hz: 54
-    lowpass_hz: 13000
-    high_shelf_hz: 6600
-    high_shelf_db: 0.65
-    compressor_threshold_db: -19.0
-    compressor_ratio: 1.22
-    compressor_attack_ms: 42.0
-    compressor_release_ms: 210.0
-    effect_chain:
-    - kind: pedalboard
-      effects:
-      - effect: reverb
-        room_size: 0.91
-        damping: 0.44
-        wet_level: 0.31
-        dry_level: 0.99
-        width: 0.98
-  guitar_lead:
-    gain_db: 6.0
-    highpass_hz: 105
-    lowpass_hz: 11900
-    high_shelf_hz: 6400
-    high_shelf_db: 1.1
-    compressor_threshold_db: -21.0
-    compressor_ratio: 1.18
-    compressor_attack_ms: 38.0
-    compressor_release_ms: 220.0
-    effect_chain:
-    - kind: pedalboard
-      effects:
-      - effect: reverb
-        room_size: 0.93
-        damping: 0.5
-        wet_level: 0.33
-        dry_level: 0.97
-        width: 0.97
-  bass:
-    gain_db: 6.0
-    highpass_hz: 32
-    lowpass_hz: 5200
-    compressor_threshold_db: -20.0
-    compressor_ratio: 1.45
-    compressor_attack_ms: 30.0
-    compressor_release_ms: 180.0
-  drums:
-    gain_db: 4.5
-    highpass_hz: 38
-    lowpass_hz: 11800
-    transient_tame: 0.035
-    effect_chain:
-    - kind: pedalboard
-      effects:
-      - effect: reverb
-        room_size: 0.68
-        damping: 0.58
-        wet_level: 0.1
-        dry_level: 0.99
-        width: 0.9
-  horns:
-    gain_db: 2.5
-    highpass_hz: 88
-    lowpass_hz: 7200
-    high_shelf_hz: 4800
-    high_shelf_db: -1.1
-    compressor_threshold_db: -22.0
-    compressor_ratio: 1.18
-    compressor_attack_ms: 46.0
-    compressor_release_ms: 260.0
-    effect_chain:
-    - kind: pedalboard
-      effects:
-      - effect: reverb
-        room_size: 0.93
-        damping: 0.6
-        wet_level: 0.34
-        dry_level: 0.93
-        width: 0.98
-  strings:
-    gain_db: -0.5
-    highpass_hz: 70
-    lowpass_hz: 12500
-    high_shelf_hz: 6500
-    high_shelf_db: 0.3
-    compressor_threshold_db: -23.0
-    compressor_ratio: 1.15
-    compressor_attack_ms: 55.0
-    compressor_release_ms: 300.0
-    effect_chain:
-    - kind: pedalboard
-      effects:
-      - effect: reverb
-        room_size: 0.91
-        damping: 0.55
-        wet_level: 0.22
-        dry_level: 0.96
-        width: 0.98
-  choir:
-    gain_db: 2.5
-    highpass_hz: 120
-    lowpass_hz: 10800
-    high_shelf_hz: 6000
-    high_shelf_db: 0.8
-    compressor_threshold_db: -25.0
-    compressor_ratio: 1.1
-    compressor_attack_ms: 70.0
-    compressor_release_ms: 340.0
-    effect_chain:
-    - kind: pedalboard
-      effects:
-      - effect: reverb
-        room_size: 0.97
-        damping: 0.48
-        wet_level: 0.42
-        dry_level: 0.91
-        width: 1.0
-  harp:
-    gain_db: 3.0
-    highpass_hz: 120
-    lowpass_hz: 13500
-    high_shelf_hz: 7200
-    high_shelf_db: 1.0
-    effect_chain:
-    - kind: pedalboard
-      effects:
-      - effect: reverb
-        room_size: 0.94
-        damping: 0.48
-        wet_level: 0.29
-        dry_level: 0.96
-        width: 0.98
-  brass:
-    gain_db: 1.0
-    highpass_hz: 70
-    lowpass_hz: 9000
-    high_shelf_hz: 5200
-    high_shelf_db: -0.3
-    compressor_threshold_db: -22.0
-    compressor_ratio: 1.15
-    compressor_attack_ms: 45.0
-    compressor_release_ms: 280.0
-    effect_chain:
-    - kind: pedalboard
-      effects:
-      - effect: reverb
-        room_size: 0.92
-        damping: 0.58
-        wet_level: 0.24
-        dry_level: 0.96
-        width: 0.96
-  woodwinds:
-    gain_db: 2.0
-    highpass_hz: 150
-    lowpass_hz: 11800
-    high_shelf_hz: 6500
-    high_shelf_db: 0.5
-    effect_chain:
-    - kind: pedalboard
-      effects:
-      - effect: reverb
-        room_size: 0.94
-        damping: 0.52
-        wet_level: 0.28
-        dry_level: 0.95
-        width: 0.96
-  orchestral_percussion:
-    gain_db: 4.0
-    highpass_hz: 28
-    lowpass_hz: 12800
-    transient_tame: 0.015
-    compressor_threshold_db: -18.0
-    compressor_ratio: 1.25
-    compressor_attack_ms: 24.0
-    compressor_release_ms: 190.0
-    effect_chain:
-    - kind: pedalboard
-      effects:
-      - effect: reverb
-        room_size: 0.87
-        damping: 0.55
-        wet_level: 0.17
-        dry_level: 0.98
-        width: 0.93
+composed: {at: '2026-12-05T05:48:31-05:00', by: 'Claude Opus 5.5', basis: stated, commit: ''}
+title: Cedar Light - Guitar Study
+description: >-
+  A flatpicking guitar study: an original fiddle tune in D, AABB, for a
+  lead acoustic guitar over a boom-chuck rhythm guitar, upright bass, a
+  porch stomp and a shaker. The second A is crosspicked; the banjo rolls
+  the A part and the fiddle takes the B part with double stops before the
+  guitar plays it home. Generated by dev/compose_cedar_light_guitar_study.py:
+  edit that, not this file.
+notes:
+  - 'Form: kickoff 1-2, A 3-18, B 19-34, banjo 35-42, fiddle 43-50, last 51-58; the whole file loops.'
+  - 'Every melody is original.'
+seed: 2026120517
+timebase: {ppq: 960}
+meter: 4/4
+tempo: 120
+key: {tonic: D, mode: major}
+end: {bar: 59, beat: 1}
+form:
+  - {id: kickoff, from: {bar: 1, beat: 1}, to: {bar: 3, beat: 1}, energy: 0.4, density: 0.6, loopable: true, role: 'kickoff'}
+  - {id: A, from: {bar: 3, beat: 1}, to: {bar: 19, beat: 1}, energy: 0.6, density: 0.6, loopable: true, role: 'A'}
+  - {id: B, from: {bar: 19, beat: 1}, to: {bar: 35, beat: 1}, energy: 0.75, density: 0.6, loopable: true, role: 'B'}
+  - {id: banjo, from: {bar: 35, beat: 1}, to: {bar: 43, beat: 1}, energy: 0.7, density: 0.6, loopable: true, role: 'banjo'}
+  - {id: fiddle, from: {bar: 43, beat: 1}, to: {bar: 51, beat: 1}, energy: 0.8, density: 0.6, loopable: true, role: 'fiddle'}
+  - {id: last, from: {bar: 51, beat: 1}, to: {bar: 59, beat: 1}, energy: 0.75, density: 0.6, loopable: true, role: 'last'}
+harmony:
+  every_bars: 1
+  cycle: false
+  progression: [D, D, D, G, D, A, D, G, A, D, D, G, D, A, D, G, A, D, G, D, Bm, A, G, D, A, D, G, D, Bm, A, G, D, A, D, D, G, D, A, D, G, A, D, G, D, Bm, A, G, D, A, D, D, G, D, A, D, G, A, D]
 instruments:
-- name: acoustic_rhythm
-  group: guitar_body
-  program: steel_guitar
-  volume: 104
-  pan: 52
-  expression: 110
-  controls:
-    100: 64
-  instrument_backend:
-    kind: sfz
-    sfz: /data/audio-tools/sfz/Karoryfer/Shinyguitar/Shinyguitar/Programs/acoustic.sfz
-    optional: true
-    fallback_backend: pretty-midi
-- name: acoustic_lead
-  group: guitar_lead
-  program: steel_guitar
-  volume: 112
-  pan: 82
-  expression: 118
-  controls:
-    100: 64
-  instrument_backend:
-    kind: sfz
-    sfz: /data/audio-tools/sfz/Karoryfer/Shinyguitar/Shinyguitar/Programs/acoustic.sfz
-    optional: true
-    fallback_backend: pretty-midi
-- name: warm_bass
-  group: bass
-  program: fingered_bass
-  volume: 112
-  pan: 64
-  expression: 112
-  instrument_backend:
-    kind: sfz
-    library_ref: bass.growly
-    prefer:
-    - clean
-    - finger
-    - sustain
-    - growlybass
-    optional: true
-    fallback_backend: pretty-midi
-- name: distant_horns
-  group: brass
-  program: french_horn
-  volume: 112
-  pan: 44
-  expression: 112
-  modulation: 7
-  instrument_backend:
-    kind: sfz
-    library_ref: orchestra.horns_sustain
-    prefer:
-    - notation
-    - horns
-    - sustain
-    optional: true
-    fallback_backend: pretty-midi
-- name: folk_kit
-  group: drums
-  is_drum: true
-  volume: 112
-  pan: 64
-  expression: 112
-  instrument_backend:
-    kind: sfz
-    library_ref: drums.gogodze
-    prefer:
-    - kit
-    - drum
-    - gm
-    - gogodze
-    optional: true
-    fallback_backend: pretty-midi
-- name: violins_i
-  group: strings
-  program: string_ensemble_1
-  volume: 102
-  pan: 86
-  expression: 104
-  modulation: 4
-  instrument_backend:
-    kind: sfz
-    library_ref: strings.violins_1
-    prefer:
-    - notation
-    - 1st violins
-    - sustain
-    optional: true
-    fallback_backend: pretty-midi
-- name: violins_ii
-  group: strings
-  program: string_ensemble_2
-  volume: 96
-  pan: 42
-  expression: 100
-  modulation: 4
-  instrument_backend:
-    kind: sfz
-    library_ref: strings.violins_2
-    prefer:
-    - notation
-    - 2nd violins
-    - sustain
-    optional: true
-    fallback_backend: pretty-midi
-- name: violas
-  group: strings
-  program: viola
-  volume: 94
-  pan: 48
-  expression: 98
-  modulation: 3
-  instrument_backend:
-    kind: sfz
-    library_ref: strings.violas
-    prefer:
-    - notation
-    - violas
-    - sustain
-    optional: true
-    fallback_backend: pretty-midi
-- name: celli
-  group: strings
-  program: cello
-  volume: 98
-  pan: 36
-  expression: 100
-  modulation: 3
-  instrument_backend:
-    kind: sfz
-    library_ref: strings.celli
-    prefer:
-    - notation
-    - celli
-    - sustain
-    optional: true
-    fallback_backend: pretty-midi
-- name: choir_high
-  group: choir
-  program: choir_aahs
-  volume: 112
-  pan: 72
-  expression: 112
-  modulation: 2
-  instrument_backend:
-    kind: sfz
-    library_ref: vpo.choir
-    prefer:
-    - soprano
-    - choir
-    - aah
-    - sustain
-    - vocals
-    optional: true
-    fallback_backend: pretty-midi
-- name: choir_mid
-  group: choir
-  program: voice_oohs
-  volume: 104
-  pan: 54
-  expression: 108
-  modulation: 2
-  instrument_backend:
-    kind: sfz
-    library_ref: vpo.choir
-    prefer:
-    - alto
-    - ooh
-    - choir
-    - sustain
-    - vocals
-    optional: true
-    fallback_backend: pretty-midi
-- name: harp
-  group: harp
-  program: orchestral_harp
-  volume: 104
-  pan: 82
-  expression: 108
-  instrument_backend:
-    kind: sfz
-    library_ref: folk.harp
-    prefer:
-    - harp
-    - normal
-    - sustain
-    - etherealwinds
-    optional: true
-    fallback_backend: pretty-midi
-- name: flutes
-  group: woodwinds
-  program: flute
-  volume: 98
-  pan: 80
-  expression: 102
-  modulation: 4
-  instrument_backend:
-    kind: sfz
-    library_ref: orchestra.flutes_sustain
-    prefer:
-    - notation
-    - flutes
-    - sustain
-    optional: true
-    fallback_backend: pretty-midi
-- name: trumpets
-  group: brass
-  program: trumpet
-  volume: 94
-  pan: 78
-  expression: 98
-  modulation: 3
-  instrument_backend:
-    kind: sfz
-    library_ref: orchestra.trumpets_sustain
-    prefer:
-    - notation
-    - trumpets
-    - sustain
-    optional: true
-    fallback_backend: pretty-midi
-- name: trombones
-  group: brass
-  program: trombone
-  volume: 92
-  pan: 44
-  expression: 96
-  modulation: 2
-  instrument_backend:
-    kind: sfz
-    library_ref: orchestra.trombones_sustain
-    prefer:
-    - notation
-    - trombones
-    - sustain
-    optional: true
-    fallback_backend: pretty-midi
-- name: timpani
-  group: orchestral_percussion
-  program: timpani
-  volume: 106
-  pan: 48
-  expression: 112
-  instrument_backend:
-    kind: sfz
-    library_ref: orchestra.timpani
-    prefer:
-    - timpani
-    - hit
-    - normal
-    - notation
-    optional: true
-    fallback_backend: pretty-midi
-- name: concert_bass_drum
-  group: orchestral_percussion
-  is_drum: true
-  volume: 112
-  pan: 52
-  expression: 116
-  instrument_backend:
-    kind: sfz
-    library_ref: orchestra.bass_drum
-    prefer:
-    - bass drum 1
-    - concert bass drum
-    - bass drum
-    note_remap:
-      concert_bass_drum: C4
-    optional: true
-    fallback_backend: pretty-midi
-- name: orchestral_snare
-  group: orchestral_percussion
-  is_drum: true
-  volume: 108
-  pan: 68
-  expression: 112
-  instrument_backend:
-    kind: sfz
-    library_ref: orchestra.snare
-    prefer:
-    - snare drum rope tension
-    - snare drum
-    - snare
-    note_remap:
-      snare: C4
-    optional: true
-    fallback_backend: pretty-midi
-- name: orchestral_cymbal
-  group: orchestral_percussion
-  is_drum: true
-  volume: 110
-  pan: 76
-  expression: 114
-  instrument_backend:
-    kind: sfz
-    library_ref: orchestra.cymbal
-    prefer:
-    - suspended cymbal
-    - crash cymbal
-    - crash
-    note_remap:
-      crash: C4
-    optional: true
-    fallback_backend: pretty-midi
-motifs:
-- id: cedar_call
-  root: D4
-  intervals:
-  - 4
-  - 7
-  - 9
-  - 7
-  - 4
-  - 2
-  - 0
-  - 2
-  - 4
-  - 7
-  rhythm:
-  - 1.0
-  - 1.0
-  - 2.0
-  - 1.0
-  - 1.0
-  - 2.0
-  - 1.0
-  - 1.0
-  - 2.0
-  - 4.0
-  durations:
-  - 1.7
-  - 1.5
-  - 2.8
-  - 1.6
-  - 1.7
-  - 2.7
-  - 1.6
-  - 1.6
-  - 2.8
-  - 4.7
-  velocities:
-  - 0.56
-  - 0.66
-  - 0.74
-  - 0.65
-  - 0.6
-  - 0.57
-  - 0.52
-  - 0.58
-  - 0.66
-  - 0.62
-- id: cedar_answer
-  root: D4
-  intervals:
-  - 7
-  - 9
-  - 12
-  - 11
-  - 9
-  - 7
-  - 4
-  - 2
-  - 4
-  rhythm:
-  - 1.0
-  - 1.0
-  - 2.0
-  - 1.0
-  - 1.0
-  - 2.0
-  - 2.0
-  - 2.0
-  - 4.0
-  durations:
-  - 1.6
-  - 1.6
-  - 2.8
-  - 1.6
-  - 1.6
-  - 2.9
-  - 2.7
-  - 2.7
-  - 4.8
-  velocities:
-  - 0.58
-  - 0.66
-  - 0.76
-  - 0.7
-  - 0.65
-  - 0.61
-  - 0.58
-  - 0.55
-  - 0.62
-- id: cedar_high
-  root: D4
-  intervals:
-  - 9
-  - 12
-  - 14
-  - 16
-  - 14
-  - 12
-  - 9
-  - 7
-  - 4
-  rhythm:
-  - 1.0
-  - 1.0
-  - 2.0
-  - 1.0
-  - 1.0
-  - 2.0
-  - 2.0
-  - 2.0
-  - 4.0
-  durations:
-  - 1.6
-  - 1.7
-  - 2.8
-  - 1.7
-  - 1.7
-  - 2.9
-  - 2.8
-  - 2.8
-  - 4.9
-  velocities:
-  - 0.62
-  - 0.7
-  - 0.82
-  - 0.88
-  - 0.78
-  - 0.72
-  - 0.66
-  - 0.61
-  - 0.58
-- id: cedar_fall
-  root: D4
-  intervals:
-  - 12
-  - 11
-  - 9
-  - 7
-  - 4
-  - 2
-  - 0
-  - -3
-  rhythm:
-  - 2.0
-  - 1.0
-  - 1.0
-  - 2.0
-  - 2.0
-  - 2.0
-  - 2.0
-  - 4.0
-  durations:
-  - 2.8
-  - 1.6
-  - 1.6
-  - 2.8
-  - 2.8
-  - 2.8
-  - 2.8
-  - 5.5
-  velocities:
-  - 0.64
-  - 0.61
-  - 0.59
-  - 0.58
-  - 0.55
-  - 0.52
-  - 0.48
-  - 0.43
-layer_templates:
-  strum_breathe:
-    kind: guitar_strum
-    instrument: acoustic_rhythm
-    tuning: standard
-    spread_ms: 24
-    velocity: 88
-    velocity_slope: -1.8
-    articulation: pluck
-    humanize_ms: 1.8
-    humanize_velocity_pct: 4.0
-    gate: 1.0
-    chord_shapes:
-      Dadd9:
-      - x
-      - x
-      - 0
-      - 2
-      - 3
-      - 0
-      G6/B:
-      - x
-      - 2
-      - 0
-      - 0
-      - 0
-      - 0
-      D/F#:
-      - 2
-      - x
-      - 0
-      - 2
-      - 3
-      - 2
-      Asus4:
-      - x
-      - 0
-      - 2
-      - 2
-      - 3
-      - 0
-      Bm7:
-      - x
-      - 2
-      - 0
-      - 2
-      - 0
-      - 2
-      G6:
-      - 3
-      - 2
-      - 0
-      - 0
-      - 0
-      - 0
-      D/A:
-      - x
-      - 0
-      - 0
-      - 2
-      - 3
-      - 2
-      A7sus4:
-      - x
-      - 0
-      - 2
-      - 0
-      - 3
-      - 0
-      Em7:
-      - 0
-      - 2
-      - 2
-      - 0
-      - 3
-      - 0
-      Cadd9:
-      - x
-      - 3
-      - 2
-      - 0
-      - 3
-      - 0
-    hits:
-    - - 0
-      - 0.0
-      - down
-      - 3.96
-    - - 0
-      - 1.0
-      - down
-      - 2.96
-    - - 0
-      - 1.52
-      - up
-      - 2.44
-    - - 0
-      - 2.52
-      - up
-      - 1.44
-    - - 0
-      - 3.0
-      - down
-      - 0.96
-    - - 0
-      - 3.52
-      - up
-      - 0.44
-    every_bars: 1
-  strum_lean:
-    kind: guitar_strum
-    instrument: acoustic_rhythm
-    tuning: standard
-    spread_ms: 23
-    velocity: 91
-    velocity_slope: -1.7
-    articulation: pluck
-    humanize_ms: 1.7
-    humanize_velocity_pct: 4.0
-    gate: 1.0
-    chord_shapes:
-      Dadd9:
-      - x
-      - x
-      - 0
-      - 2
-      - 3
-      - 0
-      G6/B:
-      - x
-      - 2
-      - 0
-      - 0
-      - 0
-      - 0
-      D/F#:
-      - 2
-      - x
-      - 0
-      - 2
-      - 3
-      - 2
-      Asus4:
-      - x
-      - 0
-      - 2
-      - 2
-      - 3
-      - 0
-      Bm7:
-      - x
-      - 2
-      - 0
-      - 2
-      - 0
-      - 2
-      G6:
-      - 3
-      - 2
-      - 0
-      - 0
-      - 0
-      - 0
-      D/A:
-      - x
-      - 0
-      - 0
-      - 2
-      - 3
-      - 2
-      A7sus4:
-      - x
-      - 0
-      - 2
-      - 0
-      - 3
-      - 0
-      Em7:
-      - 0
-      - 2
-      - 2
-      - 0
-      - 3
-      - 0
-      Cadd9:
-      - x
-      - 3
-      - 2
-      - 0
-      - 3
-      - 0
-    hits:
-    - - 0
-      - 0.0
-      - down
-      - 3.96
-    - - 0
-      - 0.76
-      - up
-      - 3.2
-    - - 0
-      - 1.0
-      - down
-      - 2.96
-    - - 0
-      - 1.52
-      - up
-      - 2.44
-    - - 0
-      - 2.0
-      - down
-      - 1.96
-    - - 0
-      - 2.76
-      - up
-      - 1.2
-    - - 0
-      - 3.0
-      - down
-      - 0.96
-    - - 0
-      - 3.52
-      - up
-      - 0.44
-    every_bars: 1
-  strum_break:
-    kind: guitar_strum
-    instrument: acoustic_rhythm
-    tuning: standard
-    spread_ms: 22
-    velocity: 95
-    velocity_slope: -1.6
-    articulation: pluck
-    humanize_ms: 1.5
-    humanize_velocity_pct: 3.5
-    gate: 1.0
-    chord_shapes:
-      Dadd9:
-      - x
-      - x
-      - 0
-      - 2
-      - 3
-      - 0
-      G6/B:
-      - x
-      - 2
-      - 0
-      - 0
-      - 0
-      - 0
-      D/F#:
-      - 2
-      - x
-      - 0
-      - 2
-      - 3
-      - 2
-      Asus4:
-      - x
-      - 0
-      - 2
-      - 2
-      - 3
-      - 0
-      Bm7:
-      - x
-      - 2
-      - 0
-      - 2
-      - 0
-      - 2
-      G6:
-      - 3
-      - 2
-      - 0
-      - 0
-      - 0
-      - 0
-      D/A:
-      - x
-      - 0
-      - 0
-      - 2
-      - 3
-      - 2
-      A7sus4:
-      - x
-      - 0
-      - 2
-      - 0
-      - 3
-      - 0
-      Em7:
-      - 0
-      - 2
-      - 2
-      - 0
-      - 3
-      - 0
-      Cadd9:
-      - x
-      - 3
-      - 2
-      - 0
-      - 3
-      - 0
-    hits:
-    - - 0
-      - 0.0
-      - down
-      - 3.96
-    - - 0
-      - 0.52
-      - up
-      - 3.44
-    - - 0
-      - 1.0
-      - down
-      - 2.96
-    - - 0
-      - 1.52
-      - up
-      - 2.44
-    - - 0
-      - 2.0
-      - down
-      - 1.96
-    - - 0
-      - 2.52
-      - up
-      - 1.44
-    - - 0
-      - 3.0
-      - down
-      - 0.96
-    - - 0
-      - 3.52
-      - up
-      - 0.44
-    every_bars: 1
-  strum_valley:
-    kind: guitar_strum
-    instrument: acoustic_rhythm
-    tuning: standard
-    spread_ms: 27
-    velocity: 80
-    velocity_slope: -2.0
-    articulation: pluck
-    humanize_ms: 2.1
-    humanize_velocity_pct: 4.0
-    gate: 1.0
-    chord_shapes:
-      Dadd9:
-      - x
-      - x
-      - 0
-      - 2
-      - 3
-      - 0
-      G6/B:
-      - x
-      - 2
-      - 0
-      - 0
-      - 0
-      - 0
-      D/F#:
-      - 2
-      - x
-      - 0
-      - 2
-      - 3
-      - 2
-      Asus4:
-      - x
-      - 0
-      - 2
-      - 2
-      - 3
-      - 0
-      Bm7:
-      - x
-      - 2
-      - 0
-      - 2
-      - 0
-      - 2
-      G6:
-      - 3
-      - 2
-      - 0
-      - 0
-      - 0
-      - 0
-      D/A:
-      - x
-      - 0
-      - 0
-      - 2
-      - 3
-      - 2
-      A7sus4:
-      - x
-      - 0
-      - 2
-      - 0
-      - 3
-      - 0
-      Em7:
-      - 0
-      - 2
-      - 2
-      - 0
-      - 3
-      - 0
-      Cadd9:
-      - x
-      - 3
-      - 2
-      - 0
-      - 3
-      - 0
-    hits:
-    - - 0
-      - 0.0
-      - down
-      - 3.96
-    - - 0
-      - 1.52
-      - up
-      - 2.44
-    - - 0
-      - 3.0
-      - down
-      - 0.96
-    every_bars: 1
-  upper_fingerpick:
-    kind: arpeggio
-    instrument: acoustic_lead
-    octave: 4
-    pattern:
-    - 0
-    - 2
-    - 1
-    - 3
-    - 2
-    - 1
-    - 4
-    - 2
-    step: 0.5
-    duration_beats: 1.28
-    velocity: 70
-    density: 0.9
-    articulation: pluck
-    voicing: closed
-    include_slash_bass: false
-    humanize_ms: 4.0
-    humanize_velocity_pct: 4.0
-  upper_fingerpick_sparse:
-    kind: arpeggio
-    instrument: acoustic_lead
-    octave: 4
-    pattern:
-    - 0
-    - 2
-    - 1
-    - 3
-    - 2
-    - 1
-    - 4
-    - 2
-    step: 0.5
-    duration_beats: 1.2
-    velocity: 64
-    density: 0.64
-    articulation: pluck
-    voicing: closed
-    include_slash_bass: false
-    humanize_ms: 4.5
-    humanize_velocity_pct: 4.5
-  lead_call:
-    kind: guitar_lead
-    instrument: acoustic_lead
-    motif: cedar_call
-    root: D4
-    velocity: 78
-    articulation: tenuto
-    gate: 0.98
-    pitch_scoop_cents: 0.0
-    position_scoop_scale: 0.0
-    pitch_vibrato_cents: 2.0
-    pitch_vibrato_delay_beats: 1.2
-    humanize_ms: 4.5
-    humanize_velocity_pct: 4.0
-  lead_answer:
-    kind: guitar_lead
-    instrument: acoustic_lead
-    motif: cedar_answer
-    root: D4
-    velocity: 80
-    articulation: tenuto
-    gate: 0.98
-    pitch_scoop_cents: 0.0
-    position_scoop_scale: 0.0
-    pitch_vibrato_cents: 2.0
-    pitch_vibrato_delay_beats: 1.1
-    humanize_ms: 4.5
-    humanize_velocity_pct: 4.0
-  lead_high:
-    kind: guitar_lead
-    instrument: acoustic_lead
-    motif: cedar_high
-    root: D4
-    velocity: 84
-    articulation: tenuto
-    gate: 0.98
-    pitch_scoop_cents: 0.0
-    position_scoop_scale: 0.0
-    pitch_vibrato_cents: 2.5
-    pitch_vibrato_delay_beats: 1.0
-    humanize_ms: 4.0
-    humanize_velocity_pct: 4.0
-  lead_fall:
-    kind: guitar_lead
-    instrument: acoustic_lead
-    motif: cedar_fall
-    root: D4
-    velocity: 72
-    articulation: tenuto
-    gate: 0.99
-    pitch_scoop_cents: 0.0
-    position_scoop_scale: 0.0
-    pitch_vibrato_cents: 1.5
-    pitch_vibrato_delay_beats: 1.4
-    humanize_ms: 5.0
-    humanize_velocity_pct: 4.0
-  bass_floor:
-    kind: bassline
-    instrument: warm_bass
-    octave: 2
-    velocity: 72
-    articulation: tenuto
-    humanize_ms: 5
-    humanize_velocity_pct: 3
-    pattern:
-    - - 0
-      - 0.0
-      - 1.82
-    - - 7
-      - 2.0
-      - 1.58
-    - - 12
-      - 3.5
-      - 0.38
-  bass_breathe:
-    kind: bassline
-    instrument: warm_bass
-    octave: 2
-    velocity: 68
-    articulation: tenuto
-    humanize_ms: 5
-    humanize_velocity_pct: 3
-    pattern:
-    - - 0
-      - 0.0
-      - 3.45
-  bass_surge:
-    kind: bassline
-    instrument: warm_bass
-    octave: 2
-    velocity: 78
-    articulation: tenuto
-    humanize_ms: 4
-    humanize_velocity_pct: 3
-    pattern:
-    - - 0
-      - 0.0
-      - 1.25
-    - - 7
-      - 1.5
-      - 0.7
-    - - 12
-      - 2.5
-      - 0.92
-    - - 7
-      - 3.5
-      - 0.42
-  drums_distant:
-    kind: drums
-    instrument: folk_kit
-    humanize_ms: 5
-    humanize_velocity_pct: 7
-    events:
-    - drum: kick
-      beats:
-      - 0.0
-      - 2.5
-      velocity: 62
-    - drum: side_stick
-      beats:
-      - 1.0
-      - 3.0
-      velocity: 52
-    - drum: closed_hat
-      beats:
-      - 0.5
-      - 1.5
-      - 2.5
-      - 3.5
-      velocity: 38
-      probability: 0.9
-    - drum: open_hat
-      beat: 3.5
-      velocity: 44
-      every: 2
-      offset: 1
-  drums_open:
-    kind: drums
-    instrument: folk_kit
-    humanize_ms: 4
-    humanize_velocity_pct: 6
-    events:
-    - drum: kick
-      beats:
-      - 0.0
-      - 2.5
-      velocity: 70
-    - drum: snare
-      beats:
-      - 1.0
-      - 3.0
-      velocity: 66
-    - drum: closed_hat
-      beats:
-      - 0.5
-      - 1.5
-      - 2.5
-      velocity: 43
-    - drum: open_hat
-      beat: 3.5
-      velocity: 52
-    - drum: floor_tom
-      beat: 3.75
-      velocity: 48
-      every: 4
-      offset: 3
-  drums_full:
-    kind: drums
-    instrument: folk_kit
-    humanize_ms: 4
-    humanize_velocity_pct: 6
-    events:
-    - drum: kick
-      beats:
-      - 0.0
-      - 1.75
-      - 2.5
-      velocity: 80
-    - drum: snare
-      beats:
-      - 1.0
-      - 3.0
-      velocity: 77
-    - drum: closed_hat
-      beats:
-      - 0.5
-      - 1.5
-      - 2.5
-      velocity: 48
-    - drum: open_hat
-      beat: 3.5
-      velocity: 62
-    - drum: floor_tom
-      beat: 3.75
-      velocity: 58
-      every: 2
-      offset: 1
-    - drum: side_stick
-      beat: 2.75
-      velocity: 34
-      probability: 0.45
-  drums_valley:
-    kind: drums
-    instrument: folk_kit
-    humanize_ms: 6
-    humanize_velocity_pct: 7
-    events:
-    - drum: kick
-      beat: 0.0
-      velocity: 56
-    - drum: side_stick
-      beat: 2.0
-      velocity: 42
-    - drum: floor_tom
-      beat: 3.0
-      velocity: 45
-      every: 2
-      offset: 1
-    - drum: closed_hat
-      beats:
-      - 1.5
-      - 3.5
-      velocity: 28
-      probability: 0.65
-  horn_bloom:
-    kind: chord_hits
-    instrument: distant_horns
-    octave: 3
-    velocity: 66
-    duration_beats: 5.2
-    articulation: legato
-    voicing: root_fifth
-    include_slash_bass: false
-    constraints:
-      min_pitch: 43
-      max_pitch: 67
-    humanize_ms: 8
-    humanize_velocity_pct: 3
-  drums_big:
-    kind: drums
-    instrument: folk_kit
-    humanize_ms: 3.5
-    humanize_velocity_pct: 5
-    events:
-    - drum: kick
-      beats:
-      - 0.0
-      - 1.5
-      - 2.5
-      - 3.5
-      velocity: 84
-    - drum: snare
-      beats:
-      - 1.0
-      - 3.0
-      velocity: 82
-    - drum: closed_hat
-      beats:
-      - 0.5
-      - 1.5
-      - 2.5
-      - 3.5
-      velocity: 54
-    - drum: open_hat
-      beats:
-      - 1.75
-      - 3.75
-      velocity: 66
-    - drum: floor_tom
-      beats:
-      - 2.75
-      - 3.5
-      velocity: 62
-      every: 2
-      offset: 1
-    - drum: side_stick
-      beat: 2.25
-      velocity: 38
-      probability: 0.42
-  drums_rolling:
-    kind: drums
-    instrument: folk_kit
-    humanize_ms: 3.2
-    humanize_velocity_pct: 5
-    events:
-    - drum: kick
-      beats:
-      - 0.0
-      - 1.5
-      - 2.25
-      - 3.25
-      velocity: 88
-    - drum: snare
-      beats:
-      - 1.0
-      - 3.0
-      velocity: 86
-    - drum: closed_hat
-      beats:
-      - 0.0
-      - 0.5
-      - 1.0
-      - 1.5
-      - 2.0
-      - 2.5
-      - 3.0
-      - 3.5
-      velocity: 50
-    - drum: open_hat
-      beat: 3.75
-      velocity: 70
-    - drum: floor_tom
-      beats:
-      - 2.5
-      - 2.75
-      - 3.5
-      - 3.75
-      velocity: 64
-      every: 4
-      offset: 3
-  violins_high:
-    kind: pad_chords
-    instrument: violins_i
-    octave: 4
-    every_bars: 1
-    duration_beats: 3.92
-    velocity: 54
-    articulation: legato
-    voicing: open
-    include_slash_bass: false
-    humanize_ms: 7
-    humanize_velocity_pct: 3
-    constraints:
-      min_pitch: 60
-      max_pitch: 96
-  violins_mid:
-    kind: pad_chords
-    instrument: violins_ii
-    octave: 4
-    every_bars: 1
-    duration_beats: 3.92
-    velocity: 48
-    articulation: legato
-    voicing: open
-    include_slash_bass: false
-    humanize_ms: 7
-    humanize_velocity_pct: 3
-    constraints:
-      min_pitch: 55
-      max_pitch: 91
-  violas_bed:
-    kind: pad_chords
-    instrument: violas
-    octave: 3
-    every_bars: 1
-    duration_beats: 3.92
-    velocity: 45
-    articulation: legato
-    voicing: open
-    include_slash_bass: false
-    humanize_ms: 7
-    humanize_velocity_pct: 3
-    constraints:
-      min_pitch: 48
-      max_pitch: 81
-  celli_bed:
-    kind: pad_chords
-    instrument: celli
-    octave: 2
-    every_bars: 1
-    duration_beats: 3.92
-    velocity: 47
-    articulation: legato
-    voicing: open
-    include_slash_bass: false
-    humanize_ms: 7
-    humanize_velocity_pct: 3
-    constraints:
-      min_pitch: 36
-      max_pitch: 72
-  choir_heaven_high:
-    kind: pad_chords
-    instrument: choir_high
-    octave: 4
-    every_bars: 1
-    duration_beats: 3.95
-    velocity: 66
-    articulation: pad
-    voicing: open
-    include_slash_bass: false
-    constraints:
-      min_pitch: 60
-      max_pitch: 86
-    humanize_ms: 12
-    humanize_velocity_pct: 2.5
-  choir_heaven_mid:
-    kind: pad_chords
-    instrument: choir_mid
-    octave: 3
-    every_bars: 1
-    duration_beats: 3.95
-    velocity: 58
-    articulation: pad
-    voicing: open
-    include_slash_bass: false
-    constraints:
-      min_pitch: 52
-      max_pitch: 76
-    humanize_ms: 13
-    humanize_velocity_pct: 2.5
-  harp_light:
-    kind: arpeggio
-    instrument: harp
-    octave: 4
-    voicing: open
-    include_slash_bass: false
-    pattern:
-    - 0
-    - 2
-    - 1
-    - 3
-    - 2
-    - 4
-    - 1
-    - 3
-    step: 0.5
-    duration_beats: 1.05
-    velocity: 48
-    density: 0.72
-    articulation: normal
-    humanize_ms: 5
-    humanize_velocity_pct: 4
-  harp_shower:
-    kind: arpeggio
-    instrument: harp
-    octave: 4
-    voicing: open
-    include_slash_bass: false
-    pattern:
-    - 0
-    - 1
-    - 2
-    - 3
-    - 4
-    - 3
-    - 2
-    - 1
-    step: 0.25
-    duration_beats: 0.72
-    velocity: 55
-    density: 0.82
-    articulation: normal
-    humanize_ms: 4
-    humanize_velocity_pct: 4
-  flute_halo:
-    kind: motif
-    instrument: flutes
-    motif: cedar_high
-    root: D5
-    starts:
-    - - 0
-      - 0.0
-    - - 4
-      - 0.0
-    velocity: 52
-    articulation: legato
-    humanize_ms: 6
-    humanize_velocity_pct: 3
-  horns_wide:
-    kind: pad_chords
-    instrument: distant_horns
-    octave: 3
-    every_bars: 1
-    duration_beats: 3.8
-    velocity: 48
-    articulation: tenuto
-    voicing: root_fifth
-    include_slash_bass: false
-    constraints:
-      min_pitch: 43
-      max_pitch: 69
-    humanize_ms: 7
-    humanize_velocity_pct: 2.5
-  brass_open_hits:
-    kind: chord_hits
-    instruments:
-    - distant_horns
-    - trumpets
-    - trombones
-    hits:
-    - - 0
-      - 0.0
-    - - 4
-      - 0.0
-    - - 7
-      - 0.0
-    octave: 3
-    duration_beats: 1.45
-    velocity: 66
-    articulation: tenuto
-    voicing: root_fifth
-    include_slash_bass: false
-    instrument_octave_offsets:
-      trumpets: 1
-      trombones: -1
-    instrument_velocity_offsets:
-      distant_horns: 0
-      trumpets: -10
-      trombones: -12
-    humanize_ms: 6
-    humanize_velocity_pct: 2.5
-  brass_peak_hits:
-    kind: chord_hits
-    instruments:
-    - distant_horns
-    - trumpets
-    - trombones
-    hits:
-    - - 0
-      - 0.0
-    - - 2
-      - 0.0
-    - - 4
-      - 0.0
-    - - 6
-      - 0.0
-    - - 7
-      - 0.0
-    octave: 3
-    duration_beats: 1.6
-    velocity: 74
-    articulation: tenuto
-    voicing: root_fifth
-    include_slash_bass: false
-    instrument_octave_offsets:
-      trumpets: 1
-      trombones: -1
-    instrument_velocity_offsets:
-      distant_horns: 0
-      trumpets: -8
-      trombones: -10
-    humanize_ms: 5
-    humanize_velocity_pct: 2.5
-  timpani_big:
-    kind: root_hits
-    instrument: timpani
-    octave: 2
-    velocity: 86
-    articulation: marcato
-    humanize_ms: 2
-    humanize_velocity_pct: 2
-    hits:
-    - - 0
-      - 0.0
-      - 0
-      - 0.85
-    - - 0
-      - 2.5
-      - 7
-      - 0.55
-    - - 2
-      - 0.0
-      - 0
-      - 0.72
-    - - 4
-      - 0.0
-      - 0
-      - 0.88
-    - - 6
-      - 2.5
-      - 7
-      - 0.55
-    - - 7
-      - 3.0
-      - 0
-      - 0.9
-  concert_bass_pulse:
-    kind: drums
-    instrument: concert_bass_drum
-    humanize_ms: 1
-    events:
-    - drum: concert_bass_drum
-      beat: 0.0
-      velocity: 94
-      duration_beats: 0.16
-      every: 2
-    - drum: concert_bass_drum
-      beat: 2.5
-      velocity: 72
-      duration_beats: 0.14
-      every: 4
-      offset: 3
-  orchestral_snare_drive:
-    kind: drums
-    instrument: orchestral_snare
-    humanize_ms: 2
-    events:
-    - drum: snare
-      beats:
-      - 1.0
-      - 3.0
-      velocity: 74
-      duration_beats: 0.08
-    - drum: snare
-      beats:
-      - 2.5
-      - 3.5
-      velocity: 48
-      duration_beats: 0.06
-      every: 2
-      offset: 1
-  cymbal_open:
-    kind: drums
-    instrument: orchestral_cymbal
-    humanize_ms: 1
-    events:
-    - drum: crash
-      beat: 0.0
-      velocity: 102
-      duration_beats: 0.7
-      bars:
-      - 0
-      - 4
-      - 7
-  cymbal_peak:
-    kind: drums
-    instrument: orchestral_cymbal
-    humanize_ms: 1
-    events:
-    - drum: crash
-      beat: 0.0
-      velocity: 108
-      duration_beats: 0.72
-      every: 2
-sections:
-- id: skybreak
-  label: BIG OPEN - guitars, choir, strings, brass, harp and drums arrive together
-  bars: 8
-  intensity: 1.06
-  harmony: &id009
-  - Dadd9
-  - G6/B
-  - D/F#
-  - Asus4
-  - Bm7
-  - G6
-  - D/A
-  - A7sus4
+  - {name: lead, group: lead, program: steel_guitar, volume: 104, pan: 58, expression: 108, controls: {100: 126, 107: 0}, instrument_backend: {kind: sfz, optional: false, library_ref: guitar.acoustic}}
+  - {name: rhythm, group: rhythm, program: steel_guitar, volume: 100, pan: 40, expression: 104, controls: {100: 126, 107: 0}, instrument_backend: {kind: sfz, optional: false, library_ref: guitar.acoustic}}
+  - {name: banjo, group: banjo, program: banjo, volume: 100, pan: 84, expression: 104, instrument_backend: {kind: sfz, optional: false, library_ref: folk.banjo}}
+  - {name: fiddle, group: fiddle, program: fiddle, volume: 104, pan: 76, expression: 108, instrument_backend: {kind: sfz, optional: false, library_ref: vpo.violin_solo_perf}}
+  - {name: bass, group: bass, program: acoustic_bass, volume: 110, pan: 62, expression: 110, instrument_backend: {kind: sfz, optional: false, library_ref: bass.upright}}
+  - {name: stomp, group: stomp, is_drum: true, volume: 100, pan: 64, expression: 104, instrument_backend: {kind: sfz, optional: false, sfz_glob: '**/VCSL-1.2.2-RC/Membranophones/Struck Membranophones/Bass Drum 1.sfz', settings: {fold_to_range: false}}}
+  - {name: shaker, group: shaker, is_drum: true, volume: 96, pan: 72, expression: 100, instrument_backend: {kind: sfz, optional: false, sfz_glob: '**/VCSL-1.2.2-RC/Idiophones/Struck Idiophones/Shaker, Small.sfz', settings: {fold_to_range: false}}}
+parts:
+  - id: lead_part
+    instrument: lead
+    voices:
+      - id: lead_part_main
+        clips:
+          - id: lead_part_all
+            at: {bar: 1, beat: 1}
+            events:
+              - [2879/1920, 9/80, 45, 88]
+              - [13/8, 9/80, 47, 88]
+              - [3361/1920, 9/40, 49, 95]
+              - [3839/1920, 9/80, 50, 97]
+              - [8159/3840, 9/80, 52, 94]
+              - [4321/1920, 9/80, 54, 94]
+              - [9119/3840, 9/80, 57, 90]
+              - [4801/1920, 9/80, 59, 99]
+              - [10081/3840, 9/80, 57, 93]
+              - [5279/1920, 9/80, 54, 90]
+              - [5519/1920, 9/80, 52, 97]
+              - [5759/1920, 9/80, 50, 106]
+              - [4001/1280, 9/80, 47, 89]
+              - [12481/3840, 9/80, 43, 99]
+              - [27/8, 9/80, 47, 97]
+              - [7/2, 9/80, 50, 105]
+              - [6961/1920, 9/80, 55, 95]
+              - [15/4, 9/80, 59, 91]
+              - [14881/3840, 9/80, 55, 92]
+              - [5119/1280, 9/40, 57, 107]
+              - [8159/1920, 9/80, 54, 89]
+              - [5601/1280, 9/80, 57, 92]
+              - [17281/3840, 9/40, 62, 103]
+              - [19/4, 9/80, 57, 93]
+              - [18721/3840, 9/80, 54, 99]
+              - [6399/1280, 9/80, 52, 104]
+              - [19679/3840, 9/80, 54, 94]
+              - [20161/3840, 9/80, 52, 95]
+              - [20639/3840, 9/80, 49, 92]
+              - [21119/3840, 9/40, 45, 106]
+              - [22079/3840, 9/40, 52, 98]
+              - [23041/3840, 9/80, 50, 97]
+              - [11759/1920, 9/80, 52, 90]
+              - [24001/3840, 9/80, 54, 92]
+              - [8161/1280, 9/80, 57, 89]
+              - [12479/1920, 9/80, 59, 97]
+              - [12721/1920, 9/80, 62, 90]
+              - [25919/3840, 9/80, 59, 97]
+              - [26399/3840, 9/80, 57, 99]
+              - [13441/1920, 9/80, 55, 99]
+              - [27359/3840, 9/80, 54, 89]
+              - [13921/1920, 9/80, 52, 98]
+              - [28321/3840, 9/80, 50, 93]
+              - [15/2, 9/80, 47, 104]
+              - [29281/3840, 9/80, 50, 91]
+              - [29759/3840, 9/80, 55, 98]
+              - [63/8, 9/80, 59, 92]
+              - [30719/3840, 9/80, 57, 105]
+              - [31201/3840, 9/80, 55, 95]
+              - [15839/1920, 9/80, 54, 99]
+              - [16081/1920, 9/80, 52, 93]
+              - [16321/1920, 9/80, 49, 97]
+              - [69/8, 9/80, 52, 93]
+              - [11199/1280, 9/80, 45, 93]
+              - [17041/1920, 9/80, 49, 95]
+              - [34559/3840, 9/40, 50, 102]
+              - [37/4, 9/80, 54, 96]
+              - [75/8, 9/80, 57, 91]
+              - [36479/3840, 9/20, 50, 97]
+              - [38399/3840, 9/80, 50, 98]
+              - [38879/3840, 9/80, 52, 95]
+              - [39361/3840, 9/80, 54, 96]
+              - [19919/1920, 9/80, 57, 91]
+              - [40319/3840, 9/80, 59, 98]
+              - [40799/3840, 9/80, 57, 95]
+              - [41279/3840, 9/80, 54, 89]
+              - [41759/3840, 9/80, 52, 91]
+              - [21121/1920, 9/80, 50, 100]
+              - [21361/1920, 9/80, 47, 92]
+              - [14399/1280, 9/80, 43, 91]
+              - [21841/1920, 9/80, 47, 97]
+              - [44159/3840, 9/80, 50, 99]
+              - [44641/3840, 9/80, 55, 93]
+              - [22561/1920, 9/80, 59, 87]
+              - [45601/3840, 9/80, 55, 88]
+              - [15359/1280, 9/80, 57, 102]
+              - [97/8, 9/80, 62, 89]
+              - [49/4, 9/80, 54, 88]
+              - [23759/1920, 9/80, 57, 97]
+              - [47999/3840, 9/80, 62, 100]
+              - [48479/3840, 9/80, 66, 91]
+              - [16321/1280, 9/80, 57, 94]
+              - [103/8, 9/80, 54, 87]
+              - [24959/1920, 9/80, 52, 105]
+              - [50401/3840, 9/80, 54, 94]
+              - [16959/1280, 9/80, 52, 95]
+              - [107/8, 9/80, 49, 89]
+              - [27/2, 9/80, 45, 102]
+              - [26161/1920, 9/80, 49, 96]
+              - [17601/1280, 9/80, 52, 96]
+              - [26639/1920, 9/80, 57, 97]
+              - [53761/3840, 9/80, 50, 100]
+              - [113/8, 9/80, 52, 94]
+              - [27359/1920, 9/80, 54, 95]
+              - [18399/1280, 9/80, 57, 96]
+              - [27841/1920, 9/80, 59, 100]
+              - [117/8, 9/80, 62, 94]
+              - [18879/1280, 9/80, 59, 97]
+              - [119/8, 9/80, 57, 89]
+              - [57601/3840, 9/80, 55, 97]
+              - [29041/1920, 9/80, 54, 96]
+              - [61/4, 9/80, 52, 93]
+              - [59039/3840, 9/80, 50, 87]
+              - [19839/1280, 9/80, 47, 99]
+              - [19999/1280, 9/80, 50, 95]
+              - [30239/1920, 9/80, 55, 89]
+              - [30481/1920, 9/80, 59, 91]
+              - [20479/1280, 9/80, 57, 99]
+              - [129/8, 9/80, 55, 92]
+              - [62399/3840, 9/80, 54, 95]
+              - [131/8, 9/80, 52, 88]
+              - [33/2, 9/80, 49, 100]
+              - [63841/3840, 9/80, 52, 88]
+              - [67/4, 9/80, 45, 89]
+              - [21601/1280, 9/80, 49, 88]
+              - [17/1, 9/80, 50, 97]
+              - [32879/1920, 9/80, 54, 88]
+              - [33119/1920, 9/80, 54, 89]
+              - [66719/3840, 9/80, 57, 95]
+              - [67201/3840, 9/80, 50, 95]
+              - [141/8, 9/80, 54, 95]
+              - [34081/1920, 9/80, 57, 96]
+              - [34319/1920, 9/80, 50, 97]
+              - [23041/1280, 9/40, 59, 101]
+              - [70079/3840, 9/80, 62, 100]
+              - [35279/1920, 9/80, 59, 91]
+              - [23681/1280, 9/80, 55, 101]
+              - [71519/3840, 9/80, 57, 101]
+              - [72001/3840, 9/80, 59, 99]
+              - [36239/1920, 9/80, 62, 101]
+              - [72959/3840, 9/40, 66, 108]
+              - [36961/1920, 9/80, 64, 98]
+              - [37201/1920, 9/80, 62, 101]
+              - [37441/1920, 9/80, 57, 109]
+              - [37679/1920, 9/80, 59, 98]
+              - [79/4, 9/80, 57, 96]
+              - [76321/3840, 9/80, 54, 99]
+              - [25599/1280, 9/80, 59, 109]
+              - [77281/3840, 9/80, 61, 98]
+              - [77761/3840, 9/80, 62, 99]
+              - [78239/3840, 9/80, 66, 99]
+              - [78721/3840, 9/40, 71, 105]
+              - [39841/1920, 9/80, 66, 91]
+              - [167/8, 9/80, 62, 99]
+              - [40319/1920, 9/80, 64, 101]
+              - [40559/1920, 9/80, 66, 94]
+              - [81601/3840, 9/80, 64, 99]
+              - [27361/1280, 9/80, 61, 94]
+              - [41281/1920, 9/40, 57, 102]
+              - [83519/3840, 9/40, 61, 91]
+              - [22/1, 9/80, 59, 108]
+              - [84959/3840, 9/80, 62, 96]
+              - [85441/3840, 9/80, 67, 96]
+              - [85919/3840, 9/80, 62, 91]
+              - [28799/1280, 9/80, 59, 102]
+              - [43441/1920, 9/80, 55, 92]
+              - [87361/3840, 9/80, 57, 97]
+              - [43921/1920, 9/80, 59, 101]
+              - [29441/1280, 9/80, 57, 102]
+              - [29601/1280, 9/80, 54, 97]
+              - [93/4, 9/80, 50, 91]
+              - [29919/1280, 9/80, 54, 98]
+              - [90239/3840, 9/80, 57, 101]
+              - [189/8, 9/80, 62, 93]
+              - [91201/3840, 9/80, 66, 100]
+              - [45839/1920, 9/80, 62, 101]
+              - [46081/1920, 9/80, 64, 101]
+              - [92639/3840, 9/80, 62, 96]
+              - [46561/1920, 9/80, 61, 91]
+              - [93601/3840, 9/80, 59, 91]
+              - [47039/1920, 9/80, 57, 103]
+              - [31521/1280, 9/80, 61, 94]
+              - [95039/3840, 9/80, 64, 93]
+              - [47759/1920, 9/80, 61, 97]
+              - [96001/3840, 9/40, 62, 99]
+              - [96961/3840, 9/80, 57, 94]
+              - [48719/1920, 9/80, 54, 100]
+              - [51/2, 9/20, 50, 100]
+              - [26/1, 9/40, 59, 103]
+              - [105/4, 9/80, 62, 101]
+              - [50641/1920, 9/80, 59, 94]
+              - [50881/1920, 9/80, 55, 110]
+              - [51121/1920, 9/80, 57, 103]
+              - [102721/3840, 9/80, 59, 98]
+              - [34401/1280, 9/80, 62, 96]
+              - [34559/1280, 9/40, 66, 104]
+              - [109/4, 9/80, 64, 93]
+              - [35039/1280, 9/80, 62, 95]
+              - [105599/3840, 9/80, 57, 102]
+              - [53041/1920, 9/80, 59, 101]
+              - [111/4, 9/80, 57, 94]
+              - [53519/1920, 9/80, 54, 94]
+              - [53761/1920, 9/80, 59, 102]
+              - [54001/1920, 9/80, 61, 101]
+              - [113/4, 9/80, 62, 101]
+              - [227/8, 9/80, 66, 98]
+              - [109439/3840, 9/40, 71, 110]
+              - [110401/3840, 9/80, 66, 94]
+              - [55441/1920, 9/80, 62, 101]
+              - [29/1, 9/80, 64, 101]
+              - [55921/1920, 9/80, 66, 96]
+              - [37439/1280, 9/80, 64, 94]
+              - [56401/1920, 9/80, 61, 96]
+              - [113279/3840, 9/40, 57, 111]
+              - [114241/3840, 9/40, 61, 93]
+              - [30/1, 9/80, 59, 104]
+              - [115681/3840, 9/80, 62, 95]
+              - [58081/1920, 9/80, 67, 102]
+              - [58319/1920, 9/80, 62, 96]
+              - [117119/3840, 9/80, 59, 101]
+              - [58799/1920, 9/80, 55, 93]
+              - [118081/3840, 9/80, 57, 99]
+              - [118561/3840, 9/80, 59, 99]
+              - [59521/1920, 9/80, 57, 101]
+              - [119521/3840, 9/80, 54, 102]
+              - [59999/1920, 9/80, 50, 101]
+              - [251/8, 9/80, 54, 93]
+              - [60481/1920, 9/80, 57, 104]
+              - [60721/1920, 9/80, 62, 102]
+              - [121919/3840, 9/80, 66, 99]
+              - [61201/1920, 9/80, 62, 102]
+              - [61441/1920, 9/80, 64, 111]
+              - [41121/1280, 9/80, 62, 102]
+              - [123841/3840, 9/80, 61, 96]
+              - [41439/1280, 9/80, 59, 94]
+              - [62401/1920, 9/80, 57, 104]
+              - [125279/3840, 9/80, 61, 101]
+              - [62879/1920, 9/80, 64, 98]
+              - [263/8, 9/80, 61, 93]
+              - [63361/1920, 9/40, 62, 110]
+              - [63841/1920, 9/80, 57, 95]
+              - [128159/3840, 9/80, 54, 93]
+              - [67/2, 9/20, 50, 107]
+              - [95999/1920, 9/80, 50, 109]
+              - [192479/3840, 9/80, 52, 99]
+              - [192961/3840, 9/80, 54, 99]
+              - [193441/3840, 9/80, 57, 98]
+              - [101/2, 9/80, 59, 109]
+              - [97199/1920, 9/80, 57, 101]
+              - [97441/1920, 9/80, 54, 96]
+              - [97679/1920, 9/80, 52, 100]
+              - [51/1, 9/80, 50, 107]
+              - [196321/3840, 9/80, 47, 95]
+              - [98401/1920, 9/80, 43, 101]
+              - [98639/1920, 9/80, 47, 98]
+              - [98881/1920, 9/80, 50, 104]
+              - [198241/3840, 9/80, 55, 99]
+              - [207/4, 9/80, 59, 95]
+              - [66401/1280, 9/80, 55, 93]
+              - [199679/3840, 9/40, 57, 110]
+              - [200641/3840, 9/80, 54, 97]
+              - [201119/3840, 9/80, 57, 94]
+              - [100799/1920, 9/40, 62, 101]
+              - [202559/3840, 9/80, 57, 98]
+              - [67679/1280, 9/80, 54, 94]
+              - [203519/3840, 9/80, 52, 108]
+              - [68001/1280, 9/80, 54, 93]
+              - [204479/3840, 9/80, 52, 100]
+              - [102479/1920, 9/80, 49, 103]
+              - [205439/3840, 9/40, 45, 108]
+              - [103201/1920, 9/40, 52, 98]
+              - [207359/3840, 9/80, 50, 106]
+              - [207839/3840, 9/80, 52, 101]
+              - [208319/3840, 9/80, 54, 93]
+              - [208799/3840, 9/80, 57, 103]
+              - [109/2, 9/80, 59, 104]
+              - [69919/1280, 9/80, 62, 99]
+              - [210239/3840, 9/80, 59, 101]
+              - [210719/3840, 9/80, 57, 99]
+              - [55/1, 9/80, 55, 103]
+              - [105841/1920, 9/80, 54, 99]
+              - [70719/1280, 9/80, 52, 94]
+              - [212639/3840, 9/80, 50, 94]
+              - [213119/3840, 9/80, 47, 108]
+              - [106801/1920, 9/80, 50, 93]
+              - [107041/1920, 9/80, 55, 102]
+              - [214559/3840, 9/80, 59, 99]
+              - [215039/3840, 9/80, 57, 111]
+              - [215521/3840, 9/80, 55, 99]
+              - [72001/1280, 9/80, 54, 101]
+              - [72161/1280, 9/80, 52, 101]
+              - [216961/3840, 9/80, 49, 108]
+              - [453/8, 9/80, 52, 99]
+              - [108961/1920, 9/80, 45, 94]
+              - [109201/1920, 9/80, 49, 97]
+              - [109441/1920, 9/40, 50, 105]
+              - [219839/3840, 9/80, 54, 93]
+              - [220321/3840, 9/80, 57, 103]
+              - [220799/3840, 9/20, 50, 102]
+              - [110401/1920, 9/80, 45, 93]
+              - [461/8, 9/80, 47, 87]
+              - [221761/3840, 9/80, 49, 93]
+              - [222239/3840, 9/80, 45, 97]
+  - id: rhythm_part
+    instrument: rhythm
+    voices:
+      - id: rhythm_part_main
+        clips:
+          - id: rhythm_part_all
+            at: {bar: 1, beat: 1}
+            events:
+              - [0/1, 9/40, 38, 85]
+              - [321/1280, 1/10, [50, 54, 57, 62], 76]
+              - [1/2, 9/40, 45, 78]
+              - [2879/3840, 1/10, [50, 54, 57, 62], 72]
+              - [1921/1920, 9/40, 38, 86]
+              - [2401/1920, 1/10, [50, 54, 57, 62], 71]
+              - [3/2, 9/40, 45, 83]
+              - [7/4, 1/10, [50, 54, 57, 62], 70]
+              - [1919/960, 9/40, 38, 81]
+              - [8641/3840, 1/10, [50, 54, 57, 62], 80]
+              - [9599/3840, 9/40, 45, 82]
+              - [2641/960, 1/10, [50, 54, 57, 62], 76]
+              - [3841/1280, 9/40, 43, 84]
+              - [6241/1920, 1/10, [50, 55, 59, 62], 76]
+              - [4481/1280, 9/40, 38, 83]
+              - [7199/1920, 1/10, [50, 55, 59, 62], 70]
+              - [4/1, 9/40, 38, 80]
+              - [8159/1920, 1/10, [50, 54, 57, 62], 72]
+              - [5761/1280, 9/40, 45, 79]
+              - [18239/3840, 1/10, [50, 54, 57, 62], 73]
+              - [9599/1920, 9/40, 45, 88]
+              - [10081/1920, 1/10, [52, 57, 61], 76]
+              - [10561/1920, 9/40, 40, 81]
+              - [11041/1920, 1/10, [52, 57, 61], 79]
+              - [23039/3840, 9/40, 38, 81]
+              - [25/4, 1/10, [50, 54, 57, 62], 77]
+              - [8321/1280, 9/40, 45, 80]
+              - [8641/1280, 1/10, [50, 54, 57, 62], 74]
+              - [26879/3840, 9/40, 43, 84]
+              - [6959/960, 1/10, [50, 55, 59, 62], 79]
+              - [14401/1920, 9/40, 38, 79]
+              - [29761/3840, 1/10, [50, 55, 59, 62], 78]
+              - [15359/1920, 9/40, 45, 82]
+              - [31681/3840, 1/10, [52, 57, 61], 72]
+              - [17/2, 9/40, 40, 82]
+              - [33599/3840, 1/10, [52, 57, 61], 71]
+              - [34559/3840, 9/40, 38, 83]
+              - [35521/3840, 1/10, [50, 54, 57, 62], 74]
+              - [18241/1920, 9/40, 47, 85]
+              - [12479/1280, 9/40, 49, 86]
+              - [9599/960, 9/40, 38, 79]
+              - [13119/1280, 1/10, [50, 54, 57, 62], 72]
+              - [40321/3840, 9/40, 45, 77]
+              - [20639/1920, 1/10, [50, 54, 57, 62], 73]
+              - [42239/3840, 9/40, 43, 83]
+              - [10799/960, 1/10, [50, 55, 59, 62], 78]
+              - [22081/1920, 9/40, 38, 83]
+              - [22561/1920, 1/10, [50, 55, 59, 62], 71]
+              - [46081/3840, 9/40, 38, 87]
+              - [23521/1920, 1/10, [50, 54, 57, 62], 81]
+              - [15999/1280, 9/40, 45, 83]
+              - [24481/1920, 1/10, [50, 54, 57, 62], 78]
+              - [49921/3840, 9/40, 45, 84]
+              - [25439/1920, 1/10, [52, 57, 61], 73]
+              - [25921/1920, 9/40, 40, 80]
+              - [17601/1280, 1/10, [52, 57, 61], 75]
+              - [17921/1280, 9/40, 38, 80]
+              - [54721/3840, 1/10, [50, 54, 57, 62], 76]
+              - [18561/1280, 9/40, 45, 79]
+              - [56641/3840, 1/10, [50, 54, 57, 62], 77]
+              - [19199/1280, 9/40, 43, 84]
+              - [19519/1280, 1/10, [50, 55, 59, 62], 80]
+              - [14881/960, 9/40, 38, 75]
+              - [60481/3840, 1/10, [50, 55, 59, 62], 76]
+              - [30719/1920, 9/40, 45, 85]
+              - [20799/1280, 1/10, [52, 57, 61], 81]
+              - [63361/3840, 9/40, 40, 82]
+              - [21439/1280, 1/10, [52, 57, 61], 75]
+              - [32639/1920, 9/40, 38, 82]
+              - [16559/960, 1/10, [50, 54, 57, 62], 80]
+              - [67201/3840, 9/40, 40, 87]
+              - [22721/1280, 9/40, 42, 91]
+              - [69119/3840, 9/40, 43, 87]
+              - [73/4, 1/10, [50, 55, 59, 62], 78]
+              - [35521/1920, 9/40, 38, 76]
+              - [35999/1920, 1/10, [50, 55, 59, 62], 77]
+              - [19/1, 9/40, 38, 89]
+              - [73921/3840, 1/10, [50, 54, 57, 62], 80]
+              - [24959/1280, 9/40, 45, 81]
+              - [79/4, 1/10, [50, 54, 57, 62], 79]
+              - [19201/960, 9/40, 47, 88]
+              - [25921/1280, 1/10, [50, 54, 59, 62], 75]
+              - [39361/1920, 9/40, 42, 85]
+              - [19921/960, 1/10, [50, 54, 59, 62], 70]
+              - [80641/3840, 9/40, 45, 79]
+              - [40801/1920, 1/10, [52, 57, 61], 78]
+              - [27519/1280, 9/40, 40, 83]
+              - [87/4, 1/10, [52, 57, 61], 78]
+              - [84481/3840, 9/40, 43, 83]
+              - [28479/1280, 1/10, [50, 55, 59, 62], 79]
+              - [86399/3840, 9/40, 38, 81]
+              - [87359/3840, 1/10, [50, 55, 59, 62], 75]
+              - [29439/1280, 9/40, 38, 80]
+              - [89281/3840, 1/10, [50, 54, 57, 62], 77]
+              - [90239/3840, 9/40, 45, 78]
+              - [91201/3840, 1/10, [50, 54, 57, 62], 79]
+              - [30719/1280, 9/40, 45, 89]
+              - [31041/1280, 1/10, [52, 57, 61], 71]
+              - [49/2, 9/40, 40, 76]
+              - [99/4, 1/10, [52, 57, 61], 72]
+              - [25/1, 9/40, 38, 84]
+              - [32321/1280, 1/10, [50, 54, 57, 62], 75]
+              - [24481/960, 9/40, 40, 83]
+              - [49441/1920, 9/40, 42, 83]
+              - [26/1, 9/40, 43, 85]
+              - [105/4, 1/10, [50, 55, 59, 62], 76]
+              - [101759/3840, 9/40, 38, 83]
+              - [25681/960, 1/10, [50, 55, 59, 62], 74]
+              - [25921/960, 9/40, 38, 89]
+              - [52321/1920, 1/10, [50, 54, 57, 62], 73]
+              - [52801/1920, 9/40, 45, 75]
+              - [106559/3840, 1/10, [50, 54, 57, 62], 72]
+              - [53761/1920, 9/40, 47, 86]
+              - [36161/1280, 1/10, [50, 54, 59, 62], 80]
+              - [36479/1280, 9/40, 42, 83]
+              - [55201/1920, 1/10, [50, 54, 59, 62], 78]
+              - [55679/1920, 9/40, 45, 82]
+              - [56159/1920, 1/10, [52, 57, 61], 81]
+              - [56639/1920, 9/40, 40, 75]
+              - [114241/3840, 1/10, [52, 57, 61], 76]
+              - [38401/1280, 9/40, 43, 81]
+              - [116161/3840, 1/10, [50, 55, 59, 62], 71]
+              - [61/2, 9/40, 38, 77]
+              - [123/4, 1/10, [50, 55, 59, 62], 70]
+              - [31/1, 9/40, 38, 81]
+              - [60001/1920, 1/10, [50, 54, 57, 62], 81]
+              - [60479/1920, 9/40, 45, 78]
+              - [121919/3840, 1/10, [50, 54, 57, 62], 71]
+              - [122881/3840, 9/40, 45, 82]
+              - [61919/1920, 1/10, [52, 57, 61], 75]
+              - [41599/1280, 9/40, 40, 80]
+              - [125761/3840, 1/10, [52, 57, 61], 79]
+              - [63359/1920, 9/40, 38, 80]
+              - [31921/960, 1/10, [50, 54, 57, 62], 75]
+              - [128639/3840, 9/40, 47, 84]
+              - [43199/1280, 9/40, 49, 89]
+              - [65281/1920, 9/40, 38, 83]
+              - [131519/3840, 1/10, [50, 54, 57, 62], 72]
+              - [132479/3840, 9/40, 45, 81]
+              - [33361/960, 1/10, [50, 54, 57, 62], 79]
+              - [134399/3840, 9/40, 43, 87]
+              - [33839/960, 1/10, [50, 55, 59, 62], 78]
+              - [45441/1280, 9/40, 38, 84]
+              - [45761/1280, 1/10, [50, 55, 59, 62], 77]
+              - [69121/1920, 9/40, 38, 79]
+              - [69601/1920, 1/10, [50, 54, 57, 62], 79]
+              - [46719/1280, 9/40, 45, 79]
+              - [70559/1920, 1/10, [50, 54, 57, 62], 71]
+              - [35521/960, 9/40, 45, 82]
+              - [143041/3840, 1/10, [52, 57, 61], 78]
+              - [143999/3840, 9/40, 40, 83]
+              - [72479/1920, 1/10, [52, 57, 61], 73]
+              - [145921/3840, 9/40, 38, 85]
+              - [36721/960, 1/10, [50, 54, 57, 62], 71]
+              - [73921/1920, 9/40, 45, 84]
+              - [155/4, 1/10, [50, 54, 57, 62], 74]
+              - [39/1, 9/40, 43, 80]
+              - [150721/3840, 1/10, [50, 55, 59, 62], 71]
+              - [151681/3840, 9/40, 38, 77]
+              - [76321/1920, 1/10, [50, 55, 59, 62], 77]
+              - [76799/1920, 9/40, 45, 86]
+              - [77279/1920, 1/10, [52, 57, 61], 80]
+              - [51839/1280, 9/40, 40, 85]
+              - [52161/1280, 1/10, [52, 57, 61], 70]
+              - [52481/1280, 9/40, 38, 80]
+              - [158401/3840, 1/10, [50, 54, 57, 62], 77]
+              - [39841/960, 9/40, 40, 79]
+              - [160321/3840, 9/40, 42, 82]
+              - [80641/1920, 9/40, 43, 83]
+              - [169/4, 1/10, [50, 55, 59, 62], 77]
+              - [81599/1920, 9/40, 38, 84]
+              - [41041/960, 1/10, [50, 55, 59, 62], 72]
+              - [55039/1280, 9/40, 38, 86]
+              - [83039/1920, 1/10, [50, 54, 57, 62], 79]
+              - [167041/3840, 9/40, 45, 82]
+              - [175/4, 1/10, [50, 54, 57, 62], 73]
+              - [168959/3840, 9/40, 47, 80]
+              - [169921/3840, 1/10, [50, 54, 59, 62], 79]
+              - [42721/960, 9/40, 42, 82]
+              - [171839/3840, 1/10, [50, 54, 59, 62], 76]
+              - [172799/3840, 9/40, 45, 80]
+              - [57919/1280, 1/10, [52, 57, 61], 71]
+              - [87361/1920, 9/40, 40, 83]
+              - [87841/1920, 1/10, [52, 57, 61], 72]
+              - [176639/3840, 9/40, 43, 81]
+              - [177601/3840, 1/10, [50, 55, 59, 62], 80]
+              - [59521/1280, 9/40, 38, 77]
+              - [44881/960, 1/10, [50, 55, 59, 62], 79]
+              - [90239/1920, 9/40, 38, 83]
+              - [189/4, 1/10, [50, 54, 57, 62], 76]
+              - [95/2, 9/40, 45, 77]
+              - [61119/1280, 1/10, [50, 54, 57, 62], 75]
+              - [61439/1280, 9/40, 45, 87]
+              - [185281/3840, 1/10, [52, 57, 61], 81]
+              - [186241/3840, 9/40, 40, 78]
+              - [62401/1280, 1/10, [52, 57, 61], 71]
+              - [188161/3840, 9/40, 38, 86]
+              - [63041/1280, 1/10, [50, 54, 57, 62], 71]
+              - [63359/1280, 9/40, 47, 81]
+              - [95521/1920, 9/40, 49, 83]
+              - [96001/1920, 9/40, 38, 89]
+              - [96479/1920, 1/10, [50, 54, 57, 62], 77]
+              - [101/2, 9/40, 45, 76]
+              - [97439/1920, 1/10, [50, 54, 57, 62], 76]
+              - [195841/3840, 9/40, 43, 85]
+              - [205/4, 1/10, [50, 55, 59, 62], 80]
+              - [197761/3840, 9/40, 38, 78]
+              - [66241/1280, 1/10, [50, 55, 59, 62], 73]
+              - [99839/1920, 9/40, 38, 88]
+              - [100319/1920, 1/10, [50, 54, 57, 62], 78]
+              - [67201/1280, 9/40, 45, 76]
+              - [101281/1920, 1/10, [50, 54, 57, 62], 75]
+              - [50881/960, 9/40, 45, 79]
+              - [204481/3840, 1/10, [52, 57, 61], 75]
+              - [107/2, 9/40, 40, 82]
+              - [51601/960, 1/10, [52, 57, 61], 74]
+              - [103681/1920, 9/40, 38, 83]
+              - [104159/1920, 1/10, [50, 54, 57, 62], 79]
+              - [69761/1280, 9/40, 45, 78]
+              - [70079/1280, 1/10, [50, 54, 57, 62], 72]
+              - [55/1, 9/40, 43, 80]
+              - [70721/1280, 1/10, [50, 55, 59, 62], 74]
+              - [106559/1920, 9/40, 38, 75]
+              - [223/4, 1/10, [50, 55, 59, 62], 76]
+              - [71681/1280, 9/40, 45, 86]
+              - [72001/1280, 1/10, [52, 57, 61], 77]
+              - [216961/3840, 9/40, 40, 78]
+              - [72639/1280, 1/10, [52, 57, 61], 69]
+              - [54721/960, 9/40, 38, 89]
+              - [219841/3840, 1/10, [50, 54, 57, 62], 74]
+              - [73601/1280, 9/40, 45, 81]
+              - [110879/1920, 1/10, [50, 54, 57, 62], 78]
+  - id: banjo_part
+    instrument: banjo
+    voices:
+      - id: banjo_part_main
+        clips:
+          - id: banjo_part_all
+            at: {bar: 1, beat: 1}
+            events:
+              - [38401/3840, 3/16, 57, 58]
+              - [81/8, 3/16, 66, 57]
+              - [41/4, 3/16, 69, 49]
+              - [39839/3840, 3/16, 57, 58]
+              - [20159/1920, 3/16, 66, 57]
+              - [40799/3840, 3/16, 69, 49]
+              - [41279/3840, 3/16, 57, 66]
+              - [20879/1920, 3/16, 69, 53]
+              - [42239/3840, 3/16, 55, 59]
+              - [42719/3840, 3/16, 62, 57]
+              - [43201/3840, 3/16, 71, 56]
+              - [91/8, 3/16, 55, 61]
+              - [22079/1920, 3/16, 62, 56]
+              - [44639/3840, 3/16, 71, 51]
+              - [45121/3840, 3/16, 55, 65]
+              - [22799/1920, 3/16, 71, 49]
+              - [23041/1920, 3/16, 57, 62]
+              - [46559/3840, 3/16, 66, 59]
+              - [47041/3840, 3/16, 69, 51]
+              - [99/8, 3/16, 57, 66]
+              - [47999/3840, 3/16, 66, 49]
+              - [101/8, 3/16, 69, 59]
+              - [48959/3840, 3/16, 57, 64]
+              - [49441/3840, 3/16, 69, 58]
+              - [13/1, 3/16, 57, 62]
+              - [25199/1920, 3/16, 64, 53]
+              - [25439/1920, 3/16, 69, 59]
+              - [107/8, 3/16, 57, 57]
+              - [51841/3840, 3/16, 64, 59]
+              - [52321/3840, 3/16, 69, 50]
+              - [52801/3840, 3/16, 57, 62]
+              - [26639/1920, 3/16, 69, 54]
+              - [14/1, 3/16, 57, 57]
+              - [54239/3840, 3/16, 66, 50]
+              - [27359/1920, 3/16, 69, 50]
+              - [55199/3840, 3/16, 57, 66]
+              - [55679/3840, 3/16, 66, 58]
+              - [56161/3840, 3/16, 69, 57]
+              - [28319/1920, 3/16, 57, 66]
+              - [28559/1920, 3/16, 69, 59]
+              - [57599/3840, 3/16, 55, 65]
+              - [58079/3840, 3/16, 62, 49]
+              - [58559/3840, 3/16, 71, 57]
+              - [123/8, 3/16, 55, 57]
+              - [59521/3840, 3/16, 62, 58]
+              - [125/8, 3/16, 71, 52]
+              - [30241/1920, 3/16, 55, 63]
+              - [30481/1920, 3/16, 71, 49]
+              - [61441/3840, 3/16, 57, 58]
+              - [129/8, 3/16, 64, 49]
+              - [65/4, 3/16, 69, 49]
+              - [62879/3840, 3/16, 57, 65]
+              - [63361/3840, 3/16, 64, 54]
+              - [133/8, 3/16, 69, 54]
+              - [64321/3840, 3/16, 57, 57]
+              - [32401/1920, 3/16, 69, 58]
+              - [17/1, 3/16, 57, 65]
+              - [137/8, 3/16, 66, 55]
+              - [33119/1920, 3/16, 69, 49]
+              - [33359/1920, 3/16, 57, 65]
+              - [67199/3840, 3/16, 66, 57]
+              - [67679/3840, 3/16, 69, 52]
+              - [71/4, 3/16, 57, 65]
+              - [34319/1920, 3/16, 69, 57]
+              - [34559/1920, 3/16, 55, 63]
+              - [145/8, 3/16, 62, 52]
+              - [73/4, 3/16, 71, 57]
+              - [147/8, 3/16, 55, 59]
+              - [71041/3840, 3/16, 62, 49]
+              - [149/8, 3/16, 71, 54]
+              - [71999/3840, 3/16, 55, 59]
+              - [151/8, 3/16, 71, 57]
+              - [36479/1920, 3/16, 57, 66]
+              - [73441/3840, 3/16, 66, 58]
+              - [73919/3840, 3/16, 69, 51]
+              - [37201/1920, 3/16, 57, 62]
+              - [74881/3840, 3/16, 66, 49]
+              - [37681/1920, 3/16, 69, 50]
+              - [75841/3840, 3/16, 57, 58]
+              - [76321/3840, 3/16, 69, 59]
+              - [20/1, 3/16, 59, 61]
+              - [161/8, 3/16, 66, 58]
+              - [38881/1920, 3/16, 71, 58]
+              - [78241/3840, 3/16, 59, 64]
+              - [41/2, 3/16, 66, 52]
+              - [79199/3840, 3/16, 71, 58]
+              - [39839/1920, 3/16, 59, 57]
+              - [40081/1920, 3/16, 71, 54]
+              - [80641/3840, 3/16, 57, 57]
+              - [81119/3840, 3/16, 64, 50]
+              - [81601/3840, 3/16, 69, 54]
+              - [82079/3840, 3/16, 57, 64]
+              - [82559/3840, 3/16, 64, 57]
+              - [83039/3840, 3/16, 69, 59]
+              - [87/4, 3/16, 57, 66]
+              - [175/8, 3/16, 69, 55]
+              - [84481/3840, 3/16, 55, 62]
+              - [84959/3840, 3/16, 62, 52]
+              - [85439/3840, 3/16, 71, 56]
+              - [42959/1920, 3/16, 55, 64]
+              - [86399/3840, 3/16, 62, 57]
+              - [86879/3840, 3/16, 71, 51]
+              - [91/4, 3/16, 55, 57]
+              - [43921/1920, 3/16, 71, 55]
+              - [88319/3840, 3/16, 57, 57]
+              - [88799/3840, 3/16, 66, 55]
+              - [93/4, 3/16, 69, 55]
+              - [89759/3840, 3/16, 57, 57]
+              - [47/2, 3/16, 66, 50]
+              - [45361/1920, 3/16, 69, 51]
+              - [45599/1920, 3/16, 57, 58]
+              - [91679/3840, 3/16, 69, 56]
+              - [92159/3840, 3/16, 57, 57]
+              - [92641/3840, 3/16, 64, 50]
+              - [46561/1920, 3/16, 69, 55]
+              - [46799/1920, 3/16, 57, 57]
+              - [94079/3840, 3/16, 64, 53]
+              - [94561/3840, 3/16, 69, 59]
+              - [47519/1920, 3/16, 57, 63]
+              - [199/8, 3/16, 69, 57]
+              - [95999/3840, 3/16, 57, 66]
+              - [48241/1920, 3/16, 66, 58]
+              - [96961/3840, 3/16, 69, 59]
+              - [97439/3840, 3/16, 57, 57]
+              - [51/2, 3/16, 66, 49]
+              - [205/8, 3/16, 69, 58]
+              - [103/4, 3/16, 57, 59]
+              - [99359/3840, 3/16, 69, 55]
+              - [99839/3840, 3/16, 55, 61]
+              - [50159/1920, 3/16, 62, 53]
+              - [100801/3840, 3/16, 71, 51]
+              - [101279/3840, 3/16, 55, 57]
+              - [53/2, 3/16, 62, 55]
+              - [102241/3840, 3/16, 71, 56]
+              - [102721/3840, 3/16, 55, 57]
+              - [103199/3840, 3/16, 71, 54]
+              - [103681/3840, 3/16, 57, 59]
+              - [104161/3840, 3/16, 66, 50]
+              - [109/4, 3/16, 69, 56]
+              - [219/8, 3/16, 57, 60]
+              - [52801/1920, 3/16, 66, 57]
+              - [53041/1920, 3/16, 69, 51]
+              - [106561/3840, 3/16, 57, 62]
+              - [107039/3840, 3/16, 69, 54]
+              - [107521/3840, 3/16, 59, 58]
+              - [53999/1920, 3/16, 66, 51]
+              - [108479/3840, 3/16, 71, 56]
+              - [108961/3840, 3/16, 59, 58]
+              - [54719/1920, 3/16, 66, 54]
+              - [229/8, 3/16, 71, 59]
+              - [110399/3840, 3/16, 59, 66]
+              - [110881/3840, 3/16, 71, 51]
+              - [29/1, 3/16, 57, 59]
+              - [111841/3840, 3/16, 64, 51]
+              - [112319/3840, 3/16, 69, 58]
+              - [112799/3840, 3/16, 57, 64]
+              - [113281/3840, 3/16, 64, 49]
+              - [113759/3840, 3/16, 69, 53]
+              - [119/4, 3/16, 57, 57]
+              - [114721/3840, 3/16, 69, 52]
+              - [115199/3840, 3/16, 55, 58]
+              - [241/8, 3/16, 62, 57]
+              - [116159/3840, 3/16, 71, 53]
+              - [116641/3840, 3/16, 55, 59]
+              - [58561/1920, 3/16, 62, 58]
+              - [58801/1920, 3/16, 71, 57]
+              - [59041/1920, 3/16, 55, 64]
+              - [118559/3840, 3/16, 71, 52]
+              - [59519/1920, 3/16, 57, 60]
+              - [119519/3840, 3/16, 66, 52]
+              - [125/4, 3/16, 69, 58]
+              - [60241/1920, 3/16, 57, 58]
+              - [120959/3840, 3/16, 66, 53]
+              - [253/8, 3/16, 69, 58]
+              - [127/4, 3/16, 57, 63]
+              - [61199/1920, 3/16, 69, 51]
+              - [122881/3840, 3/16, 57, 65]
+              - [123359/3840, 3/16, 64, 50]
+              - [61921/1920, 3/16, 69, 59]
+              - [124321/3840, 3/16, 57, 66]
+              - [124801/3840, 3/16, 64, 58]
+              - [261/8, 3/16, 69, 58]
+              - [62881/1920, 3/16, 57, 64]
+              - [63119/1920, 3/16, 69, 50]
+              - [126719/3840, 3/16, 57, 62]
+              - [265/8, 3/16, 66, 50]
+              - [127681/3840, 3/16, 69, 51]
+              - [128159/3840, 3/16, 57, 67]
+              - [67/2, 3/16, 66, 53]
+              - [129121/3840, 3/16, 69, 56]
+              - [64799/1920, 3/16, 57, 59]
+              - [130079/3840, 3/16, 69, 49]
+              - [130561/3840, 3/16, 62, 91]
+              - [273/8, 3/16, 66, 77]
+              - [137/4, 3/16, 69, 71]
+              - [131999/3840, 3/16, 69, 99]
+              - [66241/1920, 3/16, 66, 69]
+              - [66479/1920, 3/16, 66, 76]
+              - [133439/3840, 3/16, 66, 98]
+              - [279/8, 3/16, 69, 76]
+              - [67201/1920, 3/16, 62, 93]
+              - [134879/3840, 3/16, 67, 75]
+              - [141/4, 3/16, 71, 79]
+              - [67921/1920, 3/16, 59, 91]
+              - [136319/3840, 3/16, 67, 69]
+              - [136799/3840, 3/16, 71, 78]
+              - [137279/3840, 3/16, 71, 99]
+              - [68879/1920, 3/16, 71, 75]
+              - [69119/1920, 3/16, 69, 93]
+              - [138719/3840, 3/16, 62, 76]
+              - [139201/3840, 3/16, 69, 77]
+              - [291/8, 3/16, 69, 100]
+              - [70079/1920, 3/16, 66, 75]
+              - [70321/1920, 3/16, 69, 79]
+              - [141121/3840, 3/16, 69, 98]
+              - [295/8, 3/16, 69, 73]
+              - [71039/1920, 3/16, 64, 101]
+              - [297/8, 3/16, 64, 76]
+              - [149/4, 3/16, 69, 74]
+              - [143521/3840, 3/16, 61, 93]
+              - [75/2, 3/16, 64, 71]
+              - [144481/3840, 3/16, 69, 70]
+              - [144961/3840, 3/16, 64, 101]
+              - [145441/3840, 3/16, 69, 73]
+              - [145919/3840, 3/16, 62, 99]
+              - [305/8, 3/16, 66, 74]
+              - [153/4, 3/16, 69, 73]
+              - [73679/1920, 3/16, 69, 94]
+              - [147841/3840, 3/16, 66, 74]
+              - [148321/3840, 3/16, 69, 77]
+              - [148801/3840, 3/16, 71, 101]
+              - [149279/3840, 3/16, 66, 72]
+              - [74881/1920, 3/16, 67, 101]
+              - [75121/1920, 3/16, 62, 75]
+              - [150719/3840, 3/16, 71, 76]
+              - [151199/3840, 3/16, 62, 100]
+              - [79/2, 3/16, 67, 73]
+              - [152161/3840, 3/16, 71, 74]
+              - [159/4, 3/16, 67, 97]
+              - [153121/3840, 3/16, 67, 69]
+              - [153599/3840, 3/16, 69, 95]
+              - [154079/3840, 3/16, 64, 73]
+              - [161/4, 3/16, 69, 75]
+              - [323/8, 3/16, 64, 92]
+              - [77761/1920, 3/16, 64, 74]
+              - [156001/3840, 3/16, 69, 70]
+              - [156481/3840, 3/16, 57, 95]
+              - [156961/3840, 3/16, 69, 75]
+              - [157439/3840, 3/16, 62, 100]
+              - [157919/3840, 3/16, 66, 70]
+              - [158399/3840, 3/16, 69, 70]
+              - [158881/3840, 3/16, 69, 100]
+              - [79679/1920, 3/16, 66, 76]
+              - [79919/1920, 3/16, 69, 74]
+              - [167/4, 3/16, 62, 99]
+              - [160801/3840, 3/16, 69, 72]
+              - [161279/3840, 3/16, 55, 65]
+              - [161761/3840, 3/16, 62, 57]
+              - [169/4, 3/16, 71, 57]
+              - [339/8, 3/16, 55, 61]
+              - [163199/3840, 3/16, 62, 58]
+              - [163679/3840, 3/16, 71, 59]
+              - [171/4, 3/16, 55, 58]
+              - [343/8, 3/16, 71, 56]
+              - [43/1, 3/16, 57, 59]
+              - [165601/3840, 3/16, 66, 59]
+              - [173/4, 3/16, 69, 58]
+              - [166561/3840, 3/16, 57, 67]
+              - [167041/3840, 3/16, 66, 50]
+              - [167521/3840, 3/16, 69, 49]
+              - [168001/3840, 3/16, 57, 66]
+              - [168479/3840, 3/16, 69, 56]
+              - [168959/3840, 3/16, 59, 57]
+              - [169441/3840, 3/16, 66, 54]
+              - [177/4, 3/16, 71, 53]
+              - [170401/3840, 3/16, 59, 59]
+              - [89/2, 3/16, 66, 59]
+              - [357/8, 3/16, 71, 56]
+              - [179/4, 3/16, 59, 65]
+              - [86159/1920, 3/16, 71, 51]
+              - [172801/3840, 3/16, 57, 58]
+              - [173279/3840, 3/16, 64, 52]
+              - [86879/1920, 3/16, 69, 54]
+              - [174239/3840, 3/16, 57, 63]
+              - [174719/3840, 3/16, 64, 52]
+              - [365/8, 3/16, 69, 57]
+              - [175679/3840, 3/16, 57, 64]
+              - [88081/1920, 3/16, 69, 53]
+              - [176641/3840, 3/16, 55, 60]
+              - [369/8, 3/16, 62, 50]
+              - [177601/3840, 3/16, 71, 53]
+              - [371/8, 3/16, 55, 65]
+              - [178559/3840, 3/16, 62, 52]
+              - [179041/3840, 3/16, 71, 55]
+              - [179521/3840, 3/16, 55, 57]
+              - [179999/3840, 3/16, 71, 49]
+              - [180481/3840, 3/16, 57, 61]
+              - [90481/1920, 3/16, 66, 52]
+              - [90721/1920, 3/16, 69, 54]
+              - [379/8, 3/16, 57, 61]
+              - [95/2, 3/16, 66, 58]
+              - [91441/1920, 3/16, 69, 54]
+              - [183359/3840, 3/16, 57, 67]
+              - [91921/1920, 3/16, 69, 49]
+              - [184321/3840, 3/16, 57, 59]
+              - [92399/1920, 3/16, 64, 59]
+              - [185281/3840, 3/16, 69, 52]
+              - [92879/1920, 3/16, 57, 62]
+              - [186241/3840, 3/16, 64, 55]
+              - [186721/3840, 3/16, 69, 57]
+              - [187199/3840, 3/16, 57, 67]
+              - [391/8, 3/16, 69, 51]
+              - [49/1, 3/16, 57, 58]
+              - [188641/3840, 3/16, 66, 49]
+              - [189119/3840, 3/16, 69, 49]
+              - [189601/3840, 3/16, 57, 65]
+              - [190081/3840, 3/16, 66, 58]
+              - [190559/3840, 3/16, 69, 54]
+              - [95519/1920, 3/16, 57, 57]
+              - [95761/1920, 3/16, 69, 59]
+              - [192001/3840, 3/16, 57, 63]
+              - [192481/3840, 3/16, 66, 49]
+              - [96479/1920, 3/16, 69, 54]
+              - [193439/3840, 3/16, 57, 61]
+              - [193921/3840, 3/16, 66, 50]
+              - [97201/1920, 3/16, 69, 51]
+              - [97439/1920, 3/16, 57, 64]
+              - [407/8, 3/16, 69, 57]
+              - [195841/3840, 3/16, 55, 60]
+              - [409/8, 3/16, 62, 51]
+              - [98399/1920, 3/16, 71, 53]
+              - [411/8, 3/16, 55, 61]
+              - [197761/3840, 3/16, 62, 56]
+              - [198241/3840, 3/16, 71, 59]
+              - [198721/3840, 3/16, 55, 67]
+              - [99601/1920, 3/16, 71, 50]
+              - [99841/1920, 3/16, 57, 60]
+              - [100081/1920, 3/16, 66, 51]
+              - [209/4, 3/16, 69, 56]
+              - [419/8, 3/16, 57, 66]
+              - [105/2, 3/16, 66, 57]
+              - [202081/3840, 3/16, 69, 59]
+              - [101281/1920, 3/16, 57, 61]
+              - [101521/1920, 3/16, 69, 50]
+              - [203519/3840, 3/16, 57, 57]
+              - [203999/3840, 3/16, 64, 57]
+              - [204481/3840, 3/16, 69, 57]
+              - [427/8, 3/16, 57, 57]
+              - [205441/3840, 3/16, 64, 59]
+              - [429/8, 3/16, 69, 56]
+              - [215/4, 3/16, 57, 63]
+              - [206879/3840, 3/16, 69, 59]
+              - [207361/3840, 3/16, 57, 63]
+              - [207841/3840, 3/16, 66, 50]
+              - [208319/3840, 3/16, 69, 55]
+              - [435/8, 3/16, 57, 60]
+              - [109/2, 3/16, 66, 55]
+              - [209761/3840, 3/16, 69, 56]
+              - [210239/3840, 3/16, 57, 57]
+              - [439/8, 3/16, 69, 56]
+              - [211199/3840, 3/16, 55, 58]
+              - [211679/3840, 3/16, 62, 58]
+              - [221/4, 3/16, 71, 54]
+              - [443/8, 3/16, 55, 62]
+              - [111/2, 3/16, 62, 56]
+              - [213601/3840, 3/16, 71, 50]
+              - [223/4, 3/16, 55, 60]
+              - [447/8, 3/16, 71, 54]
+              - [107519/1920, 3/16, 57, 60]
+              - [215519/3840, 3/16, 64, 59]
+              - [215999/3840, 3/16, 69, 57]
+              - [451/8, 3/16, 57, 62]
+              - [108479/1920, 3/16, 64, 57]
+              - [453/8, 3/16, 69, 53]
+              - [217919/3840, 3/16, 57, 66]
+              - [109201/1920, 3/16, 69, 49]
+              - [109441/1920, 3/16, 57, 60]
+              - [457/8, 3/16, 66, 55]
+              - [219839/3840, 3/16, 69, 52]
+              - [459/8, 3/16, 57, 59]
+              - [115/2, 3/16, 66, 54]
+              - [221279/3840, 3/16, 69, 53]
+              - [231/4, 3/16, 57, 67]
+              - [463/8, 1/8, 69, 49]
+  - id: fiddle_part
+    instrument: fiddle
+    voices:
+      - id: fiddle_part_main
+        clips:
+          - id: fiddle_part_all
+            at: {bar: 1, beat: 1}
+            events:
+              - [99839/3840, 39/40, 71, 58]
+              - [51841/1920, 39/40, 69, 60]
+              - [35841/1280, 39/40, 71, 52]
+              - [55681/1920, 39/40, 69, 58]
+              - [57599/1920, 39/40, 71, 58]
+              - [39679/1280, 39/40, 69, 60]
+              - [32/1, 39/40, 69, 56]
+              - [126719/3840, 39/40, 69, 55]
+              - [42/1, 9/40, 67, 75]
+              - [80641/1920, 9/40, 71, 98]
+              - [54081/1280, 9/80, 74, 90]
+              - [54239/1280, 9/80, 71, 95]
+              - [163199/3840, 9/80, 67, 98]
+              - [81841/1920, 9/80, 69, 88]
+              - [54721/1280, 9/80, 71, 93]
+              - [164641/3840, 9/80, 74, 96]
+              - [43/1, 9/40, 78, 101]
+              - [82561/1920, 9/40, 74, 81]
+              - [173/4, 9/80, 76, 94]
+              - [83281/1920, 9/80, 74, 88]
+              - [83519/1920, 9/80, 69, 97]
+              - [349/8, 9/80, 71, 96]
+              - [168001/3840, 9/80, 69, 93]
+              - [84241/1920, 9/80, 66, 88]
+              - [168959/3840, 9/80, 71, 99]
+              - [84721/1920, 9/80, 73, 90]
+              - [177/4, 9/80, 74, 94]
+              - [85199/1920, 9/80, 78, 89]
+              - [85439/1920, 9/40, 78, 76]
+              - [85441/1920, 9/40, 83, 103]
+              - [85921/1920, 9/80, 78, 89]
+              - [86159/1920, 9/80, 74, 94]
+              - [57601/1280, 9/80, 76, 104]
+              - [86639/1920, 9/80, 78, 95]
+              - [181/4, 9/80, 76, 92]
+              - [58081/1280, 9/80, 73, 95]
+              - [87361/1920, 9/40, 69, 104]
+              - [87361/1920, 9/40, 64, 76]
+              - [87839/1920, 9/40, 73, 92]
+              - [175681/3840, 9/40, 69, 79]
+              - [58879/1280, 9/80, 71, 104]
+              - [177119/3840, 9/80, 74, 92]
+              - [185/4, 9/80, 79, 89]
+              - [178081/3840, 9/80, 74, 89]
+              - [89279/1920, 9/80, 71, 100]
+              - [179041/3840, 9/80, 67, 92]
+              - [89759/1920, 9/80, 69, 95]
+              - [180001/3840, 9/80, 71, 88]
+              - [90241/1920, 9/80, 69, 99]
+              - [90481/1920, 9/80, 66, 95]
+              - [189/4, 9/80, 62, 90]
+              - [379/8, 9/80, 66, 89]
+              - [182401/3840, 9/80, 69, 97]
+              - [60959/1280, 9/80, 74, 91]
+              - [183359/3840, 9/80, 78, 94]
+              - [183841/3840, 9/80, 74, 91]
+              - [184319/3840, 9/80, 76, 99]
+              - [92401/1920, 9/80, 74, 95]
+              - [92639/1920, 9/80, 73, 93]
+              - [185761/3840, 9/80, 71, 91]
+              - [186241/3840, 9/80, 69, 101]
+              - [93359/1920, 9/80, 73, 90]
+              - [62401/1280, 9/80, 76, 88]
+              - [93839/1920, 9/80, 73, 94]
+              - [94079/1920, 9/40, 74, 101]
+              - [94081/1920, 9/40, 69, 78]
+              - [94561/1920, 9/80, 69, 95]
+              - [189601/3840, 9/80, 66, 90]
+              - [95041/1920, 9/20, 57, 82]
+              - [63361/1280, 9/20, 62, 96]
+  - id: bass_part
+    instrument: bass
+    voices:
+      - id: bass_part_main
+        clips:
+          - id: bass_part_all
+            at: {bar: 1, beat: 1}
+            events:
+              - [7681/3840, 9/40, 38, 98]
+              - [5/2, 9/40, 33, 84]
+              - [5759/1920, 9/40, 31, 95]
+              - [4481/1280, 9/40, 38, 88]
+              - [5119/1280, 9/40, 38, 100]
+              - [8639/1920, 9/40, 33, 91]
+              - [6401/1280, 9/40, 33, 93]
+              - [10561/1920, 9/40, 28, 88]
+              - [23041/3840, 9/40, 38, 95]
+              - [12479/1920, 9/40, 33, 86]
+              - [7/1, 9/40, 31, 95]
+              - [28799/3840, 9/40, 38, 91]
+              - [15361/1920, 9/40, 33, 98]
+              - [16319/1920, 9/40, 28, 92]
+              - [17281/1920, 9/40, 38, 96]
+              - [36479/3840, 9/40, 33, 92]
+              - [38401/3840, 9/40, 38, 96]
+              - [21/2, 9/40, 33, 86]
+              - [42241/3840, 9/40, 31, 99]
+              - [22081/1920, 9/40, 38, 89]
+              - [12/1, 9/40, 38, 99]
+              - [47999/3840, 9/40, 33, 84]
+              - [24959/1920, 9/40, 33, 98]
+              - [25921/1920, 9/40, 28, 85]
+              - [53761/3840, 9/40, 38, 92]
+              - [29/2, 9/40, 33, 85]
+              - [57601/3840, 9/40, 31, 95]
+              - [59519/3840, 9/40, 38, 90]
+              - [61441/3840, 9/40, 33, 93]
+              - [31681/1920, 9/40, 28, 87]
+              - [32639/1920, 9/40, 38, 94]
+              - [67199/3840, 9/40, 33, 86]
+              - [69121/3840, 9/40, 31, 98]
+              - [71039/3840, 9/40, 38, 91]
+              - [36479/1920, 9/40, 38, 93]
+              - [37439/1920, 9/40, 33, 90]
+              - [38401/1920, 9/40, 35, 98]
+              - [41/2, 9/40, 30, 91]
+              - [26881/1280, 9/40, 33, 93]
+              - [41281/1920, 9/40, 28, 88]
+              - [84479/3840, 9/40, 31, 99]
+              - [28801/1280, 9/40, 38, 89]
+              - [88321/3840, 9/40, 38, 92]
+              - [47/2, 9/40, 33, 85]
+              - [92159/3840, 9/40, 33, 94]
+              - [47041/1920, 9/40, 28, 87]
+              - [95999/3840, 9/40, 38, 93]
+              - [48959/1920, 9/40, 33, 89]
+              - [26/1, 9/40, 31, 99]
+              - [50881/1920, 9/40, 38, 86]
+              - [34559/1280, 9/40, 38, 98]
+              - [55/2, 9/40, 33, 85]
+              - [107519/3840, 9/40, 35, 96]
+              - [57/2, 9/40, 30, 89]
+              - [37121/1280, 9/40, 33, 99]
+              - [59/2, 9/40, 28, 91]
+              - [57599/1920, 9/40, 31, 100]
+              - [58559/1920, 9/40, 38, 87]
+              - [31/1, 9/40, 38, 94]
+              - [60481/1920, 9/40, 33, 92]
+              - [32/1, 9/40, 33, 92]
+              - [124799/3840, 9/40, 28, 89]
+              - [33/1, 9/40, 38, 98]
+              - [64321/1920, 9/40, 33, 91]
+              - [130561/3840, 9/40, 38, 99]
+              - [66239/1920, 9/40, 33, 91]
+              - [67201/1920, 9/40, 31, 94]
+              - [68161/1920, 9/40, 38, 88]
+              - [138239/3840, 9/40, 38, 97]
+              - [73/2, 9/40, 33, 88]
+              - [71041/1920, 9/40, 33, 99]
+              - [143999/3840, 9/40, 28, 85]
+              - [145919/3840, 9/40, 38, 100]
+              - [147841/3840, 9/40, 33, 87]
+              - [39/1, 9/40, 31, 93]
+              - [75839/1920, 9/40, 38, 86]
+              - [153599/3840, 9/40, 33, 99]
+              - [77761/1920, 9/40, 28, 84]
+              - [157439/3840, 9/40, 38, 99]
+              - [159359/3840, 9/40, 33, 91]
+              - [42/1, 9/40, 31, 97]
+              - [81599/1920, 9/40, 38, 90]
+              - [165121/3840, 9/40, 38, 96]
+              - [167041/3840, 9/40, 33, 85]
+              - [44/1, 9/40, 35, 100]
+              - [56959/1280, 9/40, 30, 92]
+              - [86399/1920, 9/40, 33, 97]
+              - [87361/1920, 9/40, 28, 91]
+              - [58879/1280, 9/40, 31, 94]
+              - [89281/1920, 9/40, 38, 87]
+              - [90241/1920, 9/40, 38, 92]
+              - [91201/1920, 9/40, 33, 91]
+              - [92159/1920, 9/40, 33, 92]
+              - [186241/3840, 9/40, 28, 88]
+              - [62719/1280, 9/40, 38, 99]
+              - [190081/3840, 9/40, 33, 86]
+              - [95999/1920, 9/40, 38, 97]
+              - [101/2, 9/40, 33, 84]
+              - [195839/3840, 9/40, 31, 100]
+              - [65921/1280, 9/40, 38, 84]
+              - [199679/3840, 9/40, 38, 97]
+              - [67199/1280, 9/40, 33, 92]
+              - [203519/3840, 9/40, 33, 100]
+              - [205439/3840, 9/40, 28, 91]
+              - [207359/3840, 9/40, 38, 98]
+              - [104641/1920, 9/40, 33, 86]
+              - [55/1, 9/40, 31, 94]
+              - [111/2, 9/40, 38, 90]
+              - [215041/3840, 9/40, 33, 93]
+              - [108481/1920, 9/40, 28, 90]
+              - [109439/1920, 9/40, 38, 94]
+              - [115/2, 9/40, 33, 88]
+  - id: stomp_part
+    instrument: stomp
+    voices:
+      - id: stomp_part_main
+        clips:
+          - id: stomp_part_all
+            at: {bar: 1, beat: 1}
+            events:
+              - [7679/3840, 1/4, 60, 89]
+              - [4801/1920, 1/4, 60, 81]
+              - [11519/3840, 1/4, 60, 91]
+              - [13441/3840, 1/4, 60, 78]
+              - [7681/1920, 1/4, 60, 88]
+              - [17279/3840, 1/4, 60, 79]
+              - [19201/3840, 1/4, 60, 95]
+              - [21119/3840, 1/4, 60, 82]
+              - [23039/3840, 1/4, 60, 96]
+              - [13/2, 1/4, 60, 82]
+              - [26881/3840, 1/4, 60, 96]
+              - [28799/3840, 1/4, 60, 84]
+              - [30721/3840, 1/4, 60, 89]
+              - [32639/3840, 1/4, 60, 77]
+              - [34561/3840, 1/4, 60, 88]
+              - [36481/3840, 1/4, 60, 82]
+              - [10/1, 1/4, 60, 95]
+              - [40321/3840, 1/4, 60, 83]
+              - [21119/1920, 1/4, 60, 91]
+              - [44161/3840, 1/4, 60, 83]
+              - [12/1, 1/4, 60, 92]
+              - [48001/3840, 1/4, 60, 81]
+              - [13/1, 1/4, 60, 94]
+              - [51839/3840, 1/4, 60, 83]
+              - [53759/3840, 1/4, 60, 94]
+              - [27839/1920, 1/4, 60, 81]
+              - [57601/3840, 1/4, 60, 88]
+              - [29761/1920, 1/4, 60, 81]
+              - [61441/3840, 1/4, 60, 88]
+              - [63359/3840, 1/4, 60, 84]
+              - [17/1, 1/4, 60, 96]
+              - [35/2, 1/4, 60, 80]
+              - [18/1, 1/4, 60, 92]
+              - [35521/1920, 1/4, 60, 79]
+              - [72959/3840, 1/4, 60, 91]
+              - [74879/3840, 1/4, 60, 84]
+              - [38401/1920, 1/4, 60, 90]
+              - [39361/1920, 1/4, 60, 81]
+              - [80639/3840, 1/4, 60, 89]
+              - [43/2, 1/4, 60, 81]
+              - [22/1, 1/4, 60, 91]
+              - [86401/3840, 1/4, 60, 82]
+              - [23/1, 1/4, 60, 90]
+              - [90241/3840, 1/4, 60, 77]
+              - [24/1, 1/4, 60, 93]
+              - [94081/3840, 1/4, 60, 81]
+              - [95999/3840, 1/4, 60, 95]
+              - [48959/1920, 1/4, 60, 77]
+              - [99841/3840, 1/4, 60, 92]
+              - [50879/1920, 1/4, 60, 76]
+              - [103679/3840, 1/4, 60, 95]
+              - [55/2, 1/4, 60, 77]
+              - [107519/3840, 1/4, 60, 88]
+              - [109441/3840, 1/4, 60, 81]
+              - [29/1, 1/4, 60, 91]
+              - [113281/3840, 1/4, 60, 80]
+              - [57601/1920, 1/4, 60, 94]
+              - [61/2, 1/4, 60, 76]
+              - [31/1, 1/4, 60, 96]
+              - [63/2, 1/4, 60, 82]
+              - [61441/1920, 1/4, 60, 93]
+              - [65/2, 1/4, 60, 77]
+              - [126721/3840, 1/4, 60, 95]
+              - [67/2, 1/4, 60, 82]
+              - [34/1, 1/4, 60, 93]
+              - [132481/3840, 1/4, 60, 84]
+              - [134399/3840, 1/4, 60, 95]
+              - [71/2, 1/4, 60, 77]
+              - [36/1, 1/4, 60, 89]
+              - [140161/3840, 1/4, 60, 80]
+              - [142081/3840, 1/4, 60, 89]
+              - [72001/1920, 1/4, 60, 84]
+              - [72959/1920, 1/4, 60, 96]
+              - [77/2, 1/4, 60, 82]
+              - [39/1, 1/4, 60, 95]
+              - [79/2, 1/4, 60, 84]
+              - [40/1, 1/4, 60, 88]
+              - [155519/3840, 1/4, 60, 80]
+              - [157439/3840, 1/4, 60, 90]
+              - [159361/3840, 1/4, 60, 84]
+              - [161279/3840, 1/4, 60, 88]
+              - [81599/1920, 1/4, 60, 82]
+              - [165121/3840, 1/4, 60, 94]
+              - [87/2, 1/4, 60, 80]
+              - [168961/3840, 1/4, 60, 92]
+              - [170879/3840, 1/4, 60, 83]
+              - [172801/3840, 1/4, 60, 96]
+              - [174719/3840, 1/4, 60, 79]
+              - [46/1, 1/4, 60, 89]
+              - [178561/3840, 1/4, 60, 84]
+              - [180479/3840, 1/4, 60, 96]
+              - [95/2, 1/4, 60, 78]
+              - [48/1, 1/4, 60, 88]
+              - [93121/1920, 1/4, 60, 77]
+              - [49/1, 1/4, 60, 94]
+              - [190079/3840, 1/4, 60, 80]
+              - [50/1, 1/4, 60, 94]
+              - [193921/3840, 1/4, 60, 80]
+              - [195841/3840, 1/4, 60, 90]
+              - [103/2, 1/4, 60, 83]
+              - [99839/1920, 1/4, 60, 91]
+              - [201599/3840, 1/4, 60, 76]
+              - [53/1, 1/4, 60, 90]
+              - [102721/1920, 1/4, 60, 80]
+              - [103679/1920, 1/4, 60, 88]
+              - [209281/3840, 1/4, 60, 84]
+              - [211201/3840, 1/4, 60, 92]
+              - [213119/3840, 1/4, 60, 82]
+              - [215039/3840, 1/4, 60, 91]
+              - [108481/1920, 1/4, 60, 84]
+              - [218879/3840, 1/4, 60, 94]
+              - [220799/3840, 1/4, 60, 78]
+  - id: shaker_part
+    instrument: shaker
+    voices:
+      - id: shaker_part_main
+        clips:
+          - id: shaker_part_all
+            at: {bar: 1, beat: 1}
+            events:
+              - [19199/1920, 1/16, 60, 65]
+              - [81/8, 1/16, 61, 74]
+              - [39359/3840, 1/16, 60, 58]
+              - [83/8, 1/16, 61, 78]
+              - [40319/3840, 1/16, 60, 63]
+              - [85/8, 1/16, 61, 78]
+              - [43/4, 1/16, 60, 59]
+              - [41761/3840, 1/16, 61, 71]
+              - [21119/1920, 1/16, 60, 58]
+              - [21359/1920, 1/16, 61, 74]
+              - [43199/3840, 1/16, 60, 56]
+              - [43681/3840, 1/16, 61, 73]
+              - [44161/3840, 1/16, 60, 64]
+              - [22319/1920, 1/16, 61, 80]
+              - [45121/3840, 1/16, 60, 56]
+              - [45601/3840, 1/16, 61, 68]
+              - [46081/3840, 1/16, 60, 58]
+              - [46561/3840, 1/16, 61, 71]
+              - [47039/3840, 1/16, 60, 61]
+              - [23761/1920, 1/16, 61, 71]
+              - [25/2, 1/16, 60, 58]
+              - [101/8, 1/16, 61, 69]
+              - [51/4, 1/16, 60, 57]
+              - [24719/1920, 1/16, 61, 70]
+              - [49919/3840, 1/16, 60, 56]
+              - [50401/3840, 1/16, 61, 78]
+              - [53/4, 1/16, 60, 57]
+              - [107/8, 1/16, 61, 68]
+              - [25921/1920, 1/16, 60, 56]
+              - [52321/3840, 1/16, 61, 73]
+              - [55/4, 1/16, 60, 54]
+              - [111/8, 1/16, 61, 80]
+              - [53759/3840, 1/16, 60, 62]
+              - [113/8, 1/16, 61, 75]
+              - [54721/3840, 1/16, 60, 59]
+              - [115/8, 1/16, 61, 76]
+              - [27839/1920, 1/16, 60, 60]
+              - [56161/3840, 1/16, 61, 71]
+              - [56641/3840, 1/16, 60, 59]
+              - [28559/1920, 1/16, 61, 75]
+              - [57599/3840, 1/16, 60, 60]
+              - [58079/3840, 1/16, 61, 76]
+              - [58561/3840, 1/16, 60, 61]
+              - [59039/3840, 1/16, 61, 78]
+              - [29761/1920, 1/16, 60, 66]
+              - [59999/3840, 1/16, 61, 77]
+              - [30241/1920, 1/16, 60, 65]
+              - [60961/3840, 1/16, 61, 70]
+              - [30721/1920, 1/16, 60, 64]
+              - [61919/3840, 1/16, 61, 75]
+              - [65/4, 1/16, 60, 63]
+              - [62879/3840, 1/16, 61, 68]
+              - [33/2, 1/16, 60, 63]
+              - [63839/3840, 1/16, 61, 75]
+              - [32161/1920, 1/16, 60, 63]
+              - [32399/1920, 1/16, 61, 69]
+              - [65281/3840, 1/16, 60, 54]
+              - [65761/3840, 1/16, 61, 76]
+              - [66241/3840, 1/16, 60, 58]
+              - [66721/3840, 1/16, 61, 70]
+              - [67201/3840, 1/16, 60, 57]
+              - [33841/1920, 1/16, 61, 71]
+              - [68161/3840, 1/16, 60, 58]
+              - [143/8, 1/16, 61, 79]
+              - [34559/1920, 1/16, 60, 63]
+              - [69599/3840, 1/16, 61, 69]
+              - [70079/3840, 1/16, 60, 65]
+              - [70561/3840, 1/16, 61, 74]
+              - [37/2, 1/16, 60, 65]
+              - [71519/3840, 1/16, 61, 80]
+              - [71999/3840, 1/16, 60, 59]
+              - [36239/1920, 1/16, 61, 72]
+              - [36479/1920, 1/16, 60, 57]
+              - [73441/3840, 1/16, 61, 69]
+              - [73919/3840, 1/16, 60, 56]
+              - [74401/3840, 1/16, 61, 75]
+              - [39/2, 1/16, 60, 64]
+              - [157/8, 1/16, 61, 77]
+              - [79/4, 1/16, 60, 63]
+              - [76321/3840, 1/16, 61, 68]
+              - [76799/3840, 1/16, 60, 56]
+              - [77281/3840, 1/16, 61, 80]
+              - [77759/3840, 1/16, 60, 57]
+              - [78241/3840, 1/16, 61, 71]
+              - [41/2, 1/16, 60, 59]
+              - [79201/3840, 1/16, 61, 70]
+              - [79681/3840, 1/16, 60, 62]
+              - [40081/1920, 1/16, 61, 76]
+              - [21/1, 1/16, 60, 60]
+              - [81119/3840, 1/16, 61, 70]
+              - [40801/1920, 1/16, 60, 64]
+              - [82079/3840, 1/16, 61, 72]
+              - [82559/3840, 1/16, 60, 57]
+              - [83041/3840, 1/16, 61, 79]
+              - [83519/3840, 1/16, 60, 57]
+              - [84001/3840, 1/16, 61, 74]
+              - [84481/3840, 1/16, 60, 54]
+              - [177/8, 1/16, 61, 75]
+              - [89/4, 1/16, 60, 63]
+              - [179/8, 1/16, 61, 75]
+              - [43201/1920, 1/16, 60, 62]
+              - [86879/3840, 1/16, 61, 71]
+              - [43679/1920, 1/16, 60, 57]
+              - [43921/1920, 1/16, 61, 79]
+              - [44161/1920, 1/16, 60, 57]
+              - [185/8, 1/16, 61, 77]
+              - [93/4, 1/16, 60, 66]
+              - [44881/1920, 1/16, 61, 71]
+              - [47/2, 1/16, 60, 54]
+              - [45359/1920, 1/16, 61, 76]
+              - [91201/3840, 1/16, 60, 66]
+              - [91679/3840, 1/16, 61, 71]
+              - [46081/1920, 1/16, 60, 56]
+              - [92641/3840, 1/16, 61, 76]
+              - [97/4, 1/16, 60, 63]
+              - [93599/3840, 1/16, 61, 68]
+              - [47041/1920, 1/16, 60, 54]
+              - [94561/3840, 1/16, 61, 75]
+              - [95041/3840, 1/16, 60, 66]
+              - [95519/3840, 1/16, 61, 73]
+              - [96001/3840, 1/16, 60, 58]
+              - [96481/3840, 1/16, 61, 71]
+              - [101/4, 1/16, 60, 61]
+              - [97439/3840, 1/16, 61, 68]
+              - [48959/1920, 1/16, 60, 56]
+              - [98399/3840, 1/16, 61, 74]
+              - [103/4, 1/16, 60, 64]
+              - [207/8, 1/16, 61, 78]
+              - [99841/3840, 1/16, 60, 59]
+              - [50161/1920, 1/16, 61, 80]
+              - [100801/3840, 1/16, 60, 56]
+              - [211/8, 1/16, 61, 70]
+              - [53/2, 1/16, 60, 62]
+              - [51121/1920, 1/16, 61, 69]
+              - [51361/1920, 1/16, 60, 62]
+              - [103199/3840, 1/16, 61, 80]
+              - [103679/3840, 1/16, 60, 55]
+              - [104161/3840, 1/16, 61, 76]
+              - [109/4, 1/16, 60, 59]
+              - [105121/3840, 1/16, 61, 68]
+              - [55/2, 1/16, 60, 57]
+              - [106079/3840, 1/16, 61, 79]
+              - [106561/3840, 1/16, 60, 55]
+              - [107041/3840, 1/16, 61, 73]
+              - [28/1, 1/16, 60, 58]
+              - [53999/1920, 1/16, 61, 70]
+              - [108481/3840, 1/16, 60, 65]
+              - [54481/1920, 1/16, 61, 77]
+              - [109439/3840, 1/16, 60, 66]
+              - [109919/3840, 1/16, 61, 72]
+              - [55201/1920, 1/16, 60, 65]
+              - [110879/3840, 1/16, 61, 78]
+              - [111359/3840, 1/16, 60, 59]
+              - [233/8, 1/16, 61, 76]
+              - [112319/3840, 1/16, 60, 66]
+              - [112801/3840, 1/16, 61, 75]
+              - [59/2, 1/16, 60, 55]
+              - [56881/1920, 1/16, 61, 79]
+              - [114241/3840, 1/16, 60, 62]
+              - [239/8, 1/16, 61, 74]
+              - [57601/1920, 1/16, 60, 55]
+              - [241/8, 1/16, 61, 77]
+              - [116161/3840, 1/16, 60, 62]
+              - [116639/3840, 1/16, 61, 78]
+              - [61/2, 1/16, 60, 64]
+              - [245/8, 1/16, 61, 70]
+              - [118079/3840, 1/16, 60, 57]
+              - [118561/3840, 1/16, 61, 71]
+              - [31/1, 1/16, 60, 65]
+              - [249/8, 1/16, 61, 79]
+              - [120001/3840, 1/16, 60, 63]
+              - [251/8, 1/16, 61, 79]
+              - [63/2, 1/16, 60, 57]
+              - [121439/3840, 1/16, 61, 70]
+              - [121919/3840, 1/16, 60, 57]
+              - [255/8, 1/16, 61, 74]
+              - [122881/3840, 1/16, 60, 59]
+              - [123359/3840, 1/16, 61, 78]
+              - [123841/3840, 1/16, 60, 59]
+              - [124319/3840, 1/16, 61, 78]
+              - [124799/3840, 1/16, 60, 55]
+              - [62641/1920, 1/16, 61, 80]
+              - [125759/3840, 1/16, 60, 55]
+              - [126241/3840, 1/16, 61, 72]
+              - [63361/1920, 1/16, 60, 54]
+              - [127199/3840, 1/16, 61, 75]
+              - [63839/1920, 1/16, 60, 65]
+              - [128161/3840, 1/16, 61, 77]
+              - [128641/3840, 1/16, 60, 54]
+              - [269/8, 1/16, 61, 75]
+              - [129599/3840, 1/16, 60, 66]
+              - [271/8, 1/16, 61, 71]
+              - [65279/1920, 1/16, 60, 66]
+              - [131041/3840, 1/16, 61, 68]
+              - [137/4, 1/16, 60, 57]
+              - [132001/3840, 1/16, 61, 68]
+              - [132479/3840, 1/16, 60, 63]
+              - [277/8, 1/16, 61, 72]
+              - [133441/3840, 1/16, 60, 55]
+              - [279/8, 1/16, 61, 68]
+              - [134401/3840, 1/16, 60, 65]
+              - [134879/3840, 1/16, 61, 79]
+              - [135361/3840, 1/16, 60, 61]
+              - [283/8, 1/16, 61, 71]
+              - [136321/3840, 1/16, 60, 62]
+              - [68399/1920, 1/16, 61, 72]
+              - [68641/1920, 1/16, 60, 62]
+              - [68881/1920, 1/16, 61, 71]
+              - [36/1, 1/16, 60, 56]
+              - [138719/3840, 1/16, 61, 71]
+              - [139201/3840, 1/16, 60, 62]
+              - [139679/3840, 1/16, 61, 78]
+              - [140161/3840, 1/16, 60, 54]
+              - [140641/3840, 1/16, 61, 73]
+              - [147/4, 1/16, 60, 58]
+              - [141601/3840, 1/16, 61, 70]
+              - [71039/1920, 1/16, 60, 62]
+              - [142561/3840, 1/16, 61, 74]
+              - [143039/3840, 1/16, 60, 54]
+              - [71759/1920, 1/16, 61, 72]
+              - [143999/3840, 1/16, 60, 57]
+              - [72239/1920, 1/16, 61, 75]
+              - [72481/1920, 1/16, 60, 66]
+              - [145439/3840, 1/16, 61, 69]
+              - [72959/1920, 1/16, 60, 61]
+              - [146399/3840, 1/16, 61, 70]
+              - [73439/1920, 1/16, 60, 61]
+              - [147361/3840, 1/16, 61, 68]
+              - [147839/3840, 1/16, 60, 54]
+              - [148319/3840, 1/16, 61, 70]
+              - [74401/1920, 1/16, 60, 65]
+              - [149279/3840, 1/16, 61, 76]
+              - [149761/3840, 1/16, 60, 57]
+              - [313/8, 1/16, 61, 79]
+              - [150719/3840, 1/16, 60, 59]
+              - [315/8, 1/16, 61, 72]
+              - [79/2, 1/16, 60, 66]
+              - [152161/3840, 1/16, 61, 77]
+              - [152639/3840, 1/16, 60, 55]
+              - [319/8, 1/16, 61, 74]
+              - [153599/3840, 1/16, 60, 64]
+              - [154079/3840, 1/16, 61, 72]
+              - [154561/3840, 1/16, 60, 63]
+              - [155041/3840, 1/16, 61, 74]
+              - [155519/3840, 1/16, 60, 59]
+              - [325/8, 1/16, 61, 78]
+              - [156479/3840, 1/16, 60, 57]
+              - [327/8, 1/16, 61, 69]
+              - [41/1, 1/16, 60, 66]
+              - [157921/3840, 1/16, 61, 76]
+              - [158401/3840, 1/16, 60, 64]
+              - [79439/1920, 1/16, 61, 72]
+              - [79679/1920, 1/16, 60, 59]
+              - [159841/3840, 1/16, 61, 80]
+              - [160319/3840, 1/16, 60, 66]
+              - [160801/3840, 1/16, 61, 70]
+              - [161281/3840, 1/16, 60, 56]
+              - [161759/3840, 1/16, 61, 70]
+              - [162239/3840, 1/16, 60, 58]
+              - [162719/3840, 1/16, 61, 72]
+              - [85/2, 1/16, 60, 56]
+              - [81839/1920, 1/16, 61, 75]
+              - [164159/3840, 1/16, 60, 66]
+              - [82321/1920, 1/16, 61, 71]
+              - [82559/1920, 1/16, 60, 62]
+              - [165601/3840, 1/16, 61, 78]
+              - [166081/3840, 1/16, 60, 60]
+              - [83281/1920, 1/16, 61, 68]
+              - [167041/3840, 1/16, 60, 61]
+              - [349/8, 1/16, 61, 78]
+              - [168001/3840, 1/16, 60, 64]
+              - [168481/3840, 1/16, 61, 74]
+              - [168961/3840, 1/16, 60, 54]
+              - [84721/1920, 1/16, 61, 72]
+              - [84961/1920, 1/16, 60, 60]
+              - [355/8, 1/16, 61, 78]
+              - [170879/3840, 1/16, 60, 60]
+              - [85681/1920, 1/16, 61, 68]
+              - [171841/3840, 1/16, 60, 59]
+              - [86159/1920, 1/16, 61, 80]
+              - [45/1, 1/16, 60, 63]
+              - [173279/3840, 1/16, 61, 68]
+              - [173759/3840, 1/16, 60, 57]
+              - [363/8, 1/16, 61, 74]
+              - [87359/1920, 1/16, 60, 56]
+              - [175199/3840, 1/16, 61, 75]
+              - [175679/3840, 1/16, 60, 60]
+              - [176159/3840, 1/16, 61, 70]
+              - [176639/3840, 1/16, 60, 62]
+              - [177119/3840, 1/16, 61, 69]
+              - [88799/1920, 1/16, 60, 64]
+              - [178081/3840, 1/16, 61, 78]
+              - [93/2, 1/16, 60, 60]
+              - [89519/1920, 1/16, 61, 77]
+              - [89759/1920, 1/16, 60, 63]
+              - [375/8, 1/16, 61, 75]
+              - [180479/3840, 1/16, 60, 61]
+              - [180959/3840, 1/16, 61, 75]
+              - [189/4, 1/16, 60, 56]
+              - [90959/1920, 1/16, 61, 79]
+              - [182399/3840, 1/16, 60, 62]
+              - [182879/3840, 1/16, 61, 72]
+              - [91679/1920, 1/16, 60, 62]
+              - [183839/3840, 1/16, 61, 78]
+              - [184321/3840, 1/16, 60, 65]
+              - [385/8, 1/16, 61, 80]
+              - [185281/3840, 1/16, 60, 66]
+              - [387/8, 1/16, 61, 71]
+              - [93119/1920, 1/16, 60, 59]
+              - [389/8, 1/16, 61, 69]
+              - [187199/3840, 1/16, 60, 56]
+              - [187681/3840, 1/16, 61, 77]
+              - [94079/1920, 1/16, 60, 59]
+              - [94321/1920, 1/16, 61, 69]
+              - [189121/3840, 1/16, 60, 59]
+              - [94799/1920, 1/16, 61, 74]
+              - [190081/3840, 1/16, 60, 64]
+              - [190559/3840, 1/16, 61, 73]
+              - [191041/3840, 1/16, 60, 65]
+              - [191519/3840, 1/16, 61, 79]
+              - [191999/3840, 1/16, 60, 57]
+              - [96239/1920, 1/16, 61, 80]
+              - [192961/3840, 1/16, 60, 64]
+              - [193439/3840, 1/16, 61, 77]
+              - [101/2, 1/16, 60, 56]
+              - [194401/3840, 1/16, 61, 69]
+              - [194881/3840, 1/16, 60, 61]
+              - [97679/1920, 1/16, 61, 76]
+              - [195841/3840, 1/16, 60, 54]
+              - [409/8, 1/16, 61, 74]
+              - [196801/3840, 1/16, 60, 66]
+              - [197281/3840, 1/16, 61, 72]
+              - [197761/3840, 1/16, 60, 63]
+              - [413/8, 1/16, 61, 73]
+              - [198721/3840, 1/16, 60, 57]
+              - [199199/3840, 1/16, 61, 68]
+              - [199679/3840, 1/16, 60, 64]
+              - [200161/3840, 1/16, 61, 72]
+              - [100319/1920, 1/16, 60, 65]
+              - [100561/1920, 1/16, 61, 71]
+              - [100799/1920, 1/16, 60, 63]
+              - [421/8, 1/16, 61, 73]
+              - [101279/1920, 1/16, 60, 61]
+              - [423/8, 1/16, 61, 77]
+              - [203521/3840, 1/16, 60, 60]
+              - [101999/1920, 1/16, 61, 80]
+              - [204479/3840, 1/16, 60, 64]
+              - [204961/3840, 1/16, 61, 78]
+              - [102719/1920, 1/16, 60, 62]
+              - [102959/1920, 1/16, 61, 71]
+              - [215/4, 1/16, 60, 62]
+              - [431/8, 1/16, 61, 76]
+              - [54/1, 1/16, 60, 55]
+              - [207841/3840, 1/16, 61, 80]
+              - [208319/3840, 1/16, 60, 66]
+              - [435/8, 1/16, 61, 77]
+              - [209281/3840, 1/16, 60, 59]
+              - [209759/3840, 1/16, 61, 74]
+              - [105119/1920, 1/16, 60, 66]
+              - [210719/3840, 1/16, 61, 70]
+              - [211201/3840, 1/16, 60, 57]
+              - [211679/3840, 1/16, 61, 77]
+              - [106081/1920, 1/16, 60, 66]
+              - [212639/3840, 1/16, 61, 73]
+              - [111/2, 1/16, 60, 56]
+              - [445/8, 1/16, 61, 80]
+              - [214079/3840, 1/16, 60, 55]
+              - [447/8, 1/16, 61, 70]
+              - [56/1, 1/16, 60, 60]
+              - [215521/3840, 1/16, 61, 79]
+              - [216001/3840, 1/16, 60, 64]
+              - [216481/3840, 1/16, 61, 74]
+              - [113/2, 1/16, 60, 57]
+              - [108721/1920, 1/16, 61, 77]
+              - [217919/3840, 1/16, 60, 60]
+              - [218401/3840, 1/16, 61, 78]
+              - [109441/1920, 1/16, 60, 61]
+              - [457/8, 1/16, 61, 79]
+              - [229/4, 1/16, 60, 61]
+              - [220321/3840, 1/16, 61, 71]
+              - [220799/3840, 1/16, 60, 61]
+              - [110641/1920, 1/16, 61, 73]
+              - [221759/3840, 1/16, 60, 63]
+              - [222241/3840, 1/16, 61, 74]
+processing:
+  groups:
+    lead:
+      chain:
+        - {processor: highpass, cutoff_hz: 80}
+        - {processor: lowpass, cutoff_hz: 9000}
+        - {processor: reverb, wet: 0.16, decay_seconds: 1.5}
+        - {processor: gain, gain_db: 8.0}
+        - {processor: balance, position: 0.1}
+    rhythm:
+      chain:
+        - {processor: highpass, cutoff_hz: 90}
+        - {processor: lowpass, cutoff_hz: 8000}
+        - {processor: reverb, wet: 0.14, decay_seconds: 1.3}
+        - {processor: gain, gain_db: 4.0}
+        - {processor: balance, position: -0.35}
+    banjo:
+      chain:
+        - {processor: highpass, cutoff_hz: 150}
+        - {processor: lowpass, cutoff_hz: 9000}
+        - {processor: reverb, wet: 0.14, decay_seconds: 1.3}
+        - {processor: gain, gain_db: 9.0}
+        - {processor: balance, position: 0.4}
+    fiddle:
+      chain:
+        - {processor: highpass, cutoff_hz: 200}
+        - {processor: lowpass, cutoff_hz: 6000}
+        - {processor: reverb, wet: 0.2, decay_seconds: 1.6}
+        - {processor: gain, gain_db: 18.0}
+        - {processor: balance, position: 0.3}
+    bass:
+      chain:
+        - {processor: highpass, cutoff_hz: 35}
+        - {processor: lowpass, cutoff_hz: 3000}
+        - {processor: reverb, wet: 0.06, decay_seconds: 1.0}
+        - {processor: gain, gain_db: 4.0}
+        - {processor: balance, position: 0.0}
+    stomp:
+      chain:
+        - {processor: highpass, cutoff_hz: 25}
+        - {processor: lowpass, cutoff_hz: 2500}
+        - {processor: reverb, wet: 0.16, decay_seconds: 1.4}
+        - {processor: gain, gain_db: 0.0}
+        - {processor: balance, position: 0.0}
+    shaker:
+      chain:
+        - {processor: highpass, cutoff_hz: 400}
+        - {processor: lowpass, cutoff_hz: 11000}
+        - {processor: reverb, wet: 0.12, decay_seconds: 1.0}
+        - {processor: gain, gain_db: 10.0}
+        - {processor: balance, position: 0.25}
+  master:
+    chain:
+      - {processor: highpass, cutoff_hz: 30}
+      - processor: parametric_eq
+        bands:
+          - {type: peak, hz: 3200, q: 0.7, db: -2.0}
+      - {processor: compressor, threshold_db: -18.0, ratio: 2.0, attack_ms: 15.0, release_ms: 150.0, makeup_db: 1.0, knee_db: 6.0}
+      - {processor: stereo_width, amount: 0.14}
+      - {processor: limiter, target_peak_db: -3.0, drive: 1.7, normalize: true}
+  adaptive_sections:
+    mode: composition_master
+playback:
   layers:
-  - &id010
-    template: strum_break
-    velocity: 98
-  - &id011
-    template: upper_fingerpick
-    velocity: 78
-    density: 0.96
-  - &id012
-    template: bass_surge
-    velocity: 82
-  - &id013
-    template: drums_big
-  - &id001
-    template: violins_high
-  - &id002
-    template: violins_mid
-  - &id003
-    template: violas_bed
-  - &id004
-    template: celli_bed
-  - &id005
-    template: choir_heaven_high
-  - &id006
-    template: choir_heaven_mid
-  - &id007
-    template: concert_bass_pulse
-  - &id008
-    template: orchestral_snare_drive
-  - template: timpani_big
-  - template: cymbal_open
-  - template: horns_wide
-  - template: brass_open_hits
-  - template: harp_shower
-  - template: flute_halo
-  - template: lead_call
-    starts:
-    - - 0
-      - 0.0
-    - - 4
-      - 0.0
-    velocity: 82
-- id: sunlit_drive
-  label: Full ensemble driving under a clearer fingerpicked voice
-  bars: 8
-  intensity: 1.0
-  harmony: &id014
-  - Dadd9
-  - Cadd9
-  - G6/B
-  - D/F#
-  - Bm7
-  - G6
-  - Em7
-  - Asus4
-  layers:
-  - template: strum_lean
-    velocity: 94
-  - template: upper_fingerpick
-    velocity: 82
-    density: 1.0
-  - template: bass_floor
-    velocity: 78
-  - template: drums_big
-  - *id001
-  - *id002
-  - *id003
-  - *id004
-  - *id005
-  - *id006
-  - *id007
-  - *id008
-  - template: horns_wide
-    velocity: 44
-  - template: harp_light
-    density: 0.82
-  - template: flute_halo
-    starts:
-    - - 2
-      - 0.0
-    - - 6
-      - 0.0
-    velocity: 48
-  - template: lead_answer
-    starts:
-    - - 1
-      - 0.0
-    - - 5
-      - 0.0
-    velocity: 82
-  - template: cymbal_open
-    events:
-    - drum: crash
-      beat: 0.0
-      velocity: 88
-      duration_beats: 0.65
-      bars:
-      - 0
-      - 4
-- id: gathered_voices
-  label: Choir and upper strings gather over rolling drums
-  bars: 8
-  intensity: 1.04
-  harmony: &id015
-  - Dadd9
-  - G6
-  - Bm7
-  - Asus4
-  - D/F#
-  - G6
-  - Cadd9
-  - A7sus4
-  layers:
-  - template: strum_break
-    velocity: 98
-  - template: upper_fingerpick_sparse
-    velocity: 74
-    density: 0.78
-  - template: bass_surge
-    velocity: 82
-  - template: drums_rolling
-  - *id001
-  - *id002
-  - *id003
-  - *id004
-  - *id005
-  - *id006
-  - *id007
-  - *id008
-  - template: timpani_big
-    velocity: 82
-  - template: cymbal_open
-  - template: harp_shower
-    density: 0.72
-  - template: horns_wide
-    velocity: 52
-  - template: lead_high
-    starts:
-    - - 0
-      - 0.0
-    - - 4
-      - 0.0
-    velocity: 86
-- id: earthward_turn
-  label: Modal earthward turn - lower strings and ooh choir forward
-  bars: 8
-  intensity: 0.94
-  harmony: &id016
-  - Bm7
-  - G6
-  - Dadd9
-  - Cadd9
-  - G6/B
-  - Em7
-  - Asus4
-  - A7sus4
-  layers:
-  - template: strum_breathe
-    velocity: 88
-  - template: upper_fingerpick
-    velocity: 76
-    density: 0.9
-  - template: bass_floor
-    velocity: 76
-  - template: drums_open
-  - template: violins_high
-    velocity: 46
-  - template: violins_mid
-    velocity: 46
-  - template: violas_bed
-    velocity: 52
-  - template: celli_bed
-    velocity: 56
-  - template: choir_heaven_mid
-    velocity: 66
-  - template: choir_heaven_high
-    velocity: 48
-  - template: concert_bass_pulse
-    events:
-    - drum: concert_bass_drum
-      beat: 0.0
-      velocity: 80
-      duration_beats: 0.16
-      every: 4
-  - template: horns_wide
-    velocity: 44
-  - template: harp_light
-    density: 0.58
-  - template: lead_fall
-    starts:
-    - - 2
-      - 0.0
-    velocity: 74
-- id: first_ascent
-  label: First ascent - full drums, high choir and strings
-  bars: 8
-  intensity: 1.08
-  harmony: *id009
-  layers:
-  - *id010
-  - *id011
-  - *id012
-  - *id013
-  - *id001
-  - *id002
-  - *id003
-  - *id004
-  - *id005
-  - *id006
-  - *id007
-  - *id008
-  - template: timpani_big
-    velocity: 90
-  - template: cymbal_peak
-  - template: horns_wide
-    velocity: 54
-  - template: brass_open_hits
-    velocity: 70
-  - template: harp_shower
-    velocity: 58
-    density: 0.88
-  - template: flute_halo
-    starts:
-    - - 0
-      - 0.0
-    - - 4
-      - 0.0
-    velocity: 56
-  - template: lead_high
-    starts:
-    - - 2
-      - 0.0
-    - - 6
-      - 0.0
-    velocity: 86
-- id: white_choir
-  label: White choir bloom - angelic voices over ringing guitars
-  bars: 8
-  intensity: 1.02
-  harmony: *id014
-  layers:
-  - template: strum_lean
-    velocity: 94
-  - template: upper_fingerpick
-    velocity: 82
-    density: 1.0
-  - template: bass_floor
-    velocity: 76
-  - template: drums_big
-  - *id001
-  - *id002
-  - *id003
-  - *id004
-  - template: choir_heaven_high
-    velocity: 78
-  - template: choir_heaven_mid
-    velocity: 70
-  - *id007
-  - *id008
-  - template: cymbal_open
-  - template: harp_shower
-    velocity: 60
-    density: 0.94
-  - template: flute_halo
-    starts:
-    - - 0
-      - 0.0
-    - - 4
-      - 0.0
-    velocity: 58
-  - template: horns_wide
-    velocity: 46
-  - template: lead_answer
-    starts:
-    - - 2
-      - 0.0
-    - - 6
-      - 0.0
-    velocity: 82
-- id: break_open
-  label: Break-open crest - all hands and voices
-  bars: 8
-  intensity: 1.14
-  harmony: *id015
-  layers:
-  - template: strum_break
-    velocity: 102
-  - template: upper_fingerpick_sparse
-    velocity: 78
-    density: 0.86
-  - template: bass_surge
-    velocity: 86
-  - template: drums_rolling
-  - *id001
-  - *id002
-  - *id003
-  - *id004
-  - *id005
-  - *id006
-  - *id007
-  - *id008
-  - template: timpani_big
-    velocity: 96
-  - template: cymbal_peak
-  - template: brass_peak_hits
-  - template: harp_shower
-    velocity: 60
-    density: 0.9
-  - template: lead_high
-    starts:
-    - - 0
-      - 0.0
-    - - 4
-      - 0.0
-    velocity: 90
-  - template: lead_answer
-    starts:
-    - - 2
-      - 0.0
-    - - 6
-      - 0.0
-    velocity: 86
-- id: wide_valley
-  label: Wide valley - band stays present, motion stretches
-  bars: 8
-  intensity: 0.88
-  harmony: *id016
-  layers:
-  - template: strum_breathe
-    velocity: 86
-  - template: upper_fingerpick
-    velocity: 78
-    density: 0.92
-  - template: bass_breathe
-    velocity: 70
-  - template: drums_valley
-  - template: violins_high
-    velocity: 44
-  - template: violins_mid
-    velocity: 42
-  - template: violas_bed
-    velocity: 48
-  - template: celli_bed
-    velocity: 54
-  - template: choir_heaven_high
-    velocity: 54
-  - template: choir_heaven_mid
-    velocity: 62
-  - template: harp_light
-    density: 0.62
-  - template: horns_wide
-    velocity: 42
-  - template: lead_fall
-    starts:
-    - - 0
-      - 0.0
-    - - 4
-      - 0.0
-    velocity: 72
-  - template: concert_bass_pulse
-    events:
-    - drum: concert_bass_drum
-      beat: 0.0
-      velocity: 78
-      duration_beats: 0.15
-      every: 4
-  - template: cymbal_open
-    events:
-    - drum: crash
-      beat: 0.0
-      velocity: 78
-      duration_beats: 0.6
-      bars:
-      - 0
-- id: final_ascent
-  label: Final ascent - drums and choir climb together
-  bars: 8
-  intensity: 1.1
-  harmony: *id014
-  layers:
-  - template: strum_break
-    velocity: 102
-  - template: upper_fingerpick
-    velocity: 82
-    density: 0.98
-  - template: bass_surge
-    velocity: 86
-  - template: drums_rolling
-  - *id001
-  - *id002
-  - *id003
-  - *id004
-  - *id005
-  - *id006
-  - *id007
-  - *id008
-  - template: timpani_big
-    velocity: 94
-  - template: cymbal_peak
-  - template: horns_wide
-    velocity: 56
-  - template: brass_open_hits
-    velocity: 72
-  - template: harp_shower
-    velocity: 60
-    density: 0.92
-  - template: flute_halo
-    starts:
-    - - 2
-      - 0.0
-    - - 6
-      - 0.0
-    velocity: 58
-  - template: lead_high
-    starts:
-    - - 0
-      - 0.0
-    - - 4
-      - 0.0
-    velocity: 90
-- id: great_open
-  label: Last great open - widest choir and percussion
-  bars: 8
-  intensity: 1.16
-  harmony: *id009
-  layers:
-  - template: strum_break
-    velocity: 104
-  - template: upper_fingerpick
-    velocity: 84
-    density: 1.0
-  - template: bass_surge
-    velocity: 88
-  - template: drums_rolling
-  - *id001
-  - *id002
-  - *id003
-  - *id004
-  - template: choir_heaven_high
-    velocity: 80
-  - template: choir_heaven_mid
-    velocity: 72
-  - *id007
-  - *id008
-  - template: timpani_big
-    velocity: 100
-  - template: cymbal_peak
-  - template: brass_peak_hits
-    velocity: 78
-  - template: harp_shower
-    velocity: 62
-    density: 0.96
-  - template: flute_halo
-    starts:
-    - - 0
-      - 0.0
-    - - 4
-      - 0.0
-    velocity: 60
-  - template: lead_high
-    starts:
-    - - 0
-      - 0.0
-    - - 4
-      - 0.0
-    velocity: 92
-  - template: lead_answer
-    starts:
-    - - 2
-      - 0.0
-    - - 6
-      - 0.0
-    velocity: 86
-- id: afterglow
-  label: Angelic afterglow - choir, strings and guitars keep the room open
-  bars: 7
-  intensity: 0.9
-  harmony:
-  - Dadd9
-  - G6/B
-  - D/F#
-  - Asus4
-  - Bm7
-  - G6
-  - D/A
-  layers:
-  - template: strum_breathe
-    velocity: 86
-  - template: upper_fingerpick
-    velocity: 76
-    density: 0.82
-  - template: bass_breathe
-    velocity: 68
-  - template: drums_distant
-  - template: violins_high
-    velocity: 42
-  - template: violins_mid
-    velocity: 38
-  - template: violas_bed
-    velocity: 42
-  - template: celli_bed
-    velocity: 46
-  - template: choir_heaven_high
-    velocity: 58
-  - template: choir_heaven_mid
-    velocity: 56
-  - template: harp_light
-    density: 0.52
-  - template: horns_wide
-    velocity: 38
-  - template: lead_fall
-    starts:
-    - - 0
-      - 0.0
-    velocity: 70
-  - template: cymbal_open
-    events:
-    - drum: crash
-      beat: 0.0
-      velocity: 72
-      duration_beats: 0.6
-      bars:
-      - 0
-- id: final_ring
-  label: The entire ensemble leaves one Dadd9 hanging in the room
-  bars: 1
-  intensity: 0.84
-  harmony:
-  - Dadd9
-  layers:
-  - kind: guitar_strum
-    instrument: acoustic_rhythm
-    tuning: standard
-    spread_ms: 27
-    velocity: 90
-    velocity_slope: -1.8
-    articulation: pluck
-    humanize_ms: 1.5
-    humanize_velocity_pct: 3.0
-    gate: 1.0
-    chord_shapes:
-      Dadd9:
-      - x
-      - x
-      - 0
-      - 2
-      - 3
-      - 0
-    hits:
-    - - 0
-      - 0.0
-      - down
-      - 8.0
-  - kind: notes
-    instrument: acoustic_lead
-    articulation: tenuto
-    humanize_ms: 4
-    humanize_velocity_pct: 3
-    notes:
-    - - 0
-      - 0.28
-      - D5
-      - 7.0
-      - 62
-    - - 0
-      - 0.82
-      - A5
-      - 6.5
-      - 58
-    - - 0
-      - 1.38
-      - E5
-      - 5.9
-      - 54
-  - kind: pad_chords
-    instrument: choir_high
-    octave: 4
-    duration_beats: 8.0
-    velocity: 64
-    articulation: pad
-    voicing: open
-    include_slash_bass: false
-    constraints:
-      min_pitch: 60
-      max_pitch: 86
-  - kind: pad_chords
-    instrument: choir_mid
-    octave: 3
-    duration_beats: 8.0
-    velocity: 54
-    articulation: pad
-    voicing: open
-    include_slash_bass: false
-    constraints:
-      min_pitch: 52
-      max_pitch: 76
-  - kind: pad_chords
-    instrument: violins_i
-    octave: 4
-    duration_beats: 7.6
-    velocity: 42
-    articulation: legato
-    voicing: open
-    include_slash_bass: false
-    constraints:
-      min_pitch: 60
-      max_pitch: 96
-  - kind: pad_chords
-    instrument: celli
-    octave: 2
-    duration_beats: 7.6
-    velocity: 42
-    articulation: legato
-    voicing: open
-    include_slash_bass: false
-    constraints:
-      min_pitch: 36
-      max_pitch: 72
-  - kind: chord_hits
-    instruments:
-    - distant_horns
-    - trumpets
-    hits:
-    - - 0
-      - 0.0
-    octave: 3
-    duration_beats: 6.5
-    velocity: 54
-    articulation: tenuto
-    voicing: root_fifth
-    include_slash_bass: false
-    instrument_octave_offsets:
-      trumpets: 1
-    instrument_velocity_offsets:
-      trumpets: -10
-  - kind: drums
-    instrument: orchestral_cymbal
-    humanize_ms: 1
-    events:
-    - drum: crash
-      beat: 0.0
-      velocity: 78
-      duration_beats: 0.7
-  - kind: root_hits
-    instrument: timpani
-    octave: 2
-    velocity: 70
-    articulation: marcato
-    hits:
-    - - 0
-      - 0.0
-      - 0
-      - 1.0
+    bed: [rhythm, bass, stomp, shaker]
+    tune: [lead, banjo, fiddle]
+  sections:
+    - {id: study, form: [kickoff, A, B, banjo, fiddle, last], loop: true}
