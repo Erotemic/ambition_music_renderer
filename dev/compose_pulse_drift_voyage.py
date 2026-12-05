@@ -36,7 +36,8 @@ OUT = Path(sys.argv[1])
 rng = random.Random(202605073)
 
 NOTE = {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11}
-KICK, SNARE, HAT, OPEN_HAT, CRASH, RIDE, FLOOR, MID, HIGH, TAMB = 36, 38, 42, 46, 49, 51, 41, 45, 48, 54
+KICK, SNARE, HAT, OPEN_HAT, CRASH, RIDE, FLOOR, MID, HIGH = 36, 38, 42, 46, 49, 51, 41, 45, 48
+TAMB = 60  # VCSL Tambourine 1 (the Muldjord kit has none)
 
 
 def midi(name: str) -> int:
@@ -115,6 +116,7 @@ rhythm = Clip(0.002, 4, midi("E3"), midi("E5"))
 twang = Clip(0.002, 4, midi("E2"), midi("E4"))
 bass = Clip(0.002, 3, midi("E1"), midi("A3"))
 kit = Clip(0.002, 4, 35, 59)
+tamb = Clip(0.002, 4, TAMB, TAMB)
 
 
 def tones(chord: str, lo: int, hi: int) -> list[int]:
@@ -186,14 +188,14 @@ for n in range(1, END_BAR):
         kit.note(t + F(i, 2), F(1, 4), cymbal, 74 if i % 2 == 0 else 56)
     if section in ("wave", "wave2"):
         for i in (1, 3, 5, 7):  # the tambourine on the off-eighths
-            kit.note(t + F(i, 2), F(1, 4), TAMB, 54)
+            tamb.note(t + F(i, 2), F(1, 4), TAMB, 70)
     if k == 0 and section != "intro" or (section == "wave2" and k % 4 == 0):
         kit.note(t, F(2), CRASH, 100)
     if last_bar:
         for j, drum in enumerate([HIGH, HIGH, MID, MID, FLOOR, FLOOR, SNARE, SNARE]):
             kit.note(t + 2 + F(j, 4), F(1, 4), drum, 82 + 4 * j)
 
-for clip in (lead, vibes, rhythm, twang, bass, kit):
+for clip in (lead, vibes, rhythm, twang, bass, kit, tamb):
     clip.events = [(t, min(d, T(END_BAR) - t), ps, v) for t, d, ps, v in clip.events if t < T(END_BAR)]
 
 
@@ -212,7 +214,7 @@ BABY_BLUE = "instrument_backend: {kind: sfz, sfz_glob: '**/BlackAndBlueBasses/Pr
 VIBES = "instrument_backend: {kind: sfz, sfz_glob: '**/Virtual-Playing-Orchestra3/Percussion/vibraphone-auto-damp.sfz', settings: {fold_to_range: false}}"
 
 #: Group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"lead": 6.0, "vibes": 0.0, "rhythm": 0.0, "twang": 4.0, "bass": -2.0, "kit": -2.0}
+GAIN = {"lead": 6.0, "vibes": 0.0, "rhythm": 0.0, "twang": 4.0, "bass": -2.0, "kit": -2.0, "tamb": -2.0}
 
 SURF = """        - processor: lv2
           plugin_uri: http://guitarix.sourceforge.net/plugins/gx_redeye#chump
@@ -282,6 +284,7 @@ instruments:
   - {{name: twang, group: twang, program: clean_guitar, volume: 104, pan: 72, expression: 110, controls: {{100: 0, 107: 0}}, {SHINY}}}
   - {{name: bass, group: bass, program: fingered_bass, volume: 112, pan: 64, expression: 114, {BABY_BLUE}}}
   - {{name: kit, group: kit, is_drum: true, volume: 116, pan: 64, expression: 114, {sfz("drums.muldjord")}}}
+  - {{name: tamb, group: tamb, is_drum: true, volume: 100, pan: 80, expression: 100, instrument_backend: {{kind: sfz, optional: false, sfz_glob: '**/VCSL-1.2.2-RC/Idiophones/Struck Idiophones/Tambourine 1.sfz', settings: {{fold_to_range: false}}}}}}
 parts:
 {part("lead_part", "lead", lead)}
 {part("vibes_part", "vibes", vibes)}
@@ -289,6 +292,7 @@ parts:
 {part("twang_part", "twang", twang)}
 {part("bass_part", "bass", bass)}
 {part("kit_part", "kit", kit)}
+{part("tamb_part", "tamb", tamb)}
 processing:
   groups:
 {group("lead", SURF.format(drive=0.32, hp=150, slap=0.12, wet=0.36, gain=GAIN["lead"], pos=-0.05))}
@@ -297,6 +301,7 @@ processing:
 {plain("vibes", 200, 0.3, 2.4, 7000, 0.45)}
 {plain("bass", 35, 0.05, 1.0, 3500)}
 {plain("kit", 30, 0.14, 1.4, 11000)}
+{plain("tamb", 400, 0.2, 1.6, 0, 0.4)}
   master:
     chain:
       - {{processor: highpass, cutoff_hz: 30}}
@@ -307,7 +312,7 @@ processing:
     mode: composition_master
 playback:
   layers:
-    bed: [rhythm, twang, bass, kit]
+    bed: [rhythm, twang, bass, kit, tamb]
     tune: [lead, vibes]
   sections:
     - {{id: voyage, form: [{", ".join(n for n, _, _ in FORM)}], loop: true}}
