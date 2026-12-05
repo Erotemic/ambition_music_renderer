@@ -47,6 +47,9 @@ class InstrumentCatalogEntry:
     program: int | str | None
     resolver: ResolverHints
     usage: Mapping[str, Any]
+    #: A measured correction for the library's own sample drift, applied to every instrument that
+    #: names this ref without a tuning_correction of its own (see tuning_correction_for_instrument).
+    tuning_correction: Mapping[str, Any] | None = None
 
     def authoring_snippet(self) -> dict[str, Any]:
         backend = dict(self.backend or {"kind": "sfz"})
@@ -72,6 +75,8 @@ class InstrumentCatalogEntry:
             "usage": dict(self.usage),
             "musicir": self.authoring_snippet(),
         }
+        if self.tuning_correction is not None:
+            data["tuning_correction"] = dict(self.tuning_correction)
         if include_resolver:
             data["resolver"] = {
                 "required_any": [list(group) for group in self.resolver.required_any],
@@ -163,6 +168,7 @@ def instrument_catalog() -> dict[str, InstrumentCatalogEntry]:
             program=raw.get("program"),
             resolver=resolver,
             usage=dict(raw.get("usage") or {}),
+            tuning_correction=dict(raw["tuning_correction"]) if raw.get("tuning_correction") else None,
         )
     return entries
 

@@ -44,11 +44,10 @@ def _normalize_instrument(instrument: Mapping[str, Any]) -> dict[str, Any]:
         # should use instrument_backend from this point onward.
         row["instrument_backend"] = normalize_backend_spec(raw_backend)
     if "tuning_correction" in row:
+        # An authored "none" stays as false: dropping the key would hand the instrument its
+        # catalog ref's correction (tuning_correction_for_instrument).
         correction = normalize_tuning_correction(row.get("tuning_correction"))
-        if correction is None:
-            row.pop("tuning_correction", None)
-        else:
-            row["tuning_correction"] = correction
+        row["tuning_correction"] = False if correction is None else correction
     return row
 
 

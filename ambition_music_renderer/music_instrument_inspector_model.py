@@ -314,8 +314,9 @@ def build_tuning_audit_request(
     normalized_instrument = normalize_instrument_document(instrument)
     # Tuning audits measure the raw realization. Applying an already-authored
     # correction here would make the evidence self-referential and would hide
-    # the source drift the audit is meant to document.
-    normalized_instrument.pop("tuning_correction", None)
+    # the source drift the audit is meant to document. False, not absent: an absent key takes the
+    # catalog ref's correction.
+    normalized_instrument["tuning_correction"] = False
     return {
         "schema": "ambition.instrument_tuning_request.v4",
         "instrument": normalized_instrument,

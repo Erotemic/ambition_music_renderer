@@ -105,7 +105,20 @@ def normalize_tuning_correction(raw: Any) -> dict[str, Any] | None:
 
 
 def tuning_correction_for_instrument(instrument_spec: Mapping[str, Any]) -> dict[str, Any] | None:
-    return normalize_tuning_correction(instrument_spec.get("tuning_correction"))
+    """The instrument's own correction; without one, its catalog ref's measured correction.
+
+    An instrument that sets ``tuning_correction`` (``false`` included) keeps exactly that. One that
+    names a ``library_ref`` and sets nothing gets the ref's catalog correction, so a sample library
+    measured out of tune is in tune in every score that uses it, not only in the ones that knew.
+    """
+    if "tuning_correction" in instrument_spec:
+        return normalize_tuning_correction(instrument_spec.get("tuning_correction"))
+    backend = instrument_spec.get("instrument_backend") or instrument_spec.get("backend")
+    ref = backend.get("library_ref") if isinstance(backend, Mapping) else None
+    entry = get_instrument_catalog_entry(ref)
+    if entry is None or entry.tuning_correction is None:
+        return None
+    return normalize_tuning_correction(entry.tuning_correction)
 
 
 def normalize_backend_spec(raw: Any) -> dict[str, Any]:
