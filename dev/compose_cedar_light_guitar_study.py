@@ -29,6 +29,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 from score_record import write_score
+from cedar_light_tune import A_CHORDS, A_PART, B_CHORDS, B_PART
 
 BPM = 120
 BEATS = 4
@@ -86,49 +87,12 @@ FORM = [("kickoff", 1, 3), ("A", 3, 19), ("B", 19, 35), ("banjo", 35, 43), ("fid
 END_BAR = 59
 SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
 START = {name: a for name, a, _ in FORM}
-A_CHORDS = ["D", "G", "D", "A", "D", "G", "A", "D"]
-B_CHORDS = ["G", "D", "Bm", "A", "G", "D", "A", "D"]
 HARMONY = {"kickoff": ["D", "D"], "A": A_CHORDS * 2, "B": B_CHORDS * 2, "banjo": A_CHORDS, "fiddle": B_CHORDS,
            "last": A_CHORDS}
 PROG = [c for name, _, _ in FORM for c in HARMONY[name]]
 assert len(PROG) == END_BAR - 1
 CHORD = {"D": ("D", "F#", "A"), "G": ("G", "B", "D"), "A": ("A", "C#", "E"), "Bm": ("B", "D", "F#")}
 D_MAJOR = {NOTE[x] for x in ("D", "E", "F#", "G", "A", "B", "C#")}
-
-
-def eighths(names: str):
-    """Eight eighth notes from a space-separated string; '-' ties the previous note over."""
-    out = []
-    for i, tok in enumerate(names.split()):
-        if tok == "-":
-            at, length, name = out[-1]
-            out[-1] = (at, length + E, name)
-        else:
-            out.append((i * E, E, tok))
-    return out
-
-
-#: The A part (sounding pitch; a flatpicked guitar sits an octave under the written tune).
-A_PART = [
-    eighths("D3 E3 F#3 A3 B3 A3 F#3 E3"),
-    eighths("D3 B2 G2 B2 D3 G3 B3 G3"),
-    eighths("A3 - F#3 A3 D4 - A3 F#3"),
-    eighths("E3 F#3 E3 C#3 A2 - E3 -"),
-    eighths("D3 E3 F#3 A3 B3 D4 B3 A3"),
-    eighths("G3 F#3 E3 D3 B2 D3 G3 B3"),
-    eighths("A3 G3 F#3 E3 C#3 E3 A2 C#3"),
-    eighths("D3 - F#3 A3 D3 - - -"),
-]
-B_PART = [
-    eighths("B3 - D4 B3 G3 A3 B3 D4"),
-    eighths("F#4 - E4 D4 A3 B3 A3 F#3"),
-    eighths("B3 C#4 D4 F#4 B4 - F#4 D4"),
-    eighths("E4 F#4 E4 C#4 A3 - C#4 -"),
-    eighths("B3 D4 G4 D4 B3 G3 A3 B3"),
-    eighths("A3 F#3 D3 F#3 A3 D4 F#4 D4"),
-    eighths("E4 D4 C#4 B3 A3 C#4 E4 C#4"),
-    eighths("D4 - A3 F#3 D3 - - -"),
-]
 
 
 def crosspick(bar, chord: str):
