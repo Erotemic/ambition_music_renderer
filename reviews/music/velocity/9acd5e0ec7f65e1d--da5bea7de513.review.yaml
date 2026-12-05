@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: velocity
+  title: Velocity - The Joy of Building
+  version_id: 9acd5e0ec7f65e1d:da5bea7de513
+  render_hash: 9acd5e0ec7f65e1d
+  preview_sha256: da5bea7de5135dc98a43f1c0ec315c1335bf2e2b03784caac3a36b0323739be0
+  preview_path: generated/velocity/.versioned/9acd5e0ec7f65e1d/preview/velocity_9acd5e0ec7f65e1d.full_soundtrack_preview.ogg
+  manifest_path: generated/velocity/.versioned/9acd5e0ec7f65e1d/velocity_9acd5e0ec7f65e1d.adaptive_manifest.json
+  manifest_sha256: b8f7ecda6efee66c294addb4ea9c7fcc2f47fa153c21e9214dfe880c7094b3cb
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/velocity.music.yaml
+  score_sha256_at_review: f15d1058d1498d9255d57ded566d6ae7bee3ed19c6613788723d67a557939112
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: false
+current:
+  score: 5.2
+  label: Acceptable
+  notes: Balance is off. Needs polish.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T15:38:52Z'
+  updated_at: '2026-12-05T15:38:52Z'
+  reviewed_at: '2026-12-05T15:38:52Z'
+history: []

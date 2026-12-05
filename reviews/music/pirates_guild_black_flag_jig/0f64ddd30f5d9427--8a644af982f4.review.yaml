@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: pirates_guild_black_flag_jig
+  title: Black Flag Jig
+  version_id: 0f64ddd30f5d9427:8a644af982f4
+  render_hash: 0f64ddd30f5d9427
+  preview_sha256: 8a644af982f4f57d7ff0fcc95cb0558b64bb841a23c13272638c67606f9d5549
+  preview_path: generated/pirates_guild_black_flag_jig/.versioned/0f64ddd30f5d9427/preview/pirates_guild_black_flag_jig_0f64ddd30f5d9427.full_soundtrack_preview.ogg
+  manifest_path: generated/pirates_guild_black_flag_jig/.versioned/0f64ddd30f5d9427/pirates_guild_black_flag_jig_0f64ddd30f5d9427.adaptive_manifest.json
+  manifest_sha256: e8daa5eece3ed671a53013ff7e8cccb729d5d104c5b295a2825f7d9d407e2a06
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/pirates_guild_black_flag_jig.music.yaml
+  score_sha256_at_review: 58df20e54716f6d5c66f8a3125def38ea78a5e30cecde4cd90d822fdb22d55a9
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 5.8
+  label: Acceptable
+  notes: Needs to move much closer to what it originally was. We are getting too fancy with changeups. You are writing
+    these songs as if they have some sort of narrative behind them. Think of "A Composer's Guide to Game Music".
+  issues: []
+  furthest_played_seconds: 44.819
+  furthest_played_fraction: 0.6549
+  created_at: '2026-12-05T15:47:37Z'
+  updated_at: '2026-12-05T15:47:37Z'
+  reviewed_at: '2026-12-05T15:47:37Z'
+history: []
