@@ -10,16 +10,24 @@ up, the pale dot above the cable is the station, billions and billions of
 stars, you are made of starstuff.
 
 D major at 96 BPM. The sound is a sequencer pulse and a synth pad under a
-real orchestra: a solo violin has the tune, a grand piano keeps it moving,
-and the strings, horns, choir and timpani arrive for the chorus.
+real orchestra: the horns have the tune, the violins join them, and the
+choir and timpani arrive for the later choruses.
+
+Jon, 2026-12-04 (5.8): "it just feels like this sappy broadway musical love
+song ... it's not giving me awe of the universe ... it feels like sagan is
+in a soap opera." The first version (Claude Fable 5.1) gave the tune to a
+solo violin over piano eighths and walked the chorus bass down to a
+borrowed G minor; the tunes stay, the solo violin keeps only the dot, the
+piano keeps only the dot, and the chorus holds a pedal and steps to the
+mediants instead.
 
   - THE PULSE: a sixteenth-note pluck sequencer, root root fifth octave, that
     never stops except in the breakdown. The space-telescope hum.
   - THE LOOK-UP THEME (verse): a slow tune that climbs three steps and holds,
     over Dmaj7 and the Lydian E/D (the raised fourth is the wonder).
   - THE HOOK (chorus): "bil-lions-AND": two eighth pickups vault into a held
-    note, and the held notes climb D, F#, G, A while the bass walks down
-    D C# B A G G A. Gm (the borrowed minor) is the shiver at the sixth bar.
+    note, and the held notes climb D, F#, G, A over D, A/D, Bm, Gmaj7, then
+    the mediants C and Bb open the sky and the Lydian E/D hands back to D.
   - THE PALE BLUE DOT (breakdown): the pulse stops; a celesta rings one high
     note over Bbmaj7 C Gm A, the tempo eases to 80 and climbs back to 96
     through a snare and timpani build.
@@ -27,11 +35,11 @@ and the strings, horns, choir and timpani arrive for the chorus.
 Form, 4/4 at 96 BPM, 64 bars, the whole song loops (the outro is the intro's
 texture on the dominant, back to D at bar 1):
   intro     1-4    pulse, pad, harp ripple
-  verse_1   5-12   piano eighths, celli and basses, the look-up theme low
-  verse_2   13-20  half-time drums, violas and violins, the theme with harp
-  chorus_1  21-28  the hook: violin and violins, horns, full drums
+  verse_1   5-12   celli and basses, the look-up theme low in the horns
+  verse_2   13-20  half-time drums, the theme in violins over horns, harp
+  chorus_1  21-28  the hook: violins over horns, full drums
   dot       29-36  the pale blue dot: celesta, pad, piano; then the build
-  verse_3   37-44  the theme with a flute answering
+  verse_3   37-44  the theme with the harp answering
   chorus_2  45-52  the hook with choir and timpani
   chorus_3  53-60  the hook with a horn counter-line and a violin descant
   outro     61-64  the pulse and pad thin out over G, Gm, D, A
@@ -107,7 +115,6 @@ violins = Clip(0.006, 3)
 violas = Clip(0.006, 3)
 celli = Clip(0.006, 3)
 basses = Clip(0.006, 3)
-flute = Clip(0.004, 3)
 horns = Clip(0.006, 3)
 choir_f = Clip(0.008, 2)
 choir_m = Clip(0.008, 2)
@@ -129,23 +136,27 @@ TONES = {
     "D": ["D4", "F#4", "A4", "D5"], "A/C#": ["A3", "C#4", "E4", "A4"], "Bm": ["B3", "D4", "F#4", "B4"],
     "Bm/A": ["B3", "D4", "F#4", "B4"], "G": ["G3", "B3", "D4", "G4"], "Gm": ["G3", "Bb3", "D4", "G4"],
     "D/A": ["D4", "F#4", "A4", "D5"], "Bbmaj7": ["Bb3", "D4", "F4", "A4"], "C": ["C4", "E4", "G4", "C5"],
-    "Gm/D": ["G3", "Bb3", "D4", "G4"],
+    "Gm/D": ["G3", "Bb3", "D4", "G4"], "A/D": ["A3", "E4", "A4", "C#5"], "Bb": ["Bb3", "D4", "F4", "Bb4"],
 }
 #: the bass note of each chord (Growlybass is written at concert pitch, like tritone_decree)
 BASS = {
     "Dmaj7": "D2", "E/D": "D2", "Bm7": "B1", "Gmaj7": "G1", "Asus4": "A1", "A": "A1", "D": "D2", "A/C#": "C#2",
     "Bm": "B1", "Bm/A": "A1", "G": "G1", "Gm": "G1", "D/A": "A1", "Bbmaj7": "Bb1", "C": "C2", "Gm/D": "D2",
+    "A/D": "D2", "Bb": "Bb1",
 }
 #: the fifth over the bass note, for the sequencer and the piano
 FIFTH = {
-    "Dmaj7": "A2", "E/D": "A2", "Bm7": "F#2", "Gmaj7": "D2", "Asus4": "E2", "A": "E2", "D": "A2", "A/C#": "G#2",
+    "Dmaj7": "A2", "E/D": "B2", "Bm7": "F#2", "Gmaj7": "D2", "Asus4": "E2", "A": "E2", "D": "A2", "A/C#": "G#2",
     "Bm": "F#2", "Bm/A": "E2", "G": "D2", "Gm": "D2", "D/A": "E2", "Bbmaj7": "F2", "C": "G2", "Gm/D": "A2",
+    "A/D": "A2", "Bb": "F2",
 }
 INTRO_CH = ["Dmaj7", "Dmaj7", "E/D", "E/D"]
 VERSE_CH = ["Dmaj7", "Dmaj7", "E/D", "E/D", "Bm7", "Gmaj7", "Asus4", "A"]
-CHORUS_CH = ["D", "A/C#", "Bm", "Bm/A", "G", "Gm", "D/A", "A"]
+#: Not a walk down to the borrowed minor: the bass holds D under the first two bars, then steps to
+#: the mediants C and Bb (the sky opening), and the Lydian E/D hands back to D.
+CHORUS_CH = ["D", "A/D", "Bm", "Gmaj7", "C", "Bb", "D", "E/D"]
 DOT_CH = ["Bbmaj7", "C", "Gm", "A", "Bbmaj7", "C", "Gm", "Asus4"]
-OUTRO_CH = ["Gmaj7", "Gm/D", "Dmaj7", "Asus4"]
+OUTRO_CH = ["Gmaj7", "C", "Dmaj7", "Asus4"]
 
 
 def tones(chord: str) -> list[int]:
@@ -183,8 +194,8 @@ HOOK_LAND = [(0.0, 1.0, "F#5"), (1.0, 1.0, "E5"), (2.0, 2.0, "D5")]
 DOT_LINE = [
     [(0.0, 4.0, "D5")], [(0.0, 4.0, "E5")], [(0.0, 2.0, "D5"), (2.0, 2.0, "Bb4")], [(0.0, 4.0, "C#5")],
 ]
-#: The flute answers the theme in the gaps of its even bars (verse 3).
-FLUTE_ANSWERS = {
+#: The harp answers the theme in the gaps of its even bars (verse 3).
+ANSWERS = {
     1: [(2.0, 0.5, "D5"), (2.5, 0.5, "E5"), (3.0, 1.0, "F#5")],
     3: [(2.0, 0.5, "E5"), (2.5, 0.5, "F#5"), (3.0, 1.0, "G#5")],
     5: [(2.5, 0.5, "A5"), (3.0, 1.0, "B5")],
@@ -194,18 +205,25 @@ D_MAJOR = ["D", "E", "F#", "G", "A", "B", "C#"]
 
 
 def third_below(name: str, chord: str) -> int:
-    """The diatonic third under a note of the tune, in D major; B flat under the borrowed G minor."""
+    """The diatonic third under a note of the tune, in D major; B flat under G minor and B flat, C
+    natural under C."""
     pitch, octave = name[:-1], int(name[-1])
-    i = D_MAJOR.index(pitch)
+    i = D_MAJOR.index(pitch if pitch != "Bb" else "B")
     below = D_MAJOR[(i - 2) % 7]
-    if chord == "Gm" and below == "B":
+    if chord in ("Gm", "Bb") and below == "B":
         below = "Bb"
+    if chord == "C" and below == "C#":
+        below = "C"
     drop = octave - 1 if NOTE[below] > NOTE[pitch] else octave
     return midi(f"{below}{drop}")
 
 
 #: The horns' counter-line in chorus 3: one long note a bar, under the hook.
-HORN_COUNTER = ["A3", "G3", "F#3", "E3", "D3", "D3", "F#3", "E3"]
+HORN_COUNTER = ["A3", "A3", "F#3", "F#3", "E3", "F3", "F#3", "E3"]
+
+
+#: Every tune note sung, (start, end, key): the accompaniment steps off these (see `declash`).
+MELODY: list[tuple[F, F, int]] = []
 
 
 def sing(clip: Clip, n0: int, phrase, vel=96, octave=0, last=None):
@@ -216,6 +234,8 @@ def sing(clip: Clip, n0: int, phrase, vel=96, octave=0, last=None):
         for at, dur, name in notes:
             held = dur >= 1.0
             clip.note(T(n0 + k) + at, dur * (0.97 if held else 0.9), midi(name) + 12 * octave, vel + (6 if held else 0))
+            start = clip.events[-1][0]
+            MELODY.append((start, start + F(dur).limit_denominator(960), midi(name) + 12 * octave))
 
 
 # ---- Beds ------------------------------------------------------------------------------
@@ -238,15 +258,6 @@ def piano_verse(n: int, chord: str, vel: int):
     order = [low, t[0], t[1], t[2], t[3], t[2], t[1], t[0]]
     for i, p in enumerate(order):
         piano.note(T(n) + 0.5 * i, 0.55, p, vel + (8 if i == 0 else 0) - (4 if i % 2 else 0))
-
-
-def piano_chorus(n: int, chord: str, vel: int):
-    """Octaves on the beat, chord tones between: the piano drives the chorus."""
-    low = midi(BASS[chord]) + 12
-    t = tones(chord)
-    for beat in range(4):
-        piano.note(T(n) + beat, 0.5, [low, low + 12], vel + (6 if beat in (0, 2) else 0))
-        piano.note(T(n) + beat + 0.5, 0.45, [t[1], t[3]] if beat % 2 == 0 else [t[0], t[2]], vel - 10)
 
 
 def bass_long(n: int, chord: str, vel: int):
@@ -343,28 +354,27 @@ def verse(n0: int, number: int):
         if number == 1:
             sequencer(n, chord, 62)
             pad_bar(n, chord, 58)
-            piano_verse(n, chord, 78)
             bass_long(n, chord, 92)
             celli.note(T(n), 3.9, tones(chord)[0] - 12, 66)
             basses.note(T(n), 3.9, midi(BASS[chord]) + 12, 56)
         else:
             sequencer(n, chord, 70)
             pad_bar(n, chord, 64)
-            piano_verse(n, chord, 86)
             bass_long(n, chord, 98)
             strings_bar(n, chord, 72, with_violins=number == 3)
             drums(n, "half", crash=k == 0, fill=k == 7)
             if number == 2 and k % 2 == 1:
                 harp_ripple(n, chord, 64)
+    # The theme: the horns alone an octave down, then the violins over them; the harp answers in verse 3.
     if number == 1:
-        sing(violin, n0, LOOK_UP, vel=88)
-    elif number == 2:
-        sing(violin, n0, LOOK_UP, vel=96, last=LOOK_UP_LIFT)
+        sing(horns, n0, LOOK_UP, vel=86, octave=-1)
     else:
-        sing(violin, n0, LOOK_UP, vel=96, last=LOOK_UP_LIFT)
-        for k, notes in FLUTE_ANSWERS.items():
+        sing(horns, n0, LOOK_UP, vel=84, octave=-1, last=LOOK_UP_LIFT)
+        sing(violins, n0, LOOK_UP, vel=86, last=LOOK_UP_LIFT)
+    if number == 3:
+        for k, notes in ANSWERS.items():
             for at, dur, name in notes:
-                flute.note(T(n0 + k) + at, dur * 0.9, midi(name), 84 + (6 if dur >= 1 else 0))
+                harp.note(T(n0 + k) + at, dur * 0.9, midi(name), 74 + (6 if dur >= 1 else 0))
     if number != 1:
         harp_gliss(n0 + 7, VERSE_CH[7], 72)
 
@@ -376,10 +386,10 @@ def chorus(n0: int, number: int):
         harmony[n] = chord
         sequencer(n, chord, 76)
         pad_bar(n, chord, 70)
-        piano_chorus(n, chord, 92)
         bass_drive(n, chord, 100)
         strings_bar(n, chord, 84, with_violins=True)
-        horns_bar(n, chord, 86 if number == 1 else 94)
+        if number == 3:
+            horns_bar(n, chord, 94)
         drums(n, "full", crash=k in (0, 4), fill=k == 7)
         if number >= 2:
             choir_bar(n, chord, 80 if number == 2 else 88)
@@ -389,8 +399,9 @@ def chorus(n0: int, number: int):
         if number == 3:
             horns.note(T(n) + 0.02, 3.8, midi(HORN_COUNTER[k]), 92)
     last = HOOK_LAND if number != 2 else None
-    sing(violin, n0, HOOK, vel=104 if number < 3 else 112, last=last)
-    sing(violins, n0, HOOK, vel=84, last=last)
+    sing(violins, n0, HOOK, vel=96 if number < 3 else 104, last=last)
+    if number < 3:
+        sing(horns, n0, HOOK, vel=88, octave=-1, last=last)
     if number == 3:
         # the harmony: the violins a diatonic third under the held notes of the second half
         for k in (4, 5, 6, 7):
@@ -451,11 +462,44 @@ harp_ripple(63, "Dmaj7", 66, bars=1)
 harp_ripple(64, "Asus4", 64, bars=1)
 celesta.note(T(61), 1.5, midi("D6"), 64)
 celesta.note(T(63), 1.5, midi("A5"), 60)
-violin.note(T(61), 7.6, midi("D5"), 78)
-violin.note(T(63), 3.0, midi("F#5"), 80)
-violin.note(T(64), 2.4, midi("E5"), 72)
+horns.note(T(61), 7.6, midi("D4"), 76)
+horns.note(T(63), 3.0, midi("F#4"), 78)
+horns.note(T(64), 2.4, midi("E4"), 70)
 
 END_BAR = 65
+
+
+def declash(clip: Clip):
+    """Move each accompaniment tone that sits a step from a tune note it overlaps by half a beat or more to
+    the nearest tone of its bar's chord clear of every tune note under it; the tune's own notes stay."""
+    sung = {(a, k) for a, _, k in MELODY}
+    out = []
+    for at, dur, keys, vel in clip.events:
+        if len(keys) == 1 and (at, keys[0]) in sung:
+            out.append((at, dur, keys, vel))
+            continue
+        over = [k for a, e, k in MELODY if min(e, at + dur) - max(a, at) >= F(1, 2)]
+        if not over:
+            out.append((at, dur, keys, vel))
+            continue
+        chord = harmony[int((at + F(1, 8)) // 4) + 1]  # a drifted downbeat belongs to the bar it leads
+        pcs = {p % 12 for p in tones(chord)} | {midi(BASS[chord]) % 12}
+        steps = lambda key: any((key - m) % 12 in (1, 2, 10, 11) for m in over)
+        fixed = []
+        for key in keys:
+            if steps(key):
+                near = sorted((c for c in range(key - 7, key + 8) if c % 12 in pcs and not steps(c)),
+                              key=lambda c: (abs(c - key), c))
+                key = near[0] if near else None
+            if key is not None and key not in fixed:
+                fixed.append(key)
+        if fixed:
+            out.append((at, dur, fixed, vel))
+    clip.events = out
+
+
+for accompaniment in (violins, violas, celli, horns, choir_f, choir_m, pad, harp, piano):
+    declash(accompaniment)
 progression = [harmony[n] for n in range(1, END_BAR)]
 # The VPO performance violin's dynamics follow CC1 (gain_cc1=34, about 0.27 dB a step), not velocity:
 # the verses sit 6 dB under the choruses, the dot 8 dB under. CC1 at 122 or more makes sfizz hold
@@ -484,19 +528,19 @@ title: Billions and Billions
 description: >-
   Carl Stargan's song: a cosmic orchestral single in D major at 96 BPM. A
   sixteenth-note pluck sequencer and a synth pad hum under a real orchestra.
-  A solo violin has the look-up theme over Dmaj7 and the Lydian E/D, then the
-  hook: two eighth pickups vault into held notes that climb D, F#, G, A while
-  the bass walks down D C# B A G G A, with a borrowed G minor for the shiver.
+  The horns have the look-up theme over Dmaj7 and the Lydian E/D, the violins
+  join them, then the hook: two eighth pickups vault into held notes that
+  climb D, F#, G, A over a D pedal, and the mediants C and Bb open the sky.
   The pale blue dot is the breakdown: the pulse stops, a celesta rings one
   high note over Bbmaj7 C Gm A, the tempo eases to 80 and climbs back
   through a snare and timpani build. Choir and timpani join the second
-  chorus; the third adds a horn counter-line and a violin descant. The whole
+  chorus; the third adds a horn counter-line and the violins in thirds. The whole
   song loops. Generated by dev/compose_billions_and_billions.py: edit that,
   not this file.
 notes:
   - 'Form: intro 1-4, verse_1 5-12, verse_2 13-20, chorus_1 21-28, dot 29-36, verse_3 37-44, chorus_2 45-52, chorus_3 53-60, outro 61-64; the outro ends on Asus4 and hands to D at bar 1.'
   - 'Tempo: 96, easing to 80 across bar 28 for the dot, back to 96 across bars 33-36.'
-  - 'Layered for a room: bed (pulse, pad, piano, harp, bass), drums (kit, timpani), tune (violin, flute, celesta), power (strings, horns, choir).'
+  - 'Layered for a room: bed (pulse, pad, piano, harp, bass), drums (kit, timpani), tune (violin, celesta), power (strings, horns, choir).'
 seed: 1934
 timebase: {{ppq: 960}}
 meter: 4/4
@@ -513,7 +557,7 @@ form:
   - {{id: verse_2, from: {{bar: 13, beat: 1}}, to: {{bar: 21, beat: 1}}, energy: 0.6, density: 0.65, loopable: true, role: 'half-time drums, strings, the theme with harp'}}
   - {{id: chorus_1, from: {{bar: 21, beat: 1}}, to: {{bar: 29, beat: 1}}, energy: 0.9, density: 0.85, loopable: true, role: 'the hook: violin and violins, horns, full drums'}}
   - {{id: dot, from: {{bar: 29, beat: 1}}, to: {{bar: 37, beat: 1}}, energy: 0.35, density: 0.35, loopable: true, role: 'the pale blue dot, then the build'}}
-  - {{id: verse_3, from: {{bar: 37, beat: 1}}, to: {{bar: 45, beat: 1}}, energy: 0.65, density: 0.7, loopable: true, role: 'the theme with a flute answering'}}
+  - {{id: verse_3, from: {{bar: 37, beat: 1}}, to: {{bar: 45, beat: 1}}, energy: 0.65, density: 0.7, loopable: true, role: 'the theme with the harp answering'}}
   - {{id: chorus_2, from: {{bar: 45, beat: 1}}, to: {{bar: 53, beat: 1}}, energy: 1.0, density: 0.95, loopable: true, role: 'the hook with choir and timpani'}}
   - {{id: chorus_3, from: {{bar: 53, beat: 1}}, to: {{bar: 61, beat: 1}}, energy: 1.0, density: 1.0, loopable: true, role: 'the hook with a horn counter-line and a descant'}}
   - {{id: outro, from: {{bar: 61, beat: 1}}, to: {{bar: {END_BAR}, beat: 1}}, energy: 0.4, density: 0.35, loopable: true, role: 'the pulse and pad thin out, on to D at bar 1'}}
@@ -527,7 +571,6 @@ instruments:
   - {{name: violas, group: strings, program: viola, volume: 100, pan: 64, expression: 104, {sfz("strings.violas")}}}
   - {{name: celli, group: strings, program: cello, volume: 102, pan: 64, expression: 106, {sfz("strings.celli")}}}
   - {{name: basses, group: strings, program: contrabass, volume: 100, pan: 64, expression: 104, {sfz("strings.basses")}}}
-  - {{name: flute, group: flute, program: flute, volume: 104, pan: 64, expression: 108, controls: {{1: 114}}, {sfz("vpo.flute_solo_perf")}}}
   - {{name: horns, group: horns, program: french_horn, volume: 102, pan: 64, expression: 106, {sfz("orchestra.horns_sustain")}}}
   - {{name: choir_f, group: choir, program: choir_aahs, volume: 98, pan: 64, expression: 102, {sfz("vpo.choir")}}}
   - {{name: choir_m, group: choir, program: choir_aahs, volume: 100, pan: 64, expression: 104, {sfz("vpo.choir_male")}}}
@@ -545,7 +588,6 @@ parts:
 {part("violas_part", "violas", violas)}
 {part("celli_part", "celli", celli)}
 {part("basses_part", "basses", basses)}
-{part("flute_part", "flute", flute)}
 {part("horns_part", "horns", horns)}
 {part("choir_f_part", "choir_f", choir_f)}
 {part("choir_m_part", "choir_m", choir_m)}
@@ -576,19 +618,12 @@ processing:
         - {{processor: lowpass, cutoff_hz: 9000}}
         - {{processor: reverb, wet: 0.24, decay_seconds: 2.6}}
         - {{processor: gain, gain_db: 0.0}}
-    flute:
-      chain:
-        - {{processor: highpass, cutoff_hz: 200}}
-        - {{processor: lowpass, cutoff_hz: 9000}}
-        - {{processor: reverb, wet: 0.24, decay_seconds: 2.4}}
-        - {{processor: gain, gain_db: 6.0}}
-        - {{processor: balance, position: 0.25}}
     horns:
       chain:
         - {{processor: highpass, cutoff_hz: 80}}
         - {{processor: lowpass, cutoff_hz: 7000}}
         - {{processor: reverb, wet: 0.2, decay_seconds: 2.2}}
-        - {{processor: gain, gain_db: 0.0}}
+        - {{processor: gain, gain_db: 3.0}}
         - {{processor: balance, position: -0.2}}
     choir:
       chain:
@@ -636,7 +671,7 @@ processing:
           effects:
             - {{effect: delay, delay_ms: {ECHO}, feedback: 0.2, mix: 0.16}}
         - {{processor: compressor, threshold_db: -22.0, ratio: 2.4, attack_ms: 4.0, release_ms: 60.0}}
-        - {{processor: gain, gain_db: -9.5}}
+        - {{processor: gain, gain_db: -11.0}}
     bass:
       chain:
         - {{processor: highpass, cutoff_hz: 30}}
@@ -673,7 +708,7 @@ playback:
   layers:
     bed: [pulse, pad, piano, harp, bass]
     drums: [drums, timpani]
-    tune: [violin, flute, celesta]
+    tune: [violin, celesta]
     power: [strings, horns, choir]
   sections:
     - {{id: song, form: [intro, verse_1, verse_2, chorus_1, dot, verse_3, chorus_2, chorus_3, outro], loop: true}}
