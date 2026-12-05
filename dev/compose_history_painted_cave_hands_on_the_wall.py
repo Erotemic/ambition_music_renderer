@@ -41,7 +41,9 @@ SWING = F(1, 3)
 
 NOTE = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11}
 #: General MIDI drum notes, as the Muldjord kit maps them.
-KICK, SNARE, SIDE, CLAP, HAT, PEDAL_HAT, OPEN_HAT, CRASH, RIDE = 36, 38, 37, 39, 42, 44, 46, 49, 51
+KICK, SNARE, SIDE, HAT, PEDAL_HAT, OPEN_HAT, CRASH, RIDE = 36, 38, 37, 42, 44, 46, 49, 51
+#: VCSL Claps: 60 and 61 (the Muldjord kit has no clap).
+CLAP, CLAP_2 = 60, 61
 
 
 def midi(name: str) -> int:
@@ -105,6 +107,7 @@ keys = Clip(0.006, 5)
 bass = Clip(0.005, 4)
 lead = Clip(0.004, 4)        # the marimba
 guitar = Clip(0.004, 3)
+claps = Clip(0.004, 6)
 kit = Clip(0.005, 6)
 shaker = Clip(0.003, 8)
 slit = Clip(0.004, 5)
@@ -156,7 +159,7 @@ for n in range(1, 33):
     if section == "hands":
         # The break: the hands' own rhythm, a kick under it.
         for pos in (0, F(3, 4), F(3, 2), 2, F(5, 2), F(11, 4), F(7, 2)):
-            kit.note(t + sw(pos), F(1, 4), CLAP, 92 if pos in (0, 2) else 78)
+            claps.note(t + sw(pos), F(1, 4), CLAP if pos in (0, 2) else CLAP_2, 96 if pos in (0, 2) else 84)
         kit.note(t, F(1, 2), KICK, 96)
         kit.note(t + 2, F(1, 2), KICK, 88)
         continue
@@ -168,15 +171,15 @@ for n in range(1, 33):
     kit.note(t + 1 + F(1, 24), F(1, 2), back, 96)
     kit.note(t + 3 + F(1, 24), F(1, 2), back, 100)
     if section in ("carve", "outro"):
-        kit.note(t + 1 + F(1, 24), F(1, 2), CLAP, 80)
-        kit.note(t + 3 + F(1, 24), F(1, 2), CLAP, 84)
+        claps.note(t + 1 + F(1, 24), F(1, 2), CLAP, 88)
+        claps.note(t + 3 + F(1, 24), F(1, 2), CLAP_2, 92)
     for e in range(8):
         kit.note(t + sw(F(e, 2)), F(1, 8), HAT, 60 + (10 if e % 2 == 0 else 0))
     if n in (5, 13, 29):
         kit.note(t, F(2), CRASH, 90)
 
 END_BAR = 33
-for clip in (keys, bass, lead, guitar, kit, shaker, slit):
+for clip in (keys, bass, lead, guitar, kit, claps, shaker, slit):
     clip.events = [(t, min(d, T(END_BAR) - t), ps, v) for t, d, ps, v in clip.events]
 
 
@@ -200,7 +203,7 @@ def chain(group: str, highpass: int, wet: float, decay: float) -> str:
 
 
 #: group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"keys": -2.0, "bass": 1.0, "lead": 16.0, "guitar": 0.0, "drums": 1.0, "perc": 14.0}
+GAIN = {"keys": -2.0, "bass": 1.0, "lead": 16.0, "guitar": 0.0, "drums": 1.0, "perc": 14.0, "claps": 10.0}
 score = f"""schema: ambition.musicir.v3
 id: history_painted_cave_hands_on_the_wall
 title: Hands on the Wall
@@ -238,6 +241,7 @@ instruments:
   - {{name: lead, group: lead, program: marimba, volume: 104, pan: 70, expression: 106, instrument_backend: {{kind: sfz, sfz_glob: '**/VSCO-2-CE-SFZ/Marimba.sfz', settings: {{fold_to_range: false}}}}}}
   - {{name: guitar, group: guitar, program: clean_guitar, volume: 100, pan: 40, expression: 106, controls: {{100: 0, 107: 0}}, instrument_backend: {{kind: sfz, sfz_glob: '**/Shinyguitar/Shinyguitar/Programs/electric_one.sfz', settings: {{fold_to_range: false}}}}}}
   - {{name: kit, group: drums, is_drum: true, volume: 112, pan: 64, expression: 110, {sfz("drums.muldjord")}}}
+  - {{name: claps, group: claps, is_drum: true, volume: 100, pan: 58, expression: 104, {vcsl("Idiophones/Struck Idiophones/Claps")}}}
   - {{name: shaker, group: perc, is_drum: true, volume: 90, pan: 84, expression: 94, {vcsl("Idiophones/Struck Idiophones/Shaker, Small")}}}
   - {{name: slit, group: perc, is_drum: true, volume: 100, pan: 40, expression: 104, {vcsl("Idiophones/Struck Idiophones/Slit Drum")}}}
 parts:
@@ -246,6 +250,7 @@ parts:
 {part("lead_part", "lead", lead)}
 {part("guitar_part", "guitar", guitar)}
 {part("kit_part", "kit", kit)}
+{part("claps_part", "claps", claps)}
 {part("shaker_part", "shaker", shaker)}
 {part("slit_part", "slit", slit)}
 processing:
@@ -256,6 +261,12 @@ processing:
 {chain("guitar", 150, 0.2, 1.8)}
 {chain("drums", 30, 0.08, 0.9)}
 {chain("perc", 200, 0.3, 2.6)}
+    claps:
+      chain:
+        - {{processor: highpass, cutoff_hz: 200}}
+        - {{processor: compressor, threshold_db: -26.0, ratio: 6.0, attack_ms: 0.5, release_ms: 60.0, makeup_db: 0.0}}
+        - {{processor: reverb, wet: 0.24, decay_seconds: 1.6}}
+        - {{processor: gain, gain_db: {GAIN["claps"]}}}
   master:
     chain:
       - {{processor: highpass, cutoff_hz: 30}}
@@ -267,7 +278,7 @@ processing:
     mode: composition_master
 playback:
   layers:
-    bed: [keys, bass, drums, perc]
+    bed: [keys, bass, drums, claps, perc]
     tune: [lead, guitar]
   sections:
     - {{id: song, form: [intro, draw, carve, hands, torch, outro], loop: true}}
