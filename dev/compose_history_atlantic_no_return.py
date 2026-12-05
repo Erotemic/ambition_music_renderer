@@ -20,11 +20,11 @@ then the iron goes on, because the trade went on, and a swell leads back to
 bar 1 exactly as the swells inside the weight lead into each other. Nothing
 resolves. Every melody here is original.
 
-66 BPM, 5/4 (3 + 2), C Phrygian. 24 bars, about 1:49. The file loops:
-  weight      1-8    four brass swells, each cut off
-  call        9-16   the call on horns, then horns and trombones
-  collision  17-20   the call hammered against the chord; the cut at bar 20
-  aftermath  21-24   the iron again, then the swell that leads into bar 1
+72 BPM, 5/4 (3 + 2), C Phrygian. 20 bars, about 1:23. The file loops:
+  weight      1-4    four brass swells, a bar each, each cut off
+  call        5-12   the call on horns, then horns and trombones; the field drum
+  collision  13-16   the call hammered against the chord; the cut at bar 16
+  aftermath  17-20   the iron again, then the swell that leads into bar 1
 """
 
 from __future__ import annotations
@@ -36,13 +36,14 @@ from pathlib import Path
 
 from score_record import write_score
 
-BPM = 66
+BPM = 72
 BEATS = 5
 OUT = Path(sys.argv[1])
 rng = random.Random(1787)  # Cugoano's Thoughts and Sentiments on the Evil of Slavery
 
 NOTE = {"C": 0, "C#": 1, "Db": 1, "D": 2, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "Ab": 8, "A": 9, "Bb": 10, "B": 11}
 WOOD = 60
+SNARE = 62  # orchestra.snare_march sounds on D4 (as Galvanic March plays it)
 KICK = 60  # VCSL Bass Drum 1 maps every hit to key 60
 
 
@@ -98,19 +99,21 @@ def T(n: int) -> F:
     return F((n - 1) * BEATS)
 
 
-FORM = [("weight", 1, 9), ("call", 9, 17), ("collision", 17, 21), ("aftermath", 21, 25)]
-END_BAR = 25
+FORM = [("weight", 1, 5), ("call", 5, 13), ("collision", 13, 17), ("aftermath", 17, 21)]
+END_BAR = 21
 SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
 
 #: One chord a bar. "Db" bars sound over the basses' C: the grind. The aftermath ends on
-#: the D flat swell that also ends the weight, so bar 24 leads into bar 1 as bar 8 leads into bar 9.
-PROG = (["Cm", "Cm", "Db", "Db", "Fm", "Fm", "Db", "Db"]
+#: the D flat swell that also ends the weight, so bar 20 leads into bar 1 as bar 4 leads into bar 5.
+PROG = (["Cm", "Db", "Fm", "Db"]
         + ["Cm", "Db", "Fm", "Db", "Cm", "Db", "Fm", "Db"]
         + ["Db", "Db", "Db", "Cm"]
-        + ["Cm", "Cm", "Db", "Db"])
+        + ["Cm", "Cm", "Cm", "Db"])
 assert len(PROG) == END_BAR - 1
 
 tick = Clip()                 # the ledger: no drift, no jitter, one weight
+engine = Clip(0.003, 3)       # the staccato celli: the machine's eighths
+field = Clip(0.002, 4)        # the field drum
 basses = Clip(0.004, 3)
 celli = Clip(0.004, 3)
 timpani = Clip(0.0, 2)
@@ -125,14 +128,14 @@ for n in range(1, END_BAR):
         tick.note(T(n) + b, F(1, 4), WOOD, 100)  # above the pp layer (velocity 0-54)
 
 # ---- The iron: C against D flat, three beats and two; it stops only for the cut ---------------------------
-CUT_BAR = 20
+CUT_BAR = 16
 for n in range(1, END_BAR):
     if n == CUT_BAR:
         continue
     loud = {"weight": 80, "call": 84, "collision": 96, "aftermath": 80}[SECTION[n]]
     basses.note(T(n), F(29, 10), "C2", loud)
     basses.note(T(n) + 3, F(19, 10), "Db2", loud - 4)
-    if 9 <= n < CUT_BAR:
+    if 5 <= n < CUT_BAR:
         celli.note(T(n), F(29, 10), "C3", loud - 6)
         celli.note(T(n) + 3, F(19, 10), "Db3", loud - 8)
 
@@ -154,16 +157,17 @@ def swell(first_bar: int, bars: int, chord: str, peak_vel: int, floor: int = 28,
         clip.cc11 += [(start, floor), (end, 127), (end + F(1, 8), floor)]
 
 
+# Jon, 2026-11-29: "the weight part lingers way too long": one bar a swell, not two.
 for k, chord in enumerate(["Cm", "Db", "Fm", "Db"]):
-    swell(1 + 2 * k, 2, chord, 86 + 3 * k)
-    timpani.note(T(1 + 2 * k), F(2), "C3", 72 + 3 * k)
-# The aftermath's swell is the weight's first one again, so the loop has no seam.
-swell(23, 2, "Db", 86)
-timpani.note(T(23), F(2), "C3", 72)
+    swell(1 + k, 1, chord, 88 + 3 * k)
+    timpani.note(T(1 + k), F(2), "C3", 74 + 3 * k)
+# The aftermath's last swell is the weight's last one, so bar 20 leads into bar 1 as bar 4 leads into bar 5.
+swell(20, 1, "Db", 97)
+timpani.note(T(20), F(2), "C3", 83)
 # Under the call the low brass only breathes the chords each bar: tuba and trombones first, then
 # the tuba alone when the trombones take the call (CC11 moves a whole channel).
-for n in range(9, 17):
-    swell(n, 1, PROG[n - 1], 72, floor=20, parts=("tuba", "bones") if n < 13 else ("tuba",))
+for n in range(5, 13):
+    swell(n, 1, PROG[n - 1], 72, floor=20, parts=("tuba", "bones") if n < 9 else ("tuba",))
 
 # ---- The call: it rises --------------------------------------------------------------------------------------
 CALL = [
@@ -181,24 +185,42 @@ def play_call(clip: Clip, first_bar: int, vel: int, shift: int = 0, legato=F(19,
             clip.note(T(first_bar + k) + pos, F(dur) * legato, midi(name) + shift, vel + (8 if pos == 0 else 0))
 
 
-play_call(horns, 9, 94)
-play_call(horns, 13, 100, 12)
-play_call(bones, 13, 96)
-horns.cc11 += [(T(9) - F(1, 8), 112)]
-bones.cc11 += [(T(13) - F(1, 8), 112)]
+play_call(horns, 5, 94)
+play_call(horns, 9, 100, 12)
+play_call(bones, 9, 96)
+horns.cc11 += [(T(5) - F(1, 8), 112)]
+bones.cc11 += [(T(9) - F(1, 8), 112)]
 
 # ---- The collision ----------------------------------------------------------------------------------------
 # The trombones hammer the call; the tuba and horns hold D flat over C, louder to the cut.
-for n in range(17, CUT_BAR):
+for n in range(13, CUT_BAR):
     for pos, dur, name in CALL[0] if n % 2 else CALL[2]:
         bones.note(T(n) + pos, F(dur) * F(3, 5), [midi(name), midi(name) + 12], 110)
-    drum.note(T(n), F(1), KICK, 96 + 6 * (n - 17))
-    drum.note(T(n) + 3, F(1), KICK, 88 + 6 * (n - 17))
-tuba.note(T(17), T(CUT_BAR) - T(17) - F(1, 4), "C2", 104)
-horns.note(T(17), T(CUT_BAR) - T(17) - F(1, 4), ["Db3", "F3", "Ab3"], 104)
+    drum.note(T(n), F(1), KICK, 96 + 6 * (n - 13))
+    drum.note(T(n) + 3, F(1), KICK, 88 + 6 * (n - 13))
+tuba.note(T(13), T(CUT_BAR) - T(13) - F(1, 4), "C2", 104)
+horns.note(T(13), T(CUT_BAR) - T(13) - F(1, 4), ["Db3", "F3", "Ab3"], 104)
 for clip in (horns, tuba):
-    clip.cc11 += [(T(17), 60), (T(CUT_BAR) - F(1, 4), 127), (T(CUT_BAR) - F(1, 8), 20)]
-bones.cc11 += [(T(17), 127)]
+    clip.cc11 += [(T(13), 60), (T(CUT_BAR) - F(1, 4), 127), (T(CUT_BAR) - F(1, 8), 20)]
+bones.cc11 += [(T(13), 127)]
+
+# ---- The machine: staccato celli in eighths, 3 + 2, the whole loop but the cut -----------------------------
+# Jon, 2026-11-29: "still a bit too empty". The eighths keep the room moving under the
+# swells: C on the three, D flat on the two, the first of each group accented.
+for n in range(1, END_BAR):
+    if n == CUT_BAR:
+        continue
+    loud = {"weight": 70, "call": 74, "collision": 86, "aftermath": 70}[SECTION[n]]
+    for e in range(10):
+        pitch = "C3" if e < 6 else "Db3"
+        accent = e in (0, 6)
+        engine.note(T(n) + F(e, 2), F(2, 5), pitch, loud + (14 if accent else 0))
+# The field drum under the call and the collision: the three and the two, then rolls.
+for n in range(5, CUT_BAR):
+    loud = 60 if n < 9 else (70 if n < 13 else 82)
+    for e in range(10):
+        if e in (0, 3, 6, 8) or (n >= 13 and e % 2):
+            field.note(T(n) + F(e, 2), F(1, 4), SNARE, loud + (14 if e in (0, 6) else 0))
 # The bar before the cut: the timpani on every beat, then faster.
 for b in range(3):
     timpani.note(T(CUT_BAR - 1) + b, F(1, 2), "C3", 90 + 3 * b)
@@ -213,7 +235,7 @@ for clip in (tuba, bones, horns):
     clip.cc11 += [(T(CUT_BAR), 127), (T(CUT_BAR) + F(1, 2), 28)]
 
 # Nothing rings past the end of the loop.
-for clip in (tick, basses, celli, timpani, drum, tuba, bones, horns):
+for clip in (tick, engine, field, basses, celli, timpani, drum, tuba, bones, horns):
     clip.events = [(t, min(d, T(END_BAR) - t), ps, v) for t, d, ps, v in clip.events if t < T(END_BAR)]
 for clip in (tuba, bones, horns):
     clip.cc11.insert(0, (F(0), 28))
@@ -233,7 +255,8 @@ def vcsl(path: str) -> str:
 
 
 #: Group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"tick": 10.0, "low_strings": 0.0, "brass": 4.0, "drums": 3.0}
+#: Jon, 2026-11-29, on the woodblock: "Maybe low the volume on it a bit": 10 dB was its gain.
+GAIN = {"tick": 6.0, "low_strings": 0.0, "engine": 1.0, "brass": 4.0, "drums": 3.0, "field": 0.0}
 form = "\n".join(
     f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {e}, density: {d}, loopable: true, role: '{role}'}}"
     for (name, a, b), e, d, role in zip(FORM, (0.45, 0.6, 0.9, 0.35), (0.4, 0.55, 0.8, 0.3), (
@@ -257,10 +280,10 @@ description: >-
   grinds C against D flat, low brass that swells into D flat over C and is
   cut off, and a rising call on horns and trombones; in the collision
   everything stops but the tick, then the iron goes on. The tick and the
-  iron run the whole loop, so it has no seam. C Phrygian, 66 BPM. Generated
+  iron run the whole loop, so it has no seam. C Phrygian, 72 BPM. Generated
   by dev/compose_history_atlantic_no_return.py: edit that, not this file.
 notes:
-  - 'Form: weight 1-8, call 9-16, collision 17-20 (the cut at bar 20), aftermath 21-24; bar 24 leads into bar 1 as bar 8 leads into bar 9.'
+  - 'Form: weight 1-4, call 5-12, collision 13-16 (the cut at bar 16), aftermath 17-20; bar 20 leads into bar 1 as bar 4 leads into bar 5. Staccato celli run eighths in 3 + 2 through all of it but the cut.'
   - 'Every melody here is original. The previous lament is scores/archive/history_atlantic_no_return_v1.music.yaml.'
   - 'The D flat chords over the C basses are the point; harmony audits will flag them.'
 seed: 1787
@@ -277,6 +300,8 @@ harmony:
   progression: [{", ".join(PROG)}]
 instruments:
   - {{name: tick, group: tick, is_drum: true, volume: 100, pan: 70, expression: 100, {vcsl("Idiophones/Struck Idiophones/Woodblock")}}}
+  - {{name: engine, group: engine, program: cello, volume: 104, pan: 52, expression: 104, {sfz("strings.celli_staccato")}}}
+  - {{name: field, group: field, is_drum: true, volume: 100, pan: 72, expression: 100, {sfz("orchestra.snare_march")}}}
   - {{name: basses, group: low_strings, program: contrabass, volume: 108, pan: 64, expression: 108, {sfz("strings.basses")}}}
   - {{name: celli, group: low_strings, program: cello, volume: 104, pan: 58, expression: 104, {sfz("strings.celli")}}}
   - {{name: timpani, group: drums, program: timpani, volume: 104, pan: 64, expression: 106, {sfz("orchestra.timpani")}}}
@@ -286,6 +311,8 @@ instruments:
   - {{name: horns, group: brass, program: french_horn, volume: 104, pan: 56, expression: 127, {sfz("orchestra.horns_sustain")}}}
 parts:
 {part("tick_part", "tick", tick)}
+{part("engine_part", "engine", engine)}
+{part("field_part", "field", field)}
 {part("basses_part", "basses", basses)}
 {part("celli_part", "celli", celli)}
 {part("timpani_part", "timpani", timpani)}
@@ -297,6 +324,8 @@ processing:
   groups:
 {chain("tick", 300, 0.08, 0.6)}
 {chain("low_strings", 40, 0.18, 2.0)}
+{chain("engine", 60, 0.12, 1.2)}
+{chain("field", 120, 0.14, 1.2)}
 {chain("brass", 50, 0.2, 2.2)}
 {chain("drums", 30, 0.2, 2.4)}
   master:
@@ -309,7 +338,7 @@ processing:
 playback:
   layers:
     ledger: [tick]
-    weight: [low_strings, brass, drums]
+    weight: [low_strings, engine, brass, drums, field]
   sections:
     - {{id: song, form: [weight, call, collision, aftermath], loop: true}}
 """

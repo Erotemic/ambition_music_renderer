@@ -35,7 +35,7 @@ instruments:
   - {name: skank, group: skank, program: clean_guitar, volume: 100, pan: 44, expression: 104, controls: {100: 126}, instrument_backend: {kind: sfz, optional: false, library_ref: guitar.clean}}
   - {name: organ, group: organ, program: drawbar_organ, volume: 100, pan: 86, expression: 104, instrument_backend: {kind: surge, patch: 'Keys/Organ 1'}}
   - {name: bass, group: bass, program: fingered_bass, volume: 116, pan: 64, expression: 116, tuning_correction: {mode: global, cents: -9.0}, instrument_backend: {kind: sfz, optional: false, library_ref: bass.swag}}
-  - {name: lead, group: lead, program: lead_square, volume: 100, pan: 64, expression: 104, tuning_correction: {mode: global, cents: 9.8}, instrument_backend: {kind: surge, patch: 'Leads/Classic Lead 2'}}
+  - {name: lead, group: lead, program: clean_guitar, volume: 104, pan: 64, expression: 112, controls: {100: 0, 107: 0}, instrument_backend: {kind: sfz, sfz_glob: '**/Shinyguitar/Shinyguitar/Programs/electric_one.sfz', settings: {fold_to_range: false}}}
   - {name: trumpet, group: brass, program: trumpet, volume: 108, pan: 74, expression: 112, tuning_correction: {mode: curve, interpolation: linear, max_abs_cents: 50, points: {55: 0, 60: 10, 61: 10, 62: 10, 63: 6, 64: 8, 65: 9, 67: 4, 74: 7, 79: 0}}, instrument_backend: {kind: sfz, optional: false, library_ref: orchestra.trumpets_staccato}}
   - {name: bones, group: brass, program: trombone, volume: 104, pan: 54, expression: 108, tuning_correction: {mode: curve, interpolation: linear, max_abs_cents: 50, points: {52: 0, 54: 21, 55: 0}}, instrument_backend: {kind: sfz, optional: false, library_ref: orchestra.trombones_staccato}}
   - {name: kit, group: drums, is_drum: true, volume: 116, pan: 64, expression: 114, instrument_backend: {kind: sfz, optional: false, library_ref: drums.muldjord}}
@@ -1038,8 +1038,12 @@ processing:
     skank:
       chain:
         - {processor: highpass, cutoff_hz: 220}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 3000, q: 0.7, db: -4.0}
+        - {processor: lowpass, cutoff_hz: 4800}
         - {processor: reverb, wet: 0.16, decay_seconds: 1.2}
-        - {processor: gain, gain_db: 10.5}
+        - {processor: gain, gain_db: 9.0}
     organ:
       chain:
         - {processor: highpass, cutoff_hz: 160}
@@ -1047,27 +1051,48 @@ processing:
     bass:
       chain:
         - {processor: highpass, cutoff_hz: 32}
-        - {processor: gain, gain_db: 6.0}
+        - {processor: gain, gain_db: 9.0}
     lead:
       chain:
+        - processor: lv2
+          plugin_uri: http://guitarix.sourceforge.net/plugins/gx_redeye#chump
+          binary: lv2apply
+          channel_mode: dual_mono
+          params: {Gain: 0.34, Tone: 0.58, Volume: 0.5}
         - {processor: highpass, cutoff_hz: 200}
-        - {processor: reverb, wet: 0.2, decay_seconds: 1.6}
-        - {processor: gain, gain_db: -16.0}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 2800, q: 0.7, db: -2.5}
+        - {processor: lowpass, cutoff_hz: 5500}
+        - {processor: compressor, threshold_db: -22.0, ratio: 2.4, attack_ms: 6.0, release_ms: 100.0, makeup_db: 2.0}
+        - processor: pedalboard
+          effects:
+            - {effect: delay, delay_ms: 562, feedback: 0.3, mix: 0.16}
+        - {processor: reverb, wet: 0.16, decay_seconds: 1.6}
+        - {processor: gain, gain_db: 7.0}
     brass:
       chain:
         - {processor: highpass, cutoff_hz: 140}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 3000, q: 0.7, db: -4.0}
+        - {processor: lowpass, cutoff_hz: 6000}
         - {processor: reverb, wet: 0.14, decay_seconds: 1.0}
-        - {processor: gain, gain_db: 7.0}
+        - {processor: gain, gain_db: 6.0}
     drums:
       chain:
         - {processor: highpass, cutoff_hz: 30}
         - {processor: reverb, wet: 0.1, decay_seconds: 1.0}
-        - {processor: gain, gain_db: 0.0}
+        - {processor: gain, gain_db: 4.0}
     slit:
       chain:
         - {processor: highpass, cutoff_hz: 120}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 3000, q: 0.7, db: -3.0}
+        - {processor: lowpass, cutoff_hz: 5000}
         - {processor: reverb, wet: 0.18, decay_seconds: 1.2}
-        - {processor: gain, gain_db: 8.0}
+        - {processor: gain, gain_db: 6.0}
   master:
     chain:
       - {processor: highpass, cutoff_hz: 30}

@@ -12,8 +12,8 @@ fit." and "at 1:22 its so shrill!" It was a 7/4 drone with a flute.
 This version is bhangra-disco, the dance music of the South Asian diaspora:
 a dhol rhythm (a frame drum for the bass head, a darbuka for the treble)
 over a four-on-the-floor kit with claps, disco octaves on the bass, a
-tumbi-style riff on the plucked psaltery, a synth lead that bends into its
-notes, and a violin section that doubles the chorus and runs between
+tumbi-style riff on the plucked psaltery, the tune on a clean archtop guitar,
+and a violin section that doubles the chorus and runs between
 phrases the way film-song strings do. There is no held low string anywhere,
 and the violins stay at or below B5 behind a low-pass.
 Every melody is original.
@@ -23,9 +23,9 @@ The dhol, the kit, the bass and the tumbi run the whole file (the kit
 drops out for the break), so the loop point is a chorus landing on the
 groove, exactly as at bar 49.
   groove    1-8    the tumbi riff over the dhol and the kit
-  verse     9-16   the synth tune
-  hook     17-24   the chorus: synth and violins together
-  break    25-32   the kit drops out: dhol, claps and tumbi; the synth
+  verse     9-16   the guitar tune
+  hook     17-24   the chorus: guitar and violins together
+  break    25-32   the kit drops out: dhol, claps and tumbi; the guitar
                    calls and the violins answer; a dhol roll into
   verse2   33-40   the tune, the violins in a counter-line
   hook2    41-48   the chorus
@@ -164,7 +164,7 @@ HOOK = [
     [(0, 1.5, "G5", 100), (1.5, 0.5, "F#5", 0), (2, 1, "E5", 0), (3, 1, "B4", 0)],
     [(0, 1, "C#5", 0), (1, 1, "E5", 0), (2, 2, "A5", 200)],
 ]
-#: The break: the synth calls (bars 1 and 5), the violins answer (bars 3 and 7).
+#: The break: the guitar calls (bars 1 and 5), the violins answer (bars 3 and 7).
 CALL = {0: [(0, 0.5, "D5", 0), (0.5, 0.5, "E5", 0), (1, 1, "F#5", 200), (2, 2, "A5", 100)],
         4: [(0, 0.5, "F#5", 0), (0.5, 0.5, "G5", 0), (1, 1, "A5", 200), (2, 2, "C6", 200)]}
 ANSWER = {2: [(0, 0.5, "A5", 0), (0.5, 0.5, "G5", 0), (1, 1, "F#5", 0), (2, 1, "E5", 0), (3, 1, "D5", 0)],
@@ -201,12 +201,12 @@ def play(tune, first_bar: int, clip: Clip, vel: int, bend: bool = True, legato=F
 
 
 for first in (9, 33):
-    play(VERSE, first, lead, 96)
+    play(VERSE, first, lead, 96, bend=False)
 for first in (17, 41, 57):
-    play(HOOK, first, lead, 98)
+    play(HOOK, first, lead, 98, bend=False)
     play(HOOK, first, violins, 92, bend=False)
 for k, bar in CALL.items():
-    play([bar], 25 + k, lead, 98)
+    play([bar], 25 + k, lead, 98, bend=False)
 for k, bar in ANSWER.items():
     play([bar], 25 + k, violins, 94, bend=False)
 
@@ -330,9 +330,36 @@ def surge(patch: str) -> str:
 
 
 #: Surge's Classic Lead 2 is about 10 cents flat (`cue tuning_audit`, 2026-11-04).
-LEAD_TUNING = "tuning_correction: {mode: global, cents: 9.8}, "
+#: Jon, 2026-11-29: "The bass doesn't sound great, I think its the instrumentation ... The
+#: melody doesn't sound great either as an instrument." The Surge lead and the Fashion bass
+#: went: the tune is on the Shinyguitar archtop through a small clean amp (AI Dente's skank,
+#: 9.2), and the bass is the warm Baby Blue (AI Dente's bass). The guitar does not bend.
+SHINY = "instrument_backend: {kind: sfz, sfz_glob: '**/Shinyguitar/Shinyguitar/Programs/electric_one.sfz', settings: {fold_to_range: false}}"
+BABY_BLUE = "instrument_backend: {kind: sfz, sfz_glob: '**/BlackAndBlueBasses/Programs/04-babyblue_warm.sfz'}"
+CLEAN_AMP = """        - processor: lv2
+          plugin_uri: http://guitarix.sourceforge.net/plugins/gx_redeye#chump
+          binary: lv2apply
+          channel_mode: dual_mono
+          params: {Gain: 0.34, Tone: 0.58, Volume: 0.5}
+        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 2800, q: 0.8, db: -2.5}
+        - {processor: lowpass, cutoff_hz: 5500}
+        - {processor: compressor, threshold_db: -22.0, ratio: 2.4, attack_ms: 6.0, release_ms: 100.0, makeup_db: 2.0}
+        - processor: pedalboard
+          effects:
+            - {effect: chorus, rate_hz: 0.8, depth: 0.15, mix: 0.2}
+            - {effect: delay, delay_ms: 288, feedback: 0.2, mix: 0.12}
+"""
+#: The psaltery and the claps carried most of a mix that was 7 dB hotter between 2 and 5 kHz
+#: than Jon's favourite cues: both lose their top.
+TAME = """        - processor: parametric_eq
+          bands:
+            - {type: peak, hz: 3200, q: 0.7, db: -4.0}
+        - {processor: lowpass, cutoff_hz: 5500}
+"""
 #: Group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"lead": -12.5, "violins": 5.0, "tumbi": 5.0, "bass": 6.0, "kit": 4.0, "dhol": 6.0, "claps": 8.0}
+GAIN = {"lead": 11.0, "violins": 4.0, "tumbi": 7.0, "bass": -4.0, "kit": 3.0, "dhol": 3.0, "claps": 5.0}
 ENERGY = {"groove": 0.75, "verse": 0.75, "hook": 0.9, "break": 0.6, "verse2": 0.8, "hook2": 0.95, "groove2": 0.8,
           "hook3": 0.9}
 form = "\n".join(
@@ -356,7 +383,7 @@ description: >-
   The South Asia floor of the History dimension, from the Indus cities to the
   muslin weavers of Dhaka: bhangra-disco. A dhol rhythm over a
   four-on-the-floor kit with claps, disco octaves on the bass, a tumbi-style
-  riff on the plucked psaltery, a synth lead that bends into its notes, and a
+  riff on the plucked psaltery, the tune on a clean archtop guitar, and a
   violin section that doubles the chorus and runs between phrases. D
   Mixolydian, 104 BPM, swung. Generated by
   dev/compose_history_south_asia_monsoon_road.py: edit that, not this file.
@@ -378,10 +405,10 @@ harmony:
   cycle: false
   progression: [{", ".join(PROG)}]
 instruments:
-  - {{name: lead, group: lead, program: lead_square, volume: 100, pan: 60, expression: 104, {LEAD_TUNING}{surge("Leads/Classic Lead 2")}}}
+  - {{name: lead, group: lead, program: clean_guitar, volume: 104, pan: 60, expression: 112, controls: {{100: 0, 107: 0}}, {SHINY}}}
   - {{name: violins, group: violins, program: string_ensemble_1, volume: 104, pan: 72, expression: 108, {sfz("strings.violins_1")}}}
   - {{name: tumbi, group: tumbi, program: sitar, volume: 104, pan: 46, expression: 106, {vcsl("Chordophones/Zithers/Psaltery, Bowed and Plucked - Pluck")}}}
-  - {{name: bass, group: bass, program: fingered_bass, volume: 108, pan: 64, expression: 110, {sfz("bass.fashion")}}}
+  - {{name: bass, group: bass, program: fingered_bass, volume: 112, pan: 64, expression: 114, {BABY_BLUE}}}
   - {{name: kit, group: kit, is_drum: true, volume: 104, pan: 64, expression: 106, {sfz("drums.muldjord")}}}
   - {{name: dhol, group: dhol, is_drum: true, volume: 106, pan: 58, expression: 108, {vcsl("Membranophones/Struck Membranophones/Frame Drum")}}}
   - {{name: darbuka, group: dhol, is_drum: true, volume: 104, pan: 70, expression: 106, {vcsl("Membranophones/Struck Membranophones/Darbuka")}}}
@@ -397,13 +424,13 @@ parts:
 {part("claps_part", "claps", claps)}
 processing:
   groups:
-{chain("lead", 150, 0.14, 1.3)}
+{chain("lead", 150, 0.14, 1.3, CLEAN_AMP)}
 {chain("violins", 200, 0.2, 1.6, SOFT_TOP)}
-{chain("tumbi", 250, 0.12, 1.0)}
-{chain("bass", 35, 0, 0)}
+{chain("tumbi", 250, 0.12, 1.0, TAME)}
+{chain("bass", 35, 0, 0, "        - {processor: lowpass, cutoff_hz: 1800}\n        - {processor: compressor, threshold_db: -24.0, ratio: 3.0, attack_ms: 20.0, release_ms: 130.0, makeup_db: 2.0}\n")}
 {chain("kit", 30, 0.06, 0.8)}
 {chain("dhol", 40, 0.08, 0.9, PERC_COMP)}
-{chain("claps", 200, 0.14, 0.9, PERC_COMP)}
+{chain("claps", 200, 0.14, 0.9, PERC_COMP + TAME)}
   master:
     chain:
       - {{processor: highpass, cutoff_hz: 30}}

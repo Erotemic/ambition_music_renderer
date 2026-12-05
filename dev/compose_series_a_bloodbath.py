@@ -275,15 +275,34 @@ def vcsl(path: str) -> str:
 
 
 #: Group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"harmonica": 4.0, "violin": 7.0, "marcato": 0.0, "celli": 2.0, "basses": 4.5, "legato": -1.5, "piano": 0.0,
+GAIN = {"harmonica": 3.0, "violin": 5.0, "marcato": 0.0, "celli": 2.0, "basses": 4.5, "legato": -1.5, "piano": 0.0,
         "bass": -3.5, "drum": 3.5}
 form = "\n".join(
     f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {0.95 if name in ('blood', 'a3') else 0.75}, density: 0.75, loopable: true, role: '{name}'}}"
     for name, a, b in FORM)
 
 
+#: Jon, 2026-11-30: "Too shrill ... Loss pass might help." The violin and the
+#: harmonica put 8 dB more of the mix between 2 and 5 kHz than his favourite
+#: cues do, so the lead groups lose their bite there and everything above
+#: their tone; the marcato strings lose their top.
+TAME = {
+    "harmonica": (4300, -6.0, 2900),
+    "violin": (4600, -6.0, 3100),
+    "marcato": (6500, -2.5, 3000),
+    "legato": (6500, -2.0, 3000),
+}
+
+
 def chain(group: str, hp: int, wet: float, decay: float) -> str:
-    return (f"    {group}:\n      chain:\n        - {{processor: highpass, cutoff_hz: {hp}}}\n"
+    tame = ""
+    if group in TAME:
+        lp, cut, hz = TAME[group]
+        tame = (f"        - processor: parametric_eq\n          bands:\n"
+                f"            - {{type: peak, hz: {hz}, q: 0.6, db: {cut}}}\n"
+                f"            - {{type: high_shelf, hz: 6000, q: 0.7, db: -3.0}}\n"
+                f"        - {{processor: lowpass, cutoff_hz: {lp}}}\n")
+    return (f"    {group}:\n      chain:\n        - {{processor: highpass, cutoff_hz: {hp}}}\n" + tame
             + (f"        - {{processor: reverb, wet: {wet}, decay_seconds: {decay}}}\n" if wet else "")
             + f"        - {{processor: gain, gain_db: {GAIN[group]}}}")
 

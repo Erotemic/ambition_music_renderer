@@ -250,7 +250,12 @@ def curve(points: dict[int, float]) -> str:
 #: the staccato trombones' F#3 is 21 cents flat; Surge's Classic Lead 2 is
 #: about 10 cents flat.
 SWAG_TUNING = "tuning_correction: {mode: global, cents: -9.0}, "
-LEAD_TUNING = "tuning_correction: {mode: global, cents: 9.8}, "
+#: Jon heard the Surge lead as squeezy (Static Has a Favorite Song, 2026-12-05: "Not a fan of
+#: the lead instrument ... I prefer the guitar groove"). Here (5.3: "boring, and kinda bad in
+#: some spots") the tune is on the Shinyguitar archtop through a small clean amp with a dub
+#: delay, and the skank, the horns and the pate lose the top end that made the mix 7 dB hotter
+#: between 2 and 5 kHz than Jon's favourite cues.
+SHINY = "instrument_backend: {kind: sfz, sfz_glob: '**/Shinyguitar/Shinyguitar/Programs/electric_one.sfz', settings: {fold_to_range: false}}"
 TRUMPET_TUNING = {55: 0, 60: 10, 61: 10, 62: 10, 63: 6, 64: 8, 65: 9, 67: 4, 74: 7, 79: 0}
 BONES_TUNING = {52: 0, 54: 21, 55: 0}
 
@@ -268,7 +273,7 @@ def surge(patch: str) -> str:
 
 
 #: group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"skank": 10.5, "organ": -14.0, "bass": 6.0, "lead": -16.0, "brass": 7.0, "drums": 0.0, "slit": 8.0}
+GAIN = {"skank": 9.0, "organ": -14.0, "bass": 9.0, "lead": 7.0, "brass": 6.0, "drums": 4.0, "slit": 6.0}
 #: Shinyguitar's acoustic programs are silent while CC100 (pickup to microphone
 #: blend) is 0. The guitars set it, and every sampled backend here is not
 #: optional, so a silent one stops the render instead of falling back to General MIDI.
@@ -307,7 +312,7 @@ instruments:
   - {{name: skank, group: skank, program: clean_guitar, volume: 100, pan: 44, expression: 104, controls: {{100: 126}}, {sfz("guitar.clean")}}}
   - {{name: organ, group: organ, program: drawbar_organ, volume: 100, pan: 86, expression: 104, {surge("Keys/Organ 1")}}}
   - {{name: bass, group: bass, program: fingered_bass, volume: 116, pan: 64, expression: 116, {SWAG_TUNING}{sfz("bass.swag")}}}
-  - {{name: lead, group: lead, program: lead_square, volume: 100, pan: 64, expression: 104, {LEAD_TUNING}{surge("Leads/Classic Lead 2")}}}
+  - {{name: lead, group: lead, program: clean_guitar, volume: 104, pan: 64, expression: 112, controls: {{100: 0, 107: 0}}, {SHINY}}}
   - {{name: trumpet, group: brass, program: trumpet, volume: 108, pan: 74, expression: 112, {curve(TRUMPET_TUNING)}{sfz("orchestra.trumpets_staccato")}}}
   - {{name: bones, group: brass, program: trombone, volume: 104, pan: 54, expression: 108, {curve(BONES_TUNING)}{sfz("orchestra.trombones_staccato")}}}
   - {{name: kit, group: drums, is_drum: true, volume: 116, pan: 64, expression: 114, {sfz("drums.muldjord")}}}
@@ -326,6 +331,10 @@ processing:
     skank:
       chain:
         - {{processor: highpass, cutoff_hz: 220}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3000, q: 0.7, db: -4.0}}
+        - {{processor: lowpass, cutoff_hz: 4800}}
         - {{processor: reverb, wet: 0.16, decay_seconds: 1.2}}
         - {{processor: gain, gain_db: {GAIN["skank"]}}}
     organ:
@@ -338,12 +347,29 @@ processing:
         - {{processor: gain, gain_db: {GAIN["bass"]}}}
     lead:
       chain:
+        - processor: lv2
+          plugin_uri: http://guitarix.sourceforge.net/plugins/gx_redeye#chump
+          binary: lv2apply
+          channel_mode: dual_mono
+          params: {{Gain: 0.34, Tone: 0.58, Volume: 0.5}}
         - {{processor: highpass, cutoff_hz: 200}}
-        - {{processor: reverb, wet: 0.2, decay_seconds: 1.6}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 2800, q: 0.7, db: -2.5}}
+        - {{processor: lowpass, cutoff_hz: 5500}}
+        - {{processor: compressor, threshold_db: -22.0, ratio: 2.4, attack_ms: 6.0, release_ms: 100.0, makeup_db: 2.0}}
+        - processor: pedalboard
+          effects:
+            - {{effect: delay, delay_ms: 562, feedback: 0.3, mix: 0.16}}
+        - {{processor: reverb, wet: 0.16, decay_seconds: 1.6}}
         - {{processor: gain, gain_db: {GAIN["lead"]}}}
     brass:
       chain:
         - {{processor: highpass, cutoff_hz: 140}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3000, q: 0.7, db: -4.0}}
+        - {{processor: lowpass, cutoff_hz: 6000}}
         - {{processor: reverb, wet: 0.14, decay_seconds: 1.0}}
         - {{processor: gain, gain_db: {GAIN["brass"]}}}
     drums:
@@ -354,6 +380,10 @@ processing:
     slit:
       chain:
         - {{processor: highpass, cutoff_hz: 120}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3000, q: 0.7, db: -3.0}}
+        - {{processor: lowpass, cutoff_hz: 5000}}
         - {{processor: reverb, wet: 0.18, decay_seconds: 1.2}}
         - {{processor: gain, gain_db: {GAIN["slit"]}}}
   master:
