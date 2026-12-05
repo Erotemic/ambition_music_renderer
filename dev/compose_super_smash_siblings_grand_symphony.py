@@ -9,16 +9,26 @@ the other smash tunes." This one is built on the main theme's sibling call
 (D-A-C-D, then a falling answer, from super_smash_siblings_theme) and on
 the one thing siblings do best, which is try to top each other.
 
+The second version
+(scores/archive/super_smash_siblings_grand_symphony_v2.music.yaml) was shaped
+like a concert piece: a four-bar intro, a summit that broke into D major with
+the choir and a bass drum on every beat, and a louder finale. A stage track
+loops for as long as the match lasts, so this one is a cycle. It stays in D
+minor at one tempo and one level, starts straight on the call, and varies by
+who carries the tune.
+
 D minor, 4/4 at 152, for a full orchestra: galloping staccato violins and
-celli, brass, timpani, a marching snare, cymbals, a choir at the summit.
-  intro     1-4    the gallop, the timpani, a brass blast on the call's head
-  theme     5-12   the call in trumpets and horns and a soaring reply, twice
-  relay    13-20   F major: the violins and the xylophone run the relay
-  rivalry  21-28   the siblings top each other: the call's head climbs a step
+celli, brass, timpani, a marching snare, cymbals, a choir in the half-speed
+section.
+  theme     1-8    the call in trumpets and horns and a soaring reply, twice
+  relay     9-16   the violins and the xylophone run the relay (on F, C, Dm, Bb)
+  rivalry  17-24   the siblings top each other: the call's head climbs a step
                    at a time, trumpets against violins, then a unison run
-  summit   29-36   the call in D major at half speed, the choir, the whole band
-  finale   37-44   the call and reply in D minor again, the turnaround to bar 1
-44 bars, about 69 s.
+  broad    25-32   the call at half speed in D minor, the choir under it
+  swap     33-40   the call and reply again with the parts swapped: violins
+                   call, trumpets reply, trombones underneath; a timpani roll
+                   runs into bar 1
+40 bars, about 63 s.
 """
 
 from __future__ import annotations
@@ -82,16 +92,16 @@ def T(n) -> F:
     return F(BEATS) * (F(n) - 1)
 
 
-FORM = [("intro", 1, 5), ("theme", 5, 13), ("relay", 13, 21), ("rivalry", 21, 29), ("summit", 29, 37),
-        ("finale", 37, 45)]
-END_BAR = 45
+FORM = [("theme", 1, 9), ("relay", 9, 17), ("rivalry", 17, 25), ("broad", 25, 33), ("swap", 33, 41)]
+END_BAR = 41  # bars 41-42 are the silent ring the loop's tail fills
+RING_END = 43
 SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
 START = {name: a for name, a, _ in FORM}
 CALL_REPLY = ["Dm", "Gm", "Bb", "A"] * 2
 #: One chord per half bar; a bar written as "X|Y" changes on beat 3.
-BARS = {"intro": ["Dm", "Dm", "Bb", "A"], "theme": CALL_REPLY, "relay": ["F", "C", "Dm", "Bb", "F", "C", "Bb", "A"],
+BARS = {"theme": CALL_REPLY, "relay": ["F", "C", "Dm", "Bb", "F", "C", "Bb", "A"],
         "rivalry": ["Dm", "F", "Gm", "A7", "Bb", "C", "A", "A"],
-        "summit": ["D|A", "D|A", "G|Bm", "G|D", "G", "A", "Bm|G", "A"], "finale": CALL_REPLY}
+        "broad": ["Dm|C", "Dm|F", "Gm|Bb", "Gm", "Gm", "A", "Dm|Bb", "A"], "swap": CALL_REPLY}
 HALVES = []
 for name, _, _ in FORM:
     for bar in BARS[name]:
@@ -124,18 +134,12 @@ RELAY = [
     [(0, E, "D6"), (E, E, "C6"), (1, E, "Bb5"), (F(3, 2), E, "A5"), (2, 1, "G5"), (3, 1, "F5")],
     [(0, 1, "E5"), (1, 1, "C#5"), (2, 2, "A4")],
 ]
-SUMMIT_CADENCE = [(0, 0, 1, "B4"), (0, 1, 1, "D5"), (0, 2, 2, "G5"),
-                  (1, 0, F(3, 2), "A5"), (1, F(3, 2), E, "E5"), (1, 2, 2, "C#5"),
-                  (2, 0, F(3, 2), "F#5"), (2, F(3, 2), E, "D5"), (2, 2, 2, "B4"),
-                  (3, 0, 2, "C#5"), (3, 2, 1, "E5"), (3, 3, 1, "A5")]
-
-
-def major(name: str) -> str:
-    """The call in D major: F, C and Bb raised."""
-    return {"F": "F#", "C": "C#", "Bb": "B"}.get(name[:-1], name[:-1]) + name[-1]
-
-
-SUMMIT_CALL = [(bar * 2 + int(beat * 2) // BEATS, (beat * 2) % BEATS, length * 2, major(name)) for bar, beat, length, name in CALL]
+BROAD_CADENCE = [(0, 0, 1, "Bb4"), (0, 1, 1, "D5"), (0, 2, 2, "G5"),
+                 (1, 0, F(3, 2), "A5"), (1, F(3, 2), E, "E5"), (1, 2, 2, "C#5"),
+                 (2, 0, F(3, 2), "F5"), (2, F(3, 2), E, "D5"), (2, 2, 2, "Bb4"),
+                 (3, 0, 2, "C#5"), (3, 2, 1, "E5"), (3, 3, 1, "A5")]
+#: The call at half speed, still in D minor.
+BROAD_CALL = [(bar * 2 + int(beat * 2) // BEATS, (beat * 2) % BEATS, length * 2, name) for bar, beat, length, name in CALL]
 
 trumpets = Clip(0.003, 4, midi("F#3"), midi("D6"))
 horns = Clip(0.004, 4, midi("A2"), midi("F5"))
@@ -210,18 +214,24 @@ def play_keys(clip: Clip, a: int, notes, vel: int, legato=F(9, 10)):
 
 
 # ---- The tunes -------------------------------------------------------------------------------------
-play(trumpets, 3, CALL[:4], 104)  # the intro's teaser: the head alone
-for name in ("theme", "finale"):
-    a = START[name]
-    loud = 6 if name == "finale" else 0
-    play(trumpets, a, CALL, 98 + loud)
-    play(horns, a, CALL, 92 + loud)
-    play(violins, a + 2, REPLY, 94 + loud)
-    play(horns, a + 2, REPLY, 86 + loud, shift=-12)
-    play(violins, a + 4, CALL, 96 + loud, shift=12)
-    play(trombones, a + 4, CALL, 90 + loud, shift=-12)
-    play(trumpets, a + 6, REPLY, 100 + loud)
-    play(violins, a + 6, REPLY, 90 + loud, shift=12)
+a = START["theme"]
+play(trumpets, a, CALL, 98)
+play(horns, a, CALL, 92)
+play(violins, a + 2, REPLY, 94)
+play(horns, a + 2, REPLY, 86, shift=-12)
+play(violins, a + 4, CALL, 96, shift=12)
+play(trombones, a + 4, CALL, 90, shift=-12)
+play(trumpets, a + 6, REPLY, 100)
+play(violins, a + 6, REPLY, 90, shift=12)
+a = START["swap"]  # the same, the parts swapped
+play(violins, a, CALL, 96, shift=12)
+play(trombones, a, CALL, 88, shift=-12)
+play(trumpets, a + 2, REPLY, 98)
+play(horns, a + 2, REPLY, 88)
+play(trumpets, a + 4, CALL, 96)
+play(xylo, a + 4, CALL, 76, shift=12, mark=False)
+play(violins, a + 6, REPLY, 94, shift=12)
+play(horns, a + 6, REPLY, 86, shift=-12)
 
 a = START["relay"]
 play(violins, a, bar_tune(RELAY), 94)
@@ -238,19 +248,19 @@ for i, name in enumerate(RUN):
 for clip, shift, vel in ((trumpets, 0, 110), (violins, 12, 104), (horns, -12, 100)):
     play(clip, a + 6, [(1, 3, 1, "A5")], vel, shift=shift)
 
-a = START["summit"]
-play(trumpets, a, SUMMIT_CALL, 104)
-play(horns, a, SUMMIT_CALL, 98)
-play(violins, a, SUMMIT_CALL, 100, shift=12)
-play(trumpets, a + 4, SUMMIT_CADENCE, 106)
-play(violins, a + 4, SUMMIT_CADENCE, 100, shift=12)
-play(horns, a + 4, SUMMIT_CADENCE, 94, shift=-12)
+a = START["broad"]
+play(trumpets, a, BROAD_CALL, 92)
+play(horns, a, BROAD_CALL, 84)
+play(violins, a, BROAD_CALL, 86, shift=12)
+play(trumpets, a + 4, BROAD_CADENCE, 92)
+play(violins, a + 4, BROAD_CADENCE, 86, shift=12)
+play(horns, a + 4, BROAD_CADENCE, 80, shift=-12)
 
 # ---- The orchestra ---------------------------------------------------------------------------------
 for n in range(1, END_BAR):
     t, section = T(n), SECTION[n]
     k = n - START[section]
-    big = section in ("theme", "summit", "finale", "rivalry")
+    big = section != "relay"
     for half in (0, 1):
         chord = chord_at(n, 2 * half)
         h = t + 2 * half
@@ -275,51 +285,49 @@ for n in range(1, END_BAR):
             v = clear(tones(chord, midi("D4"), midi("A4")), n, half)
             for beat in (E, 1 + E):
                 chops.note(h + beat, S, v, 74)
-        # Pads: horns in the relay, trombones in the big sections, the choir at the summit.
+        # Pads: horns in the relay, trombones under the tune, the choir in the broad section.
         if section == "relay":
             horns.note(h, F(19, 10), clear(tones(chord, midi("A3"), midi("F4")), n, half)[:3], 70)
-        if section in ("theme", "finale", "summit") and not (section != "summit" and k in (4, 5)):
+        if section in ("theme", "swap", "broad") and not (section != "broad" and k in (4, 5)) \
+                and not (section == "swap" and k in (0, 1)):
             trombones.note(h, F(9, 5), clear(tones(chord, midi("A2"), midi("D4")), n, half)[:3], 80)
-        if section == "summit" or (section == "finale" and k >= 4):
-            choir.note(h, F(19, 10), clear(tones(chord, midi("A3"), midi("A4")), n, half), 86)
+        if section == "broad":
+            choir.note(h, F(19, 10), clear(tones(chord, midi("A3"), midi("A4")), n, half), 74)
     # Timpani: the root (or nearest tonic or dominant) on the downbeat; boom-boom into the next bar.
     chord = chord_at(n)
     tp = min((p for p in range(midi("D2"), midi("A3") + 1) if p % 12 == NOTE[CHORD[chord][0]]), default=midi("D2"))
     if section != "relay" or k % 2 == 0:
         timp.note(t, F(1), tp, 104 if big else 86)
     if big:
-        timp.note(t + 3, E, tp, 88)
-        timp.note(t + F(7, 2), E, tp, 96)
-    if n in (START["rivalry"] - 1, START["summit"] - 1, END_BAR - 1):
+        late = CHORD[chord_at(n, 2)][0]
+        tp2 = min((p for p in range(midi("D2"), midi("A3") + 1) if p % 12 == NOTE[late]), default=tp)
+        timp.note(t + 3, E, tp2, 88)
+        timp.note(t + F(7, 2), E, tp2, 96)
+    if n in (START["rivalry"] - 1, START["broad"] - 1, END_BAR - 1):
         for i in range(8):
             timp.note(t + 2 + i * S, S, midi("A2"), 80 + 3 * i)
-    # Snare: a march in the relay and the rivalry, the backbeat elsewhere, rolls into the big sections.
+    # Snare: a march in the relay and the rivalry, the backbeat elsewhere, a fill at each eight-bar seam.
     if section in ("relay", "rivalry"):
         for i, (beat, vel) in enumerate(((0, 96), (E + S, 70), (1, 80), (2, 90), (2 + E, 72), (2 + E + S, 72), (3, 84), (3 + E, 70))):
             snare.note(t + beat, S, HIT, vel)
     elif big:
         for beat in (1, 3):
             snare.note(t + beat, S, HIT, 92)
-    if n in (4, START["relay"] - 1, START["summit"] - 1, START["finale"] - 1, END_BAR - 1):
+    if n in (START["relay"] - 1, START["broad"] - 1, START["swap"] - 1, END_BAR - 1):
         for i in range(16):
-            snare.note(t + 2 + i * F(1, 8), F(1, 8), HIT, 60 + 3 * i)
+            snare.note(t + 2 + i * F(1, 8), F(1, 8), HIT, 72 + i)
     # Bass drum and cymbals.
     if big:
-        for beat in ((0, 1, 2, 3) if section == "summit" else (0, 2)):
+        for beat in (0, 2):
             bd.note(t + beat, F(1), HIT, 100 if beat == 0 else 88)
-    if k == 0 or (section == "summit" and k % 2 == 0) or n == 3:
-        cym.note(t, F(2), HIT, 104 if section != "intro" else 92)
+    if k == 0:
+        cym.note(t, F(2), HIT, 100)
 
 ALL = {"trumpets": trumpets, "horns": horns, "trombones": trombones, "tuba": tuba, "violins": violins,
        "gallop": gallop, "chops": chops, "celli": celli, "basses": basses, "choir": choir, "xylo": xylo,
        "timp": timp, "snare": snare, "cym": cym, "bd": bd}
 for clip in ALL.values():
     clip.events = [(t, min(d, T(END_BAR) - t), ps, v) for t, d, ps, v in clip.events if t < T(END_BAR)]
-#: The last beat belongs to the rolls, the gallop and the celli: every held voice stops before it,
-#: so the loop's join cuts nothing that is still sounding.
-CUT = T(END_BAR) - 1
-for clip in (trumpets, horns, trombones, tuba, violins, choir, basses, xylo, chops):
-    clip.events = [(t, min(d, CUT - t), ps, v) for t, d, ps, v in clip.events if t < CUT]
 
 
 def part(pid: str, instrument: str, clip: Clip) -> str:
@@ -352,10 +360,12 @@ def chain(group: str, hp: int, wet: float, decay: float, lowpass: int = 0, pos: 
             + f"        - {{processor: balance, position: {pos}}}")
 
 
-ENERGY = {"intro": 0.6, "theme": 0.85, "relay": 0.7, "rivalry": 0.85, "summit": 1.0, "finale": 0.9}
+ENERGY = {"theme": 0.85, "relay": 0.8, "rivalry": 0.85, "broad": 0.85, "swap": 0.85}
 form = "\n".join(
     f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {ENERGY[name]}, density: 0.8, loopable: true, role: '{name}'}}"
-    for name, a, b in FORM)
+    for name, a, b in FORM) + (
+    f"\n  - {{id: ring, from: {{bar: {END_BAR}, beat: 1}}, to: {{bar: {RING_END}, beat: 1}}, energy: 0.1, density: 0.0,"
+    " role: 'silence: the loop tail, the reverb rings into it and is added onto bar 1'}")
 harmony = "\n".join(f"    - {{bar: {i // 2 + 1}, beat: {1 + 2 * (i % 2)}, chord: '{c}'}}"
                     for i, c in enumerate(HALVES) if i == 0 or c != HALVES[i - 1] or i % 2 == 0)
 
@@ -364,21 +374,21 @@ id: super_smash_siblings_grand_symphony
 title: The Distance Starts Losing - Grand Symphony
 description: >-
   The Super Smash Siblings grand symphony, built on the main theme's
-  sibling call: D minor at 152 for a full orchestra. The call and a soaring
-  reply in the brass over galloping strings; an F major relay for violins
-  and xylophone; a rivalry where trumpets and violins top each other a step
-  at a time; the call at half speed in D major with the choir; the call
-  again in D minor and a turnaround to the top. Generated by
+  sibling call: D minor at 152 for a full orchestra, a steady stage loop.
+  The call and a soaring reply in the brass over galloping strings; a
+  relay for violins and xylophone; a rivalry where trumpets and violins top
+  each other a step at a time; the call at half speed with the choir under
+  it; the call and reply again with the parts swapped. Generated by
   dev/compose_super_smash_siblings_grand_symphony.py: edit that, not this file.
 notes:
-  - 'Form: intro 1-4, theme 5-12, relay 13-20, rivalry 21-28, summit 29-36, finale 37-44; the whole file loops.'
+  - 'Form: theme 1-8, relay 9-16, rivalry 17-24, broad 25-32, swap 33-40, ring 41-42 (the silent loop tail).'
   - 'The sibling call comes from super_smash_siblings_theme; every other melody is original.'
 seed: 2026120516
 timebase: {{ppq: 960}}
 meter: 4/4
 tempo: {BPM}
 key: {{tonic: D, mode: minor}}
-end: {{bar: {END_BAR}, beat: 1}}
+end: {{bar: {RING_END}, beat: 1}}
 form:
 {form}
 harmony:
@@ -436,7 +446,7 @@ playback:
     bed: [gallop, chops, celli, basses, tuba, trombones, timp, snare, cym, bd]
     tune: [trumpets, horns, violins, choir, xylo]
   sections:
-    - {{id: symphony, form: [{", ".join(n for n, _, _ in FORM)}], loop: true}}
+    - {{id: symphony, form: [{", ".join(n for n, _, _ in FORM)}], loop: true, tail: ring}}
 """
 write_score(OUT, score)
 print(f"wrote {OUT}: {END_BAR - 1} bars, about {(END_BAR - 1) * BEATS * 60 / BPM:.0f} s")

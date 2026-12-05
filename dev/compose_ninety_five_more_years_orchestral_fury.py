@@ -6,23 +6,28 @@ The first version (scores/archive/ninety_five_more_years_orchestral_fury_v1.musi
 built an orchestral anger cue around a 32-bar piano piece, the cue's spine,
 which it kept note for note at bars 5-36; Jon gave it 5.0: "Really wants major
 polish / rework." The piano stays exactly as it was (this script reads its 483
-notes from the archived first version), and everything around it is new and
-made literal. The cue is about a copyright term that keeps being extended:
-the brass shout the title in its speech rhythm (NINE-ty-FIVE more YEARS), a
-rubber stamp (a bass drum and a woodblock) comes down on every renewal, the
-claves type the fine print with a bell at the end of each line, the horns
-protest, a fanfare celebrates a victory that is not one, a tuba says
-DE-NIED, and the coda renews the whole thing again, faster.
+notes from the archived first version). The cue is about a copyright term
+that keeps being extended: the brass shout the title in its speech rhythm
+(NINE-ty-FIVE more YEARS), a rubber stamp (a bass drum and a woodblock)
+comes down at the end of each line, the claves type the fine print, the
+horns protest.
 
-4/4, quarter = 168, pushing to 184 from bar 40. D minor. 48 bars, about 66 s.
-  cease     1-4    the motto, hammered chords, the rage cell, a stamp
-  fine      5-8    the piano alone with the typed fine print and a mumbling clarinet
-  renewal   9-16   a staccato string engine, RE-NEWED stabs and stamps, the motto
-  protest  17-24   the horns and trombones sing a protest over a snare march
-  chase    25-32   3+3+2 string motors, trumpet triplets
-  victory  33-36   a fanfare and a glockenspiel, deflating into D minor
-  denied   37-40   DE-NIED on the tuba, a stamp, DE-NIED on the trombones, the rage cell
-  coda     41-48   renewed again: the motto on every chord, faster, a last stamp
+The second version
+(scores/archive/ninety_five_more_years_orchestral_fury_v2.music.yaml) wrapped
+the piano in a story: a four-bar opening blast, a fanfare that deflated, a
+tuba saying DE-NIED, and a coda that sped up from 168 to 184. Heard on a loop,
+those are events with no cause. So the loop is now the piano's own 32 bars at
+one tempo, and the orchestra changes its clothes every eight bars over it; the
+engine (basses in 3+3+2 eighths, the timpani, the snare) never stops, and the
+motto and the stamp recur as motifs rather than plot. The piano's last bar is
+D minor and so is its first, so the end runs straight into the start.
+
+4/4, quarter = 168 throughout. D minor. 32 bars, about 46 s.
+  fine      1-4    the typed fine print and a mumbling clarinet over the engine
+  renewal   5-12   a staccato string engine, RE-NEWED stabs and stamps, the motto
+  protest  13-20   the horns and trombones sing a protest over a snare march
+  chase    21-28   3+3+2 string motors, trumpet triplets
+  motto    29-32   the motto on the rage cell, hammered chords, a stamp into bar 1
 """
 
 from __future__ import annotations
@@ -89,18 +94,19 @@ def T(n) -> F:
     return F(BEATS) * (F(n) - 1)
 
 
-FORM = [("cease", 1, 5), ("fine", 5, 9), ("renewal", 9, 17), ("protest", 17, 25), ("chase", 25, 33),
-        ("victory", 33, 37), ("denied", 37, 41), ("coda", 41, 49)]
-END_BAR = 49
+FORM = [("fine", 1, 5), ("renewal", 5, 13), ("protest", 13, 21), ("chase", 21, 29), ("motto", 29, 33)]
+END_BAR = 33  # bars 33-34 are the silent ring the loop's tail fills
+RING_END = 35
+#: The piano spine sat at bars 5-36 of the first version; here it is the whole loop.
+SPINE_SHIFT = 4
 SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
 START = {name: a for name, a, _ in FORM}
-#: The first version's harmony for bars 1-40 (the piano's own changes at 5-36); a new coda.
-PROG = ["Dm", "Eb", "Gm", "A7", "Dm", "Bbmaj7", "C6", "A7",
+#: The piano's own changes, one chord a bar.
+PROG = ["Dm", "Bbmaj7", "C6", "A7",
         "Dm", "F", "Gm", "A7", "Bb", "C", "A7", "Dm",
         "Gm", "Eb", "F", "Dm", "Bbmaj7", "C7", "Am7", "A7",
         "Dm", "F", "Gm", "A7", "Bb", "C6", "A7", "Dm",
-        "Bbmaj7", "C7", "A7", "Dm", "Dm", "Bb", "Gm", "A7",
-        "Dm", "Eb", "Gm", "A7", "Dm", "Bb", "Gm", "A7"]
+        "Bbmaj7", "C7", "A7", "Dm"]
 assert len(PROG) == END_BAR - 1
 CHORD = {"Dm": ("D", "F", "A"), "Eb": ("Eb", "G", "Bb"), "Gm": ("G", "Bb", "D"), "A7": ("A", "C#", "E", "G"),
          "Bbmaj7": ("Bb", "D", "F", "A"), "C6": ("C", "E", "G", "A"), "F": ("F", "A", "C"), "Bb": ("Bb", "D", "F"),
@@ -141,7 +147,7 @@ _v1 = yaml.safe_load(ARCHIVE.read_text())
 SPINE = _v1["sections"][0]["layers"][0]["notes"]
 assert len(SPINE) == 483, len(SPINE)
 for bar0, beat, name, dur, vel in SPINE:
-    piano.note(T(bar0 + 1) + F(str(beat)), F(str(dur)), midi(name), vel)
+    piano.note(T(bar0 + 1 - SPINE_SHIFT) + F(str(beat)), F(str(dur)), midi(name), vel)
 
 
 def do_stamp(at, vel=110):
@@ -182,35 +188,26 @@ def rage(n: int, chord: str, vel: int, crescendo=False):
         vln2_st.note(T(n) + i * E, E * F(4, 5), r + 36 if r + 36 <= midi("E6") else r + 24, v - 10)
 
 
-# ---- cease (1-4) ------------------------------------------------------------------------------------
-motto(1, trumpets, midi("D5"), 104)
-motto(1, horns, midi("D4"), 98)
-for n in (1,):
-    basses.note(T(n), F(4), midi("D2"), 96)
-    celli.note(T(n), F(4), midi("D3"), 92)
-hammer(2, "Eb", 108)
-do_stamp(T(2) + 3)
-motto(3, trombones, midi("G3"), 102)
-motto(3, horns, midi("G3"), 96)
-basses.note(T(3), F(4), midi("G1"), 96)
-rage(4, "A7", 84, crescendo=True)
-for i in range(16):
-    snare.note(T(4) + i * S, S, HIT, 60 + 3 * i)
-cym.note(T(1), F(2), HIT, 108)
-timp.note(T(1), F(1), midi("D2"), 110)
-timp.note(T(3), F(1), midi("G2"), 104)
-for i in range(8):
-    timp.note(T(4) + 2 + i * S, S, midi("A2"), 74 + 4 * i)
-
-# ---- fine (5-8): the fine print, typed ---------------------------------------------------------------
-for n in range(5, 9):
+# ---- fine (1-4): the fine print, typed over the engine ---------------------------------------------------------------
+for n in range(1, 5):
     chord = PROG[n - 1]
+    r = root(chord, "C2")
+    for i in range(8):  # the engine keeps running under the typing, a little lighter
+        basses.note(T(n) + i * E, E * F(4, 5), r, 80 + (10 if i in (0, 3, 6) else 0))
+        if i % 2 == 1:
+            vln2_st.note(T(n) + i * E, F(1, 3), tones(chord, midi("A3"), midi("A4"), triad=True), 68)
+    for beat, vel in ((0, 88), (F(3, 2), 82), (3, 84)):
+        celli.note(T(n) + beat, F(1, 2), r + 12, vel)
+    horns.note(T(n), F(39, 10), tones(chord, midi("D3"), midi("D4"), triad=True), 52)  # a held brass floor, under the piano
+    timp.note(T(n), F(1), min((p for p in range(midi("D2"), midi("A3") + 1) if p % 12 == r % 12), default=midi("D2")), 84)
+    for beat in (1, 3):
+        snare.note(T(n) + beat, S, HIT, 70)
     # Typing: claves in sixteenths with gaps, a bell at the end of every other line.
     for i in range(16):
         if rng.random() < 0.55 and not (n % 2 == 0 and i >= 12):
             claves.note(T(n) + i * S, F(1, 8), 60 + rng.randint(0, 1), 58 + rng.randint(0, 18))
     if n % 2 == 0:
-        glock.note(T(n) + 3, F(1), midi("A6"), 92)
+        glock.note(T(n) + 3, F(1), midi("A5"), 80)  # the typewriter's bell, not too high
     # The small print: a clarinet mumbling staccato in its low register, chord tones and steps.
     pool = tones(chord, midi("D4"), midi("A4"))
     walk = pool[0]
@@ -218,10 +215,10 @@ for n in range(5, 9):
         if i in (0, 3, 6) or rng.random() < 0.5:
             walk = rng.choice([p for p in pool if abs(p - walk) <= 5] or pool)
             clarinet.note(T(n) + i * E, F(1, 4), walk, 62 + (8 if i in (0, 3, 6) else 0))
-do_stamp(T(8) + F(7, 2), 104)
+do_stamp(T(4) + F(7, 2), 104)
 
-# ---- renewal (9-16): the engine ---------------------------------------------------------------------
-for n in range(9, 17):
+# ---- renewal (5-12): the engine ---------------------------------------------------------------------
+for n in range(5, 13):
     chord = PROG[n - 1]
     r = root(chord, "C2")
     for i in range(8):
@@ -236,20 +233,20 @@ for n in range(9, 17):
     timp.note(T(n), F(1), timp_root, 96)
     for beat in (1, 3):
         snare.note(T(n) + beat, S, HIT, 84)
-    if n in (12, 14):  # RE-NEWED: two stabs and a stamp
+    if n in (8, 10):  # RE-NEWED: two stabs and a stamp
         hammer(n, chord, 104, beats=(2, 3))
         do_stamp(T(n) + 3)
-motto(16, trumpets, midi("D5"), 106)
-motto(16, horns, midi("D4"), 100)
-cym.note(T(9), F(2), HIT, 100)
+motto(12, trumpets, midi("D5"), 104)
+motto(12, horns, midi("D4"), 98)
+cym.note(T(5), F(2), HIT, 98)
 
-# ---- protest (17-24) --------------------------------------------------------------------------------
+# ---- protest (13-20) --------------------------------------------------------------------------------
 PROTEST = [[(0, 2, "D4"), (2, 1, "Bb3"), (3, 1, "D4")], [(0, 2, "Eb4"), (2, 2, "G4")],
            [(0, 3, "F4"), (3, 1, "Eb4")], [(0, 4, "D4")],
            [(0, 2, "F4"), (2, 1, "D4"), (3, 1, "F4")], [(0, 2, "G4"), (2, 2, "Bb4")],
            [(0, 2, "A4"), (2, 1, "G4"), (3, 1, "E4")], [(0, 2, "C#4"), (2, 1, "E4"), (3, 1, "A4")]]
 for k, bar in enumerate(PROTEST):
-    n = 17 + k
+    n = 13 + k
     for at, length, name in bar:
         horns.note(T(n) + at, F(length) * F(19, 20), midi(name), 96 + (8 if at == 0 else 0))
         trombones.note(T(n) + at, F(length) * F(19, 20), midi(name) - 12, 88)
@@ -259,14 +256,15 @@ for k, bar in enumerate(PROTEST):
     r = root(chord, "C2")
     basses.note(T(n), F(2), r, 88)
     basses.note(T(n) + 2, F(2), r, 82)
+    tuba.note(T(n), F(19, 10), r, 84)  # the tuba marches with the protest
     for i, (beat, vel) in enumerate(((0, 96), (E + S, 70), (1, 82), (2, 90), (2 + E, 72), (2 + E + S, 72), (3, 84), (3 + E, 70))):
         snare.note(T(n) + beat, S, HIT, vel)
     timp.note(T(n), F(1), min((p for p in range(midi("D2"), midi("A3") + 1) if p % 12 == r % 12), default=midi("D2")), 90)
-cym.note(T(17), F(2), HIT, 100)
-cym.note(T(21), F(2), HIT, 96)
+cym.note(T(13), F(2), HIT, 98)
+cym.note(T(17), F(2), HIT, 96)
 
-# ---- chase (25-32) ----------------------------------------------------------------------------------
-for n in range(25, 33):
+# ---- chase (21-28) ----------------------------------------------------------------------------------
+for n in range(21, 29):
     chord = PROG[n - 1]
     r = root(chord, "C2")
     upper = tones(chord, midi("D5"), midi("D6"), triad=True)
@@ -284,61 +282,25 @@ for n in range(25, 33):
         for j, p in enumerate(triad):
             clip.note(T(n) + beat + F(j, 3), F(1, 4), p + shift, vel + (6 if j == 0 else 0))
     timp.note(T(n), F(1), min((p for p in range(midi("D2"), midi("A3") + 1) if p % 12 == r % 12), default=midi("D2")), 100)
-cym.note(T(25), F(2), HIT, 104)
+cym.note(T(21), F(2), HIT, 98)
 
-# ---- victory (33-36) --------------------------------------------------------------------------------
-FANFARE = [[(0, E, "F4"), (E, E, "F4"), (1, 1, "Bb4"), (2, 2, "D5")], [(0, E, "G4"), (E, E, "G4"), (1, 1, "C5"), (2, 2, "E5")],
-           [(0, E, "A4"), (E, E, "A4"), (1, 1, "C#5"), (2, 2, "E5")]]
-for k, bar in enumerate(FANFARE):
-    n = 33 + k
-    for at, length, name in bar:
-        trumpets.note(T(n) + at, F(length) * F(9, 10), midi(name), 104)
-        horns.note(T(n) + at, F(length) * F(9, 10), midi(name) - 12, 96)
-    chord = PROG[n - 1]
-    trombones.note(T(n), F(39, 10), tones(chord, midi("F2"), midi("E3"), triad=True), 86)
-    basses.note(T(n), F(4), root(chord, "C2"), 90)
-    glock.note(T(n) + 2, F(2), midi(bar[-1][2]) + 12, 84)
-    cym.note(T(n), F(2), HIT, 96)
-    for i in range(8):
-        vln_st.note(T(n) + i * E, F(1, 3), tones(chord, midi("A4"), midi("A5"), triad=True)[i % 3], 78)
-# ...and it deflates: the trombones slump down into D minor.
-for i, name in enumerate(("A3", "Ab3", "G3", "F3")):
-    trombones.note(T(36) + i, F(19, 20), midi(name), 96 - 4 * i)
-basses.note(T(36), F(4), midi("D2"), 84)
-
-# ---- denied (37-40) ---------------------------------------------------------------------------------
-tuba.note(T(37), F(9, 10), midi("A2"), 110)
-tuba.note(T(37) + 1, F(19, 10), midi("D2"), 114)
-do_stamp(T(37) + 3, 116)
-timp.note(T(37) + 3, F(1), midi("D2"), 104)
-violins.note(T(38) + 2, F(1, 4), midi("F5"), 54)  # a single nervous pizzicato-length note in the silence
-trombones.note(T(39), F(9, 10), [midi("D3"), midi("Bb3")], 108)
-trombones.note(T(39) + 1, F(19, 10), [midi("G2"), midi("D3")], 112)
-tuba.note(T(39) + 1, F(19, 10), midi("G1"), 110)
-do_stamp(T(39) + 3, 118)
-rage(40, "A7", 80, crescendo=True)
-for i in range(16):
-    snare.note(T(40) + i * S, S, HIT, 58 + 3 * i)
-for i in range(8):
-    timp.note(T(40) + 2 + i * S, S, midi("A2"), 76 + 4 * i)
-
-# ---- coda (41-48): renewed again ---------------------------------------------------------------------
-for n in range(41, 49):
+# ---- motto (29-32): the title on the rage cell, a stamp into bar 1 -----------------------------------
+for n in range(29, 33):
     chord = PROG[n - 1]
     r = root(chord, "C2")
-    rage(n, chord, 88)
-    for i in range(16):
-        snare.note(T(n) + i * S, F(1, 8), HIT, 82 if i % 4 == 0 else 62)
-    timp.note(T(n), F(1), min((p for p in range(midi("D2"), midi("A3") + 1) if p % 12 == r % 12), default=midi("D2")), 104)
-    if n % 2 == 1:
+    rage(n, chord, 84)
+    for beat in (1, 3):
+        snare.note(T(n) + beat, S, HIT, 86)
+    timp.note(T(n), F(1), min((p for p in range(midi("D2"), midi("A3") + 1) if p % 12 == r % 12), default=midi("D2")), 98)
+    if n in (29, 31):
         top = root(chord, "C5")
-        motto(n, trumpets, top if top <= midi("D5") else top - 12, 108)
-        motto(n, horns, (top if top <= midi("D5") else top - 12) - 12, 100)
-        cym.note(T(n), F(2), HIT, 104)
+        top = top if top <= midi("D5") else top - 12
+        motto(n, trumpets, top, 102)
+        motto(n, horns, top - 12, 96)
     else:
-        hammer(n, chord, 106)
-    violins.note(T(n), F(39, 10), tones(chord, midi("D5"), midi("D6"), triad=True)[-1], 88)
-do_stamp(T(48) + 3, 120)
+        hammer(n, chord, 100, beats=(0, F(3, 2)))
+cym.note(T(29), F(2), HIT, 98)
+do_stamp(T(32) + 3, 108)
 
 ALL = {"piano": piano, "violins": violins, "vln_st": vln_st, "vln2_st": vln2_st, "celli": celli, "basses": basses,
        "horns": horns, "trumpets": trumpets, "trombones": trombones, "tuba": tuba, "clarinet": clarinet, "timp": timp,
@@ -378,35 +340,32 @@ def chain(group: str, hp: int, wet: float, decay: float, lowpass: int = 0, pos: 
             + f"        - {{processor: balance, position: {pos}}}")
 
 
-ENERGY = {"cease": 0.95, "fine": 0.45, "renewal": 0.75, "protest": 0.8, "chase": 0.9, "victory": 0.85, "denied": 0.5,
-          "coda": 1.0}
+ENERGY = {"fine": 0.7, "renewal": 0.8, "protest": 0.8, "chase": 0.85, "motto": 0.85}
 form = "\n".join(
     f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {ENERGY[name]}, density: 0.8, loopable: true, role: '{name}'}}"
-    for name, a, b in FORM)
+    for name, a, b in FORM) + (
+    f"\n  - {{id: ring, from: {{bar: {END_BAR}, beat: 1}}, to: {{bar: {RING_END}, beat: 1}}, energy: 0.1, density: 0.0,"
+    " role: 'silence: the loop tail, the reverb rings into it and is added onto bar 1'}")
 
 score = f"""schema: ambition.musicir.v3
 id: ninety_five_more_years_orchestral_fury
 title: Ninety-Five More Years — Orchestral Fury
 description: >-
   An orchestral fury about a copyright term that keeps being extended,
-  around the cue's original 32-bar piano piece (kept note for note at bars
-  5-36). The brass shout the title in its speech rhythm, a rubber stamp
-  comes down on every renewal, claves type the fine print with a bell at
-  each line, the horns protest, a fanfare deflates, a tuba says DE-NIED,
-  and the coda renews it all again, faster. Generated by
+  looping the cue's original 32-bar piano piece note for note at one tempo
+  while the orchestra changes every eight bars over it: claves typing the
+  fine print, a staccato engine with RE-NEWED stamps, a horn protest, a
+  3+3+2 chase, the title shouted in its speech rhythm. Generated by
   dev/compose_ninety_five_more_years_orchestral_fury.py: edit that, not this file.
 notes:
-  - 'Form: cease 1-4, fine 5-8, renewal 9-16, protest 17-24, chase 25-32, victory 33-36, denied 37-40, coda 41-48; the whole file loops.'
-  - 'The piano at bars 5-36 is the first version''s 483 notes, unchanged; every other melody is original.'
+  - 'Form: fine 1-4, renewal 5-12, protest 13-20, chase 21-28, motto 29-32, ring 33-34 (the silent loop tail).'
+  - 'The piano is the first version''s 483 notes, unchanged; every other melody is original.'
 seed: 2026120519
 timebase: {{ppq: 960}}
 meter: 4/4
-tempo:
-  bpm: {BPM}
-  events:
-    - {{from: {{bar: 40, beat: 1}}, to: {{bar: 44, beat: 1}}, bpm: [168, 184], curve: linear}}
+tempo: {BPM}
 key: {{tonic: D, mode: minor}}
-end: {{bar: {END_BAR}, beat: 1}}
+end: {{bar: {RING_END}, beat: 1}}
 form:
 {form}
 harmony:
@@ -463,7 +422,7 @@ processing:
           - {{type: peak, hz: 7500, q: 0.7, db: 3.0}}
       - {{processor: compressor, threshold_db: -18.0, ratio: 2.0, attack_ms: 15.0, release_ms: 150.0, makeup_db: 1.0, knee_db: 6.0}}
       - {{processor: stereo_width, amount: 0.14}}
-      - {{processor: limiter, target_peak_db: -3.0, drive: 1.9, normalize: true}}
+      - {{processor: limiter, target_peak_db: -3.0, drive: 2.4, normalize: true}}
   adaptive_sections:
     mode: composition_master
 playback:
@@ -471,7 +430,7 @@ playback:
     bed: [vln_st, vln2_st, celli, basses, timp, snare, cym, stamp, block, claves]
     tune: [piano, violins, horns, trumpets, trombones, tuba, clarinet, glock]
   sections:
-    - {{id: fury, form: [{", ".join(n for n, _, _ in FORM)}], loop: true}}
+    - {{id: fury, form: [{", ".join(n for n, _, _ in FORM)}], loop: true, tail: ring}}
 """
 write_score(OUT, score)
-print(f"wrote {OUT}: {END_BAR - 1} bars")
+print(f"wrote {OUT}: {END_BAR - 1} bars, about {(END_BAR - 1) * BEATS * 60 / BPM:.0f} s")

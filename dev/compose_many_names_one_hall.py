@@ -9,15 +9,20 @@ somebody: monsters, animals, scientists, fighters. So this one takes roll.
 A curator's clarinet asks a one-bar question over a strutting pizzicato
 march, and each pedestal answers it in its own voice: a tuba monster, a
 xylophone skeleton, a banjo cowboy, a Game Boy robot, a trumpet fighter, a
-cello professor, a timpani giant, a glockenspiel fairy. Then everyone
-answers at once, and the curator has to start again.
+cello professor, a timpani giant, a glockenspiel fairy.
 
-4/4, quarter = 112. F major. 40 bars, about 86 s.
-  march      1-4    the pizzicato strut, the bassoon walking
-  roll       5-20   eight questions, eight answers (one bar each)
-  hubbub    21-28   all the pedestals talk over each other on the tune
-  shush     29-32   the curator's tune alone, a little offended
-  roll2     33-40   the answers come quicker, two to a bar, and the march resumes
+The second version (scores/archive/many_names_one_hall_v2.music.yaml) told a
+story (a march-in, everyone talking at once, the curator shushing them, the
+answers speeding up). The player walks this hall for minutes, so this one is a
+cycle: no gags, no speed-ups, the strut and the brushed kit never stop, and
+the variety is who is playing. The tune's last bar sits on C, the dominant,
+and runs straight into the first question.
+
+4/4, quarter = 112. F major. 40 bars, about 86 s, all of it the loop.
+  roll       1-16   eight questions, eight answers (one bar each)
+  tune      17-24   the curator's whole tune on the clarinet, the cello under it
+  duets     25-32   four questions, each answered by a low and a high pedestal together
+  tune2     33-40   the tune on the trumpet, the clarinet above it, the banjo strumming
 """
 
 from __future__ import annotations
@@ -81,22 +86,22 @@ def T(n) -> F:
     return F(BEATS) * (F(n) - 1)
 
 
-FORM = [("march", 1, 5), ("roll", 5, 21), ("hubbub", 21, 29), ("shush", 29, 33), ("roll2", 33, 41)]
+FORM = [("roll", 1, 17), ("tune", 17, 25), ("duets", 25, 33), ("tune2", 33, 41)]
 END_BAR = 41
 SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
 START = {name: a for name, a, _ in FORM}
 #: Question over F, answer over the next chord; the roll walks around the key.
 ROLL = ["F", "Bb", "F", "Dm", "F", "Gm", "F", "C", "F", "Bb", "F", "Am", "F", "Gm", "C", "F"]
 TUNE_CHORDS = ["F", "Bb", "C", "F", "Dm", "Gm", "C", "C"]
-PROG = (["F", "C", "F", "C"] + ROLL + TUNE_CHORDS + ["F", "Bb", "C", "C"]
-        + ["F", "Bb", "F", "Gm", "F", "C", "F", "C"])
+DUETS = ["F", "Dm", "F", "Bb", "F", "Am", "F", "C"]
+PROG = ROLL + TUNE_CHORDS + DUETS + TUNE_CHORDS
 assert len(PROG) == END_BAR - 1, len(PROG)
 CHORD = {"F": ("F", "A", "C"), "Bb": ("Bb", "D", "F"), "C": ("C", "E", "G"), "Dm": ("D", "F", "A"),
          "Gm": ("G", "Bb", "D"), "Am": ("A", "C", "E")}
 
 #: The curator's question: one bar, ending up on the fifth, "and you are...?"
 QUESTION = [(0, E, "F4"), (E, E, "A4"), (1, E, "C5"), (F(3, 2), E, "A4"), (2, E, "Bb4"), (F(5, 2), E, "G4"), (3, 1, "C5")]
-#: The curator's whole tune (eight bars), used for the hubbub and the shush.
+#: The curator's whole tune (eight bars).
 TUNE = [
     [(0, E, "F4"), (E, E, "A4"), (1, E, "C5"), (F(3, 2), E, "A4"), (2, E, "Bb4"), (F(5, 2), E, "G4"), (3, 1, "C5")],
     [(0, F(3, 2), "D5"), (F(3, 2), E, "C5"), (2, E, "Bb4"), (F(5, 2), E, "A4"), (3, 1, "F4")],
@@ -180,64 +185,73 @@ for k, who in enumerate(CAST):
     clip, notes, vel = answer(who, PROG[q])  # the answer's bar is q + 1
     put(clip, q + 1, notes, vel)
 
-# ---- The hubbub: the curator's tune on the clarinet, everybody chattering over it --------------------
-a = START["hubbub"]
+# ---- The duets: a low pedestal and a high one answer each question together -----------------------
+for k, (low_who, high_who) in enumerate((("monster", "fairy"), ("professor", "skeleton"), ("giant", "robot"),
+                                         ("cowboy", "fighter"))):
+    q = START["duets"] + 2 * k
+    put(clarinet, q, QUESTION, 92)
+    for who, drop in ((low_who, 4), (high_who, 8)):
+        clip, notes, vel = answer(who, PROG[q])
+        put(clip, q + 1, notes, vel - drop)
+
+
+def counterline(clip: Clip, a: int, lo: int, hi: int, vel: int, shift: int = 0):
+    """Half notes on chord tones under (or over) the curator's tune, moving to the nearest tone that
+    makes no minor second or major seventh with the tune notes sounding at the time."""
+    prev = None
+    for k, bar in enumerate(TUNE):
+        chord = PROG[a + k - 1]
+        for half in (0, 2):
+            sounding = [midi(name) + shift for at, length, name in bar if F(at) < half + 2 and F(at) + F(length) > half]
+            pool = [p for p in tones(chord, lo, hi)
+                    if all((p - s) % 12 not in (1, 11, 2, 10) and p != s for s in sounding)] or tones(chord, lo, hi)
+            pick = min(pool, key=lambda p: abs(p - (prev if prev is not None else (lo + hi) // 2)))
+            clip.note(T(a + k) + half, F(19, 10), pick, vel + (6 if half == 0 else 0))
+            prev = pick
+
+
+# ---- The tune, twice, in two dresses ------------------------------------------------------------------
+a = START["tune"]
 for k, bar in enumerate(TUNE):
-    put(clarinet, a + k, bar, 96)
-    who = CAST[(k * 3) % len(CAST)]
-    clip, notes, vel = answer(who, TUNE_CHORDS[k])
-    put(clip, a + k, notes, vel - 16)
-    who2 = CAST[(k * 3 + 5) % len(CAST)]
-    clip, notes, vel = answer(who2, TUNE_CHORDS[k])
-    put(clip, a + k, [(at, length, p) for at, length, p in notes if F(at) >= 2], vel - 20)
-
-# ---- The shush: the tune alone, the bassoon under it ------------------------------------------------
-a = START["shush"]
-for k, bar in enumerate(TUNE[:4]):
-    put(clarinet, a + k, bar, 84)
-
-# ---- The second roll: two answers to a bar --------------------------------------------------------
-a = START["roll2"]
-for k in range(8):
-    n = a + k
-    chord = PROG[n - 1]
-    if k % 2 == 0:
-        put(clarinet, n, QUESTION, 92)
-    else:
-        for half, who in enumerate(CAST[(k * 2) % 8:(k * 2) % 8 + 2]):
-            clip, notes, vel = answer(who, chord)
-            put(clip, n, notes, vel - 6, at0=F(2 * half), speed=E)
+    put(clarinet, a + k, bar, 94)
+counterline(cello, a, midi("C3"), midi("A3"), 80)
+a = START["tune2"]
+for k, bar in enumerate(TUNE):
+    put(trumpet, a + k, bar, 90)
+counterline(clarinet, a, midi("A5"), midi("F6"), 74)
+for k in range(8):  # the cowboy strums a forward roll through each bar, below the tune's lowest note (E4)
+    chord = PROG[a + k - 1]
+    pool = tones(chord, midi("G3"), midi("D4"))
+    for i in range(8):
+        banjo.note(T(a + k) + i * E, F(3, 4) if i < 7 else E, pool[[0, 2, 1, 2, 0, 2, 1, 2][i] % len(pool)], 70 + (8 if i % 4 == 0 else 0))
 
 # ---- The march underneath ----------------------------------------------------------------------------
 for n in range(1, END_BAR):
     t, chord, section = T(n), PROG[n - 1], SECTION[n]
     low = root_in(chord, "F1")
     fifth = low + 7
-    quiet = section == "shush"
     # Bass and low pizzicato: the root and the fifth, the strut.
-    bass.note(t, F(9, 10), low, 90 if not quiet else 74)
-    bass.note(t + 2, F(9, 10), fifth if fifth <= midi("G3") else low, 82 if not quiet else 68)
-    pizz_lo.note(t, F(1, 2), low + 12, 84 if not quiet else 66)
-    pizz_lo.note(t + 2, F(1, 2), fifth + 12 if fifth + 12 <= midi("A4") else low + 12, 78 if not quiet else 62)
-    # High pizzicato: chord chops on two and four (off when the curator speaks alone).
-    if section != "shush":
-        chop = tones(chord, midi("A4"), midi("F5"))[:3]
-        for beat in (1, 3):
-            pizz_hi.note(t + beat, F(1, 3), chop, 70)
-    # The bassoon walks in the march and the shush.
-    if section in ("march", "shush"):
+    bass.note(t, F(9, 10), low, 90)
+    bass.note(t + 2, F(9, 10), fifth if fifth <= midi("G3") else low, 82)
+    pizz_lo.note(t, F(1, 2), low + 12, 84)
+    pizz_lo.note(t + 2, F(1, 2), fifth + 12 if fifth + 12 <= midi("A4") else low + 12, 78)
+    # High pizzicato: chord chops on two and four.
+    chop = tones(chord, midi("A4"), midi("F5"))[:3]
+    for beat in (1, 3):
+        pizz_hi.note(t + beat, F(1, 3), chop, 70)
+    # The bassoon walks under the duets and the trumpet's tune.
+    if section in ("duets", "tune2"):
         walk = [low + 12, low + 16 if CHORD[chord][1] in ("A", "D", "E") else low + 15, low + 19, low + 16]
         for i, p in enumerate(walk):
             if midi("Bb1") <= p <= midi("D5"):
                 bassoon.note(t + i, F(9, 10), p, 80)
     # A brushed strut: kick on one and three, snare on two and four, the hat in eighths.
-    if section != "shush":
-        kit.note(t, F(1, 2), KICK, 80)
-        kit.note(t + 2, F(1, 2), KICK, 72)
-        for beat in (1, 3):
-            kit.note(t + beat, F(1, 2), SNARE, 70)
-        for i in range(8):
-            kit.note(t + i * E, F(1, 4), HAT, 58 if i % 2 else 66)
+    kit.note(t, F(1, 2), KICK, 80)
+    kit.note(t + 2, F(1, 2), KICK, 72)
+    for beat in (1, 3):
+        kit.note(t + beat, F(1, 2), SNARE, 70)
+    for i in range(8):
+        kit.note(t + i * E, F(1, 4), HAT, 58 if i % 2 else 66)
 
 ALL = {"clarinet": clarinet, "bassoon": bassoon, "pizz_hi": pizz_hi, "pizz_lo": pizz_lo, "bass": bass, "tuba": tuba,
        "xylo": xylo, "banjo": banjo, "robot": robot, "trumpet": trumpet, "cello": cello, "timp": timp, "glock": glock,
@@ -276,7 +290,7 @@ def chain(group: str, hp: int, wet: float, decay: float, lowpass: int = 0, pos: 
             + f"        - {{processor: balance, position: {pos}}}")
 
 
-ENERGY = {"march": 0.5, "roll": 0.65, "hubbub": 0.85, "shush": 0.35, "roll2": 0.75}
+ENERGY = {"roll": 0.65, "tune": 0.65, "duets": 0.7, "tune2": 0.7}
 form = "\n".join(
     f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {ENERGY[name]}, density: 0.6, loopable: true, role: '{name}'}}"
     for name, a, b in FORM)
@@ -289,11 +303,12 @@ description: >-
   question over a strutting pizzicato march and each pedestal answers in
   its own voice (a tuba monster, a xylophone skeleton, a banjo cowboy, a
   Game Boy robot, a trumpet fighter, a cello professor, a timpani giant, a
-  glockenspiel fairy), then they all talk at once, the curator shushes
-  them, and the answers come twice as fast. Generated by
+  glockenspiel fairy); then the curator's whole tune on the clarinet,
+  the pedestals answering in pairs, and the tune again on the trumpet.
+  A steady cycle with no gags or speed-ups. Generated by
   dev/compose_many_names_one_hall.py: edit that, not this file.
 notes:
-  - 'Form: march 1-4, roll 5-20, hubbub 21-28, shush 29-32, roll2 33-40; the whole file loops.'
+  - 'Form: roll 1-16, tune 17-24, duets 25-32, tune2 33-40; the whole file loops.'
   - 'Every melody is original.'
 seed: 2026120521
 timebase: {{ppq: 960}}
