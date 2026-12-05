@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: the_halting_problem
+  title: The Halting Problem
+  version_id: dd9c92202c81940a:e9a66ec85ba2
+  render_hash: dd9c92202c81940a
+  preview_sha256: e9a66ec85ba20b20b4ffa7ac74e8f8905c98dd66feb65b16fa4a6810e8df2518
+  preview_path: generated/the_halting_problem/.versioned/dd9c92202c81940a/preview/the_halting_problem_dd9c92202c81940a.full_soundtrack_preview.ogg
+  manifest_path: generated/the_halting_problem/.versioned/dd9c92202c81940a/the_halting_problem_dd9c92202c81940a.adaptive_manifest.json
+  manifest_sha256: dcb3ad3a7dadd8d079e44fecb39ce42b9836554a94f304c7dc1dced131c275f0
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/the_halting_problem.music.yaml
+  score_sha256_at_review: 0155e61d99d52110438b6479e15c78858494fdb33289d8e04bdc5abdc43421ce
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 8.0
+  label: Strong
+  notes: Good job at taking the aspects I liked.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T04:09:40Z'
+  updated_at: '2026-12-05T04:09:40Z'
+  reviewed_at: '2026-12-05T04:09:40Z'
+history: []

@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: rule_110
+  title: Rule 110
+  version_id: 854c71aefd45570e:4768de42b4e9
+  render_hash: 854c71aefd45570e
+  preview_sha256: 4768de42b4e9c5a8e8c225613905707dff54c70dece3a32cfe347cf6f4795f39
+  preview_path: generated/rule_110/.versioned/854c71aefd45570e/preview/rule_110_854c71aefd45570e.full_soundtrack_preview.ogg
+  manifest_path: generated/rule_110/.versioned/854c71aefd45570e/rule_110_854c71aefd45570e.adaptive_manifest.json
+  manifest_sha256: a7768be98c182a49e396e7c7d6e8455856d64895f036370bde6a3eae76f47682
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/rule_110.music.yaml
+  score_sha256_at_review: 713f0dfd4b70c18491f0a4fa926dbc5d5a07a92c7713bb024966e28a482dae4a
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 4.0
+  label: Major polish
+  notes: I do not like bass.growly here at all. But overall this song just isn't doing it. Complete rework is needed.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T04:17:58Z'
+  updated_at: '2026-12-05T04:17:58Z'
+  reviewed_at: '2026-12-05T04:17:58Z'
+history: []

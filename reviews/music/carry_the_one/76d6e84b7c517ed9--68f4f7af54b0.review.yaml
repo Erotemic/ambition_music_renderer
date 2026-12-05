@@ -1,0 +1,36 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: carry_the_one
+  title: Carry the One - Overflow Boss Anthem
+  version_id: 76d6e84b7c517ed9:68f4f7af54b0
+  render_hash: 76d6e84b7c517ed9
+  preview_sha256: 68f4f7af54b01d6b6b827512a1b9feee63a117137b5d1457aa4f9fd4ddecea53
+  preview_path: generated/carry_the_one/.versioned/76d6e84b7c517ed9/preview/carry_the_one_76d6e84b7c517ed9.full_soundtrack_preview.ogg
+  manifest_path: generated/carry_the_one/.versioned/76d6e84b7c517ed9/carry_the_one_76d6e84b7c517ed9.adaptive_manifest.json
+  manifest_sha256: 1337055d97f4e9889d300502af7423bfe28808a1c4365a82d3707fd72369d579
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/carry_the_one.music.yaml
+  score_sha256_at_review: 11c7d73e1e2ad40a83c8b1380033f995eaa6210e13f7719224b9d3b88c0567b8
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 9.2
+  label: Standout
+  notes: This song is still good, but it hasn't grown on me over time. It's felt worse over time. I think this was
+    one of the first good songs that really convinced me some musical ability was improved, but other songs have
+    done far better than this, so it doesn't shine. It is very good for effectively a one shot. The solo is genuinely
+    great, and so is the stop. The twin and chorus is giving magnetic fields vibes, which isn't bad. I think it
+    could be improved a bit there though. I think intro could also improve, it's the weakest part of the song. The
+    riff+verse is fairly good, I won't touch it until the flagged parts are better.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T04:23:07Z'
+  updated_at: '2026-12-05T04:23:07Z'
+  reviewed_at: '2026-12-05T04:23:07Z'
+history: []

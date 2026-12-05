@@ -1,0 +1,31 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: still_life_with_gliders
+  title: Still Life With Gliders
+  version_id: 5ce668ec6df11a21:31160bbc66c1
+  render_hash: 5ce668ec6df11a21
+  preview_sha256: 31160bbc66c1cc1f4a31e1659366ddee9254c8049b9edb71adcc66ae6b9380ef
+  preview_path: generated/still_life_with_gliders/.versioned/5ce668ec6df11a21/preview/still_life_with_gliders_5ce668ec6df11a21.full_soundtrack_preview.ogg
+  manifest_path: generated/still_life_with_gliders/.versioned/5ce668ec6df11a21/still_life_with_gliders_5ce668ec6df11a21.adaptive_manifest.json
+  manifest_sha256: d2066ec7709b2ba6e1a8a23e1932601b2be6a381267f754b0c9be2cb47f194f7
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/still_life_with_gliders.music.yaml
+  score_sha256_at_review: 4eabbe0a83822926c548b4af4ee844ddfd8c8d1d1789862ca1ce0d574535b775
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 4.2
+  label: Major polish
+  notes: Not working. The rhythm doesn't work. The melody is incongruous. Too sharp
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-05T04:19:27Z'
+  updated_at: '2026-12-05T04:19:27Z'
+  reviewed_at: '2026-12-05T04:19:27Z'
+history: []
