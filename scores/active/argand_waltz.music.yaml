@@ -38,7 +38,7 @@ instruments:
   - {name: glock, group: glock, program: glockenspiel, volume: 96, pan: 80, expression: 100, instrument_backend: {kind: sfz, optional: false, sfz_glob: '**/VCSL-1.2.2-RC/Idiophones/Struck Idiophones/Glockenspiel.sfz', settings: {fold_to_range: false}}}
   - {name: horns, group: horns, program: french_horn, volume: 100, pan: 70, expression: 104, instrument_backend: {kind: sfz, optional: false, library_ref: orchestra.horns_sustain}}
   - {name: pah, group: pah, program: string_ensemble_1, volume: 100, pan: 60, expression: 104, instrument_backend: {kind: sfz, optional: false, library_ref: strings.violins_2_staccato}}
-  - {name: oom, group: oom, program: contrabass, volume: 108, pan: 64, expression: 110, instrument_backend: {kind: sfz, optional: false, sfz_glob: '**/Virtual-Playing-Orchestra3/Strings/basses-SEC-pizzicato.sfz', settings: {fold_to_range: false}}}
+  - {name: oom, group: oom, program: contrabass, volume: 108, pan: 64, expression: 110, instrument_backend: {kind: sfz, optional: false, sfz_glob: '**/Virtual-Playing-Orchestra3/Strings/bass-SEC-pizzicato.sfz', settings: {fold_to_range: false}}}
   - {name: harp, group: harp, program: orchestral_harp, volume: 100, pan: 30, expression: 104, instrument_backend: {kind: sfz, optional: false, library_ref: folk.harp}}
   - {name: timp, group: timp, program: timpani, volume: 104, pan: 64, expression: 108, instrument_backend: {kind: sfz, optional: false, library_ref: vpo.timpani_hit}}
 parts:

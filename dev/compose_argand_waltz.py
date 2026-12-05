@@ -247,7 +247,7 @@ def sfz(ref: str) -> str:
 
 
 GLOCK = "instrument_backend: {kind: sfz, optional: false, sfz_glob: '**/VCSL-1.2.2-RC/Idiophones/Struck Idiophones/Glockenspiel.sfz', settings: {fold_to_range: false}}"
-PIZZ = "instrument_backend: {kind: sfz, optional: false, sfz_glob: '**/Virtual-Playing-Orchestra3/Strings/basses-SEC-pizzicato.sfz', settings: {fold_to_range: false}}"
+PIZZ = "instrument_backend: {kind: sfz, optional: false, sfz_glob: '**/Virtual-Playing-Orchestra3/Strings/bass-SEC-pizzicato.sfz', settings: {fold_to_range: false}}"
 
 #: Group gains in dB, set from the section levels that dev/measure_stems.py reads.
 GAIN = {"violins": 11.0, "glock": 2.0, "horns": 0.0, "pah": 7.0, "oom": -1.0, "harp": 4.0, "timp": 0.0}
