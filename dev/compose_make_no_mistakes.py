@@ -20,7 +20,7 @@ down. The call is new (Jon, 2026-11-20: novel melodies only):
     E4 B3 . C4 B3 G3 . | A3 . B3 D4 E4           (the answer: the call turned
                                                   over, up to the home E)
 
-Its first bar, a fourth up and a held note, is also the head of the chorus.
+The refrain uses the rising fourth from the call.
 Phase one's three moves are the song's three things: the CHORD (the
 stop-time hits of the intro), the RIFF (E minor, with a tritone B-flat in it)
 and the FEEDBACK (the breakdown's tremolo cry).
@@ -34,22 +34,21 @@ Form, 4/4 at 150 BPM:
     verse     21-36  the tune on the guitar and the keytar over a muted riff;
                      the guitar answers every fourth bar.
     climb     37-44  A minor, C, D: half time, then the drums build.
-    chorus    45-60  in G major, both leads; the triangle on each phrase.
+    refrain   45-60  the keytar and guitar exchange phrases in E minor.
     riff      61-64  the riff again.
     duel      65-80  keytar against guitar: two bars each, then one, then
                      both in thirds.
     feedback  81-88  the breakdown: Full Stack's kick, the ringing chord, the
                      feedback's cry; then the build to D.
-    chorus    89-104 the chorus again, the twin a third under it and the
-                     keytar on top.
+    refrain   89-104 the guitar leads, with short replies from the keytar.
     home     105-108 C, D, B, B7 back to the riff.
   encore (loop, Enrage: "the music goes up a level")
     riff     109-112 the riff a whole step up, in F# minor.
     solo     113-128 the Boss's keytar solo; Full Stack answers its last
                      phrase.
-    chorus   129-144 the chorus in A major, everyone.
+    refrain  129-144 the melody returns in F# minor with more guitar harmony.
     home     145-148 D, E, C#, C#7 back to the encore's riff.
-  outro      149-156 the band plays him off: the chorus's head broad in A,
+  outro      149-156 the band plays him off: a quiet refrain in F# minor,
                      D, E, A, the last hit, its ring, and the triangle.
 
 Layers (the band, one layer each): stack = Full Stack's bass and kick (its
@@ -141,7 +140,7 @@ PCS = {"Em": {4, 7, 11}, "C": {0, 4, 7}, "D": {2, 6, 9}, "B": {11, 3, 6}, "B7": 
        "Am": {9, 0, 4}, "A": {9, 1, 4}, "E": {4, 8, 11}, "F#m": {6, 9, 1}, "C#": {1, 5, 8}, "C#7": {1, 5, 8, 11},
        "Bm": {11, 2, 6}}
 #: The encore is a whole step up: each chord of the fight, two semitones higher.
-UP = {"Em": "F#m", "C": "D", "D": "E", "B": "C#", "B7": "C#7", "G": "A", "Am": "Bm"}
+UP = {"Em": "F#m", "C": "D", "D": "E", "B": "C#", "B7": "C#7", "G": "A", "Am": "Bm", "Bm": "C#m"}
 
 
 def power(root: int) -> list[int]:
@@ -196,7 +195,6 @@ def scale_third_below(pitch: int, chord: str, key_pcs: set[int]) -> int:
 
 E_MINOR = {4, 6, 7, 9, 11, 0, 2}
 G_MAJOR = E_MINOR
-A_MAJOR = {9, 11, 1, 2, 4, 6, 8}
 
 # ---- Drums (GM keys of the Muldjord kit) -------------------------------------------------
 KICK, SNARE, HAT, OPEN_HAT, CRASH, CHINA, RIDE, RIDE_BELL, FLOOR, MID, HIGH = 36, 38, 42, 46, 49, 52, 51, 53, 41, 45, 48
@@ -227,7 +225,13 @@ def drums(n: int, style: str, crash: bool = False):
         kit.note(t + 2, 0.14, SNARE, 120)
         for i in range(4):
             kit.note(t + i, 0.08, OPEN_HAT if i % 2 else HAT, 70)
-    elif style == "anthem":  # the chorus: a driving eighth kick, crash-ride on the beat
+    elif style == "refrain":
+        kicks(n, (0, 1.5, 2.5) if n % 2 else (0, 2, 3.5), 98)
+        for beat in (1, 3):
+            kit.note(t + beat, 0.12, SNARE, 108)
+        for beat in (0.5, 1.5, 2.5, 3.5):
+            kit.note(t + beat, 0.16, HAT, 64 if beat < 3 else 56)
+    elif style == "anthem":  # driving kick and ride for the turnarounds
         kicks(n, [0.5 * i for i in range(8)], 100)
         for beat in range(4):
             kit.note(t + beat, 0.2, RIDE_BELL if beat % 2 == 0 else RIDE, 86)
@@ -519,62 +523,61 @@ for k in range(8):
 snare_build(43, 2)
 sixteenths(keytar, bar(44) + 2, ["D5", "F#5", "A5", "D5", "F#5", "A5", "B5", "A5"], 92, top=KEYTAR_TOP)
 
-# ---- The chorus -------------------------------------------------------------------------------------
-CHORUS_CHORDS = ["G", "D", "Em", "C", "G", "D", "C", "D", "G", "D", "Em", "C", "Am", "C", "D", "D"]
-CHORUS = [
-    [(0, 1, "D5"), (1, 1, "G5"), (2, 1.5, "G5"), (3.5, 0.5, "F#5")],
-    [(0, 1, "F#5"), (1, 0.5, "E5"), (1.5, 0.5, "D5"), (2, 2, "A4")],
-    [(0, 1, "B4"), (1, 1, "E5"), (2, 1.5, "E5"), (3.5, 0.5, "D5")],
-    [(0, 1, "E5"), (1, 1, "G5"), (2, 2, "E5")],
-    [(0, 1, "D5"), (1, 1, "G5"), (2, 1.5, "G5"), (3.5, 0.5, "A5")],
-    [(0, 1.5, "A5"), (1.5, 0.5, "F#5"), (2, 2, "D5")],
-    [(0, 1, "E5"), (1, 0.5, "G5"), (1.5, 0.5, "E5"), (2, 1, "C5"), (3, 1, "E5")],
-    [(0, 4, "F#5")],
-    [(0, 1, "D5"), (1, 1, "G5"), (2, 1.5, "G5"), (3.5, 0.5, "F#5")],
-    [(0, 1, "F#5"), (1, 0.5, "E5"), (1.5, 0.5, "D5"), (2, 2, "A4")],
-    [(0, 1, "B4"), (1, 1, "E5"), (2, 1.5, "E5"), (3.5, 0.5, "D5")],
-    [(0, 1, "E5"), (1, 1, "G5"), (2, 2, "E5")],
-    [(0, 1, "C5"), (1, 1, "E5"), (2, 1, "A5"), (3, 1, "G5")],
-    [(0, 1, "E5"), (1, 1, "G5"), (2, 1, "A5"), (3, 1, "G5")],
-    [(0, 1.5, "F#5"), (1.5, 0.5, "E5"), (2, 1, "D5"), (3, 1, "F#5")],
-    [(0, 3, "E5")],
+# ---- Refrain ----------------------------------------------------------------------------------------
+REFRAIN_CHORDS = ["Em", "C", "Am", "Bm", "Em", "C", "Am", "B7", "C", "Em", "Am", "Bm", "C", "Am", "Em", "B7"]
+REFRAIN = [
+    [(0.5, 0.5, "B4"), (1, 1.5, "E5"), (2.5, 0.5, "D5"), (3, 0.75, "B4")],
+    [(0, 1.5, "G4"), (1.5, 1, "B4"), (2.5, 0.75, "A4")],
+    [(0.5, 0.5, "C5"), (1, 2, "E5"), (3, 0.75, "D5")],
+    [(0, 1, "F#5"), (1, 0.5, "D5"), (1.5, 1.5, "B4")],
+    [(0, 0.5, "G4"), (0.5, 0.75, "B4"), (1.25, 1.75, "E5")],
+    [(0, 1, "D5"), (1, 1.5, "B4"), (2.5, 1, "G4")],
+    [(0.5, 1, "A4"), (1.5, 0.5, "C5"), (2, 1.75, "E5")],
+    [(0, 1.5, "D#5"), (1.5, 0.5, "F#5"), (2, 1, "D#5")],
+    [(0.5, 0.5, "E5"), (1, 1.5, "G5"), (2.5, 1.25, "E5")],
+    [(0, 0.75, "B4"), (0.75, 0.75, "D5"), (1.5, 1.5, "E5")],
+    [(0.5, 0.75, "E5"), (1.25, 0.75, "C5"), (2, 0.5, "B4"), (2.5, 1.25, "A4")],
+    [(0, 1.5, "D5"), (1.5, 1.5, "F#5")],
+    [(0.5, 1.25, "E5"), (1.75, 0.5, "D5"), (2.25, 1.5, "C5")],
+    [(0, 1.5, "A4"), (1.5, 0.75, "C5"), (2.25, 1, "B4")],
+    [(0, 0.5, "G4"), (0.5, 0.5, "B4"), (1, 2.75, "E5")],
+    [(0, 1.5, "D#5"), (1.5, 0.5, "C#5"), (2, 1, "B4")],
 ]
-#: The guitar's fill under the held F#5 of bar 8.
-CHORUS_FILL = ["A4", "B4", "D5", "E5", "F#5", "E5", "D5", "B4"]
+REFRAIN_REPLIES = {3: "D4", 7: "A4", 11: "B4", 15: "F#4"}
+REFRAIN_HARMONIES = {2: (1, 2, "C5"), 6: (2, 1.75, "C5"), 8: (1, 1.5, "E5"), 14: (1, 2.75, "B4")}
 
 
-def chorus(n: int, shift: int = 0, harmonized: bool = False, keytar_up: bool = False, vel: int = 100,
-           gep: bool = True):
-    key = A_MAJOR if shift else G_MAJOR
-    for k in range(16):
-        name = CHORUS_CHORDS[k] if not shift else UP[CHORUS_CHORDS[k]]
+def refrain(n: int, shift: int = 0, guitar_first: bool = False, harmonized: bool = False, vel: int = 94):
+    for k, name in enumerate(REFRAIN_CHORDS):
         t = n + k
-        harmony[t] = name
-        r = root_of(CHORUS_CHORDS[k]) + shift
+        harmony[t] = UP[name] if shift else name
+        start = bar(t)
+        r = root_of(name, shift)
         if r > midi("D3"):
             r -= 12
-        for i in range(8):
-            accent = i in (0, 4)
-            if gep:
-                rhythm_l.note(bar(t) + 0.5 * i, 0.42 if accent else 0.22, power(r) if accent else [r, r + 7], vel + (8 if accent else 0))
-            rhythm_r.note(bar(t) + 0.5 * i, 0.42 if accent else 0.22, power(r) if accent else [r, r + 7], vel + (8 if accent else 0))
-            bass.note(bar(t) + 0.5 * i, 0.45, r + (12 if i in (3, 7) else 0), 102 if accent else 92)
-        drums(t, "anthem", crash=k % 4 == 0)
-        if k % 4 == 0:
-            wren(t, 0.0, 72)
-        line(lead, t, CHORUS[k], vel, shift=shift, top=GUITAR_TOP)
-        line(keytar, t, CHORUS[k], vel - 8, shift=shift, octave=1 if keytar_up else 0,
-             top=KEYTAR_TOP if keytar_up else None)
-        if harmonized:
-            for beat, dur, nm in CHORUS[k]:
-                pitch = midi(nm) + shift
-                twin.note(bar(t) + beat, dur * 0.94, scale_third_below(pitch, name, key), vel - 8)
-        if k == 7:
-            sixteenths(lead, bar(t) + 2, CHORUS_FILL, vel - 4, shift=shift, octave=-1)
+        both(start, 1.4, [r, r + 7], vel - 6)
+        rhythm_r.note(start + 2, 1.65, [r, r + 7], vel - 12)
+        rhythm_l.note(start + 2.5, 1.0, [r + 7, r + 12], vel - 14)
+        bass.note(start, 1.4, r, 101)
+        bass.note(start + 1.5, 0.45, r + 7, 88)
+        bass.note(start + 2, 1.4, r, 95)
+        if k % 4 != 3:
+            bass.note(start + 3.5, 0.4, r + 12, 89)
+        drums(t, "refrain", crash=harmonized and k in (0, 8))
+
+        keytar_sings = (k % 4 < 2) != guitar_first
+        singer, reply = (keytar, lead) if keytar_sings else (lead, keytar)
+        line(singer, t, REFRAIN[k], vel - 4 if keytar_sings else vel, shift=shift, legato=0.96)
+        if k in REFRAIN_REPLIES:
+            line(reply, t, [(3.25, 0.65, REFRAIN_REPLIES[k])], vel - 13, shift=shift)
+        if harmonized and k in REFRAIN_HARMONIES:
+            line(twin, t, [REFRAIN_HARMONIES[k]], vel - 15, shift=shift, legato=0.98)
+        if k in (7, 15):
+            wren(t, 3.5, 61)
 
 
-chorus(45)
-fill(60, 3.0)
+refrain(45)
+fill(60, 3.5, 82)
 
 # ---- Fight: riff, 61-64 -------------------------------------------------------------------------------
 riff(61, 4)
@@ -655,9 +658,9 @@ for k in range(4, 8):
 snare_build(85, 4)
 fill(88, 3.0, 104)
 
-# ---- Fight: the chorus again, 89-104 --------------------------------------------------------------------
-chorus(89, harmonized=True, keytar_up=False, vel=104)
-fill(104, 3.0)
+# ---- Fight: refrain, 89-104 ----------------------------------------------------------------------------
+refrain(89, guitar_first=True, vel=96)
+fill(104, 3.5, 84)
 
 # ---- Fight: home, 105-108 ---------------------------------------------------------------------------------
 HOME = [("C", ["C5", "E5", "G5", "E5", "C5", "E5", "G5", "A5"]), ("D", ["D5", "F#5", "A5", "F#5", "D5", "F#5", "A5", "B5"]),
@@ -732,14 +735,9 @@ for k in range(16):
         sixteenths(twin, bar(n), STACK_ANSWER[k - 14], 92, octave=-1)
 fill(128, 2.0, 104)
 
-# ---- Encore: the chorus in A, everyone, 129-144 --------------------------------------------------------------------
-chorus(129, shift=2, harmonized=True, keytar_up=False, vel=108)
-for k in range(16):
-    # The Boss on top an octave over the guitar, on the long notes only.
-    for beat, dur, nm in CHORUS[k]:
-        if dur >= 1.5:
-            keytar.note(bar(129 + k) + beat, dur * 0.94, min(KEYTAR_TOP, midi(nm) + 2 + 12), 86)
-fill(144, 3.0)
+# ---- Encore: refrain in F# minor, 129-144 --------------------------------------------------------------
+refrain(129, shift=2, harmonized=True, vel=100)
+fill(144, 3.5, 88)
 
 # ---- Encore: home, 145-148 ----------------------------------------------------------------------------------------
 HOME_UP = [("D", ["D5", "F#5", "A5", "F#5", "D5", "F#5", "A5", "B5"]), ("E", ["E5", "G#5", "B5", "G#5", "E5", "G#5", "B5", "A5"]),
@@ -764,24 +762,19 @@ fill(148, 2.0, 104)
 OUTRO = 149
 
 # ---- Outro, 149-156: the band plays him off ----------------------------------------------------------------------------
-OUTRO_CHORDS = ["A", "E", "F#m", "D", "D", "E", "A", "A"]
-for k in range(4):
+for k, chord in enumerate(REFRAIN_CHORDS[:4]):
     n = 149 + k
-    name = OUTRO_CHORDS[k]
-    harmony[n] = name
-    ring(n, name, 4.0, 112, gep=True)
-    drums(n, "half", crash=k == 0)
-    line(lead, n, CHORUS[k], 104, shift=2, top=GUITAR_TOP)
-    line(keytar, n, CHORUS[k], 98, shift=2 + 12, top=KEYTAR_TOP)
-    for beat, dur, nm in CHORUS[k]:
-        twin.note(bar(n) + beat, dur * 0.94, scale_third_below(midi(nm) + 2, name, A_MAJOR), 96)
+    harmony[n] = UP[chord]
+    ring(n, chord, 4.0, 94, shift=2)
+    drums(n, "half")
+    line(keytar if k < 2 else lead, n, REFRAIN[k], 89, shift=2, legato=0.98)
 # 153-154: D, E broad; 155: the last hit on A; 156: its ring, then Wren.
 for n, name in ((153, "D"), (154, "E")):
     harmony[n] = name
     ring(n, name, 4.0, 118)
     kit.note(bar(n), 1.0, CRASH, 116)
-    for i in range(16):
-        kit.note(bar(n) + 0.25 * i, 0.08, FLOOR if i % 2 else SNARE, 84 + 2 * i + (16 if n == 154 else 0))
+    for i in range(8):
+        kit.note(bar(n) + 0.5 * i, 0.12, FLOOR if i % 2 else SNARE, 81 + 4 * i + (8 if n == 154 else 0))
     kick.note(bar(n), 0.2, KICK, 118)
     kick.note(bar(n) + 2, 0.2, KICK, 112)
 line(keytar, 153, [(0, 2, "F#5"), (2, 2, "A5")], 104)
@@ -860,15 +853,13 @@ title: Make No Mistakes
 description: >-
   The bossofthegame's anthem: arena rock in E minor at 150 BPM, the band of
   the final boss. His keytar calls and Full Stack's guitar answers an octave
-  down; the chord, the riff and the feedback are the song. A verse, a climb,
-  a chorus in G major, a duel between the keytar and the guitar, the
-  feedback's breakdown and the chorus again; then an encore a whole step up
-  with the Boss's keytar solo and the chorus in A; and an outro that plays
-  him off, with the last word to Wren's triangle. Composed from first
-  principles. Generated by dev/compose_make_no_mistakes.py: edit that, not
-  this file.
+  down. The refrain brings that exchange back over ringing chords in
+  E minor. The duel and the feedback break lead to the refrain again.
+  The encore goes up a whole step for the keytar solo and the refrain in
+  F# minor. The outro recalls its opening phrase, then ends with Wren's
+  triangle. The source is dev/compose_make_no_mistakes.py.
 notes:
-  - 'E minor, the chorus in its relative G major; the encore is a whole step up (F# minor, A major).'
+  - 'The refrain stays in E minor. The encore goes up to F# minor, and the outro resolves to A major.'
   - 'The call: B4 E5 D5 E5 G5 | F#5 E5 C#5 B4; the answer, an octave down: E4 B3 C4 B3 G3 | A3 B3 D4 E4.'
   - 'The intro plays once; the fight loops bars 13-108 and the encore bars 109-148; the outro is 149-157.'
   - 'Layers are the band: stack (Full Stack bass and kick), drums (Clause), rhythm (Geppetto), guitar (Full Stack), keytar (the Boss), triangle (Wren).'
@@ -884,15 +875,15 @@ form:
   - {{id: riff, from: {{bar: 13, beat: 1}}, to: {{bar: 21, beat: 1}}, energy: 0.85, density: 0.85, loopable: true, role: 'the riff'}}
   - {{id: verse, from: {{bar: 21, beat: 1}}, to: {{bar: 37, beat: 1}}, energy: 0.75, density: 0.75, loopable: true, role: 'the tune over a muted riff'}}
   - {{id: climb, from: {{bar: 37, beat: 1}}, to: {{bar: 45, beat: 1}}, energy: 0.8, density: 0.7, loopable: true, role: 'half time, then the build'}}
-  - {{id: chorus, from: {{bar: 45, beat: 1}}, to: {{bar: 61, beat: 1}}, energy: 0.95, density: 0.9, loopable: true, role: 'the chorus in G major'}}
+  - {{id: chorus, from: {{bar: 45, beat: 1}}, to: {{bar: 61, beat: 1}}, energy: 0.8, density: 0.65, loopable: true, role: 'call and answer over ringing chords in E minor'}}
   - {{id: riff_again, from: {{bar: 61, beat: 1}}, to: {{bar: 65, beat: 1}}, energy: 0.85, density: 0.85, loopable: true, role: 'the riff'}}
   - {{id: duel, from: {{bar: 65, beat: 1}}, to: {{bar: 81, beat: 1}}, energy: 0.95, density: 0.95, loopable: true, role: 'keytar against guitar'}}
   - {{id: feedback, from: {{bar: 81, beat: 1}}, to: {{bar: 89, beat: 1}}, energy: 0.7, density: 0.5, loopable: true, role: 'the breakdown and the build'}}
-  - {{id: chorus_again, from: {{bar: 89, beat: 1}}, to: {{bar: 105, beat: 1}}, energy: 1.0, density: 0.95, loopable: true, role: 'the chorus with the twin'}}
+  - {{id: chorus_again, from: {{bar: 89, beat: 1}}, to: {{bar: 105, beat: 1}}, energy: 0.85, density: 0.65, loopable: true, role: 'the guitar leads the refrain'}}
   - {{id: home, from: {{bar: 105, beat: 1}}, to: {{bar: 109, beat: 1}}, energy: 0.9, density: 0.85, loopable: true, role: 'C, D, B back to the riff'}}
   - {{id: encore_riff, from: {{bar: 109, beat: 1}}, to: {{bar: 113, beat: 1}}, energy: 0.95, density: 0.9, loopable: true, role: 'the riff a whole step up'}}
   - {{id: solo, from: {{bar: 113, beat: 1}}, to: {{bar: 129, beat: 1}}, energy: 1.0, density: 0.95, loopable: true, role: 'the keytar solo'}}
-  - {{id: encore_chorus, from: {{bar: 129, beat: 1}}, to: {{bar: 145, beat: 1}}, energy: 1.0, density: 1.0, loopable: true, role: 'the chorus in A major'}}
+  - {{id: encore_chorus, from: {{bar: 129, beat: 1}}, to: {{bar: 145, beat: 1}}, energy: 0.9, density: 0.75, loopable: true, role: 'the refrain in F# minor with guitar harmony'}}
   - {{id: encore_home, from: {{bar: 145, beat: 1}}, to: {{bar: 149, beat: 1}}, energy: 0.95, density: 0.9, loopable: true, role: 'D, E, C# back to the riff'}}
   - {{id: outro, from: {{bar: 149, beat: 1}}, to: {{bar: {END_BAR}, beat: 1}}, energy: 0.85, density: 0.6, role: 'the band plays him off'}}
 harmony:
