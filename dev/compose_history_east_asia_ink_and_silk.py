@@ -4,20 +4,21 @@ Hangzhou, Joseon Hanyang, Heian-kyō). Writes its MusicIR v3 score:
     python3 dev/compose_history_east_asia_ink_and_silk.py scores/active/history_east_asia_ink_and_silk.music.yaml
 
 The three courts had their own music: the zithers (guzheng, gayageum,
-koto), the bamboo flutes, the bells and the clapper that opens Korean
-court music. This cue takes their manner, not their notes: a plucked zither
-that bends into its notes, a flute that holds long tones, a slow drum, a
-bell at the head of each phrase and a woodblock clapper at the seams. The
-zither is a Vietnamese dan tranh, a cousin of all three; the flute is a
-recorder, so the scale is the five notes G A C D E of twelve-tone tuning.
+koto), the bells and the clapper that opens Korean court music. This cue
+takes their manner, not their notes, and walks it at a stroll: a plucked
+zither that bends into its notes and breaks open chords in eighths on its
+low strings, a clean guitar on the long tune, a light kit and a bass, a
+bell and a big drum at the head of each phrase and a woodblock clapper at
+the seams. The zither is a Vietnamese dan tranh, a cousin of all three;
+the scale is the five notes G A C D E, and the chords are voiced inside it.
 Every melody is original.
 
-66 BPM, 4/4. Form, 40 bars, about 2:25. The whole file loops; the clapper
+104 BPM, 4/4. Form, 40 bars, about 1:32. The whole file loops; the clapper
 at the end of bar 40 hands to bar 1:
-  ink      1-8    the zither alone, the drum under it
-  silk     9-24   the flute's tune, the zither below in broken chords
-  lantern  25-32  the zither takes the tune, the flute answers
-  ink      33-40  the zither alone again, thinning; the bells
+  ink      1-8    the zither tune over the groove; the bass from bar 5
+  silk     9-24   the guitar's tune, the zither answering its long notes
+  lantern  25-32  the zither takes the tune, the guitar answers, the ride
+  close    33-40  the ink tune, the guitar an octave under the zither
 """
 
 from __future__ import annotations
@@ -29,7 +30,7 @@ from pathlib import Path
 
 from score_record import write_score
 
-BPM = 66
+BPM = 104
 OUT = Path(sys.argv[1])
 rng = random.Random(1446)  # the year of the Hunminjeongeum
 
@@ -79,16 +80,22 @@ def T(n: int) -> F:
     return F((n - 1) * 4)
 
 
-zither = Clip(0.006, 4)     # the tune and its ornaments
-harp = Clip(0.004, 3)       # the zither's low strings: broken chords
-flute = Clip(0.012, 3)
+zither = Clip(0.004, 4)     # the tune and its ornaments
+harp = Clip(0.003, 3)       # the zither's low strings: the eighth-note ostinato
+lead = Clip(0.004, 3)       # the clean guitar: the silk tune
+bass = Clip(0.002, 3)
+kit = Clip(0.002, 4)
 bells = Clip(0.0, 2)
 drum = Clip(0.004, 3)
 block = Clip(0.0, 2)
 
-SECTION = {n: ("ink" if n <= 8 else "silk" if n <= 24 else "lantern" if n <= 32 else "close") for n in range(1, 41)}
+END_BAR = 41
+FORM = [("ink", 1, 9), ("silk", 9, 25), ("lantern", 25, 33), ("close", 33, 41)]
+SECTION = {n: name for name, a, b in FORM for n in range(a, b)}
 #: The scale, for the grace notes: the note a step below each note.
 SCALE = ["G", "A", "C", "D", "E"]
+#: The Muldjord kit's own keymap.
+KICK, STICK, SNARE, HAT, OPEN_HAT, CRASH, RIDE = 36, 37, 38, 42, 46, 49, 51
 
 
 def below(name: str) -> str:
@@ -107,7 +114,7 @@ def pluck(clip: Clip, at, length, name: str, vel: int, *, bend: bool = False):
 
 
 # ---- The tunes: (beat in the bar, length in beats, note, bend) -------------------------------
-#: The zither's eight bars, used at the start and, a little changed, at the end.
+#: The zither's eight bars, at the start and again at the close.
 INK = [
     [(0, 2, "D5", False), (2, 1, "E5", True), (3, 1, "D5", False)],
     [(0, 3, "A4", True), (3, 1, "C5", False)],
@@ -118,7 +125,7 @@ INK = [
     [(0, 1, "A4", False), (1, 1, "C5", False), (2, 1, "A4", False), (3, 1, "G4", False)],
     [(0, 4, "D4", True)],
 ]
-#: The flute's sixteen bars: long tones, few of them.
+#: The silk tune, sixteen bars, now the guitar's: long tones, few of them.
 SILK = [
     [(0, 4, "G4")], [(0, 2, "A4"), (2, 2, "C5")], [(0, 4, "D5")], [(0, 3, "C5"), (3, 1, "A4")],
     [(0, 4, "G4")], [(0, 2, "E4"), (2, 2, "G4")], [(0, 4, "A4")], [(0, 4, "A4")],
@@ -136,64 +143,116 @@ LANTERN = [
     [(0, 1, "E5", False), (1, 1, "D5", False), (2, 1, "C5", False), (3, 1, "A4", False)],
     [(0, 4, "G4", True)],
 ]
-#: The flute's answers in the lantern section: one long note in each even bar.
+#: The guitar's answers in the lantern section: one long note in each even bar.
 ANSWER = {26: "D5", 28: "G4", 30: "A4", 32: "D4"}
 
+# ---- The chords: each bar's, read from its tune --------------------------------------------------
+INK_CHORDS = ["G", "Am", "D", "G", "Em", "C", "Am", "D"]
+SILK_CHORDS = ["G", "Am", "D", "C", "G", "Em", "Am", "D", "C", "Em", "C", "D", "Am", "C", "Em", "G"]
+LANTERN_CHORDS = ["Em", "C", "G", "C", "Am", "D", "Am", "G"]
+PROG = INK_CHORDS + SILK_CHORDS + LANTERN_CHORDS + INK_CHORDS
+assert len(PROG) == END_BAR - 1
+#: Open pentatonic voicings: no B and no F#, so every chord stays inside G A C D E.
+VOICING = {"G": ["G", "D", "A"], "Am": ["A", "E", "C"], "C": ["C", "G", "D"], "D": ["D", "A", "E"],
+           "Em": ["E", "G", "D"]}
+
+
+def low(name: str, floor: str) -> int:
+    """The first `name` at or above `floor`."""
+    base = midi(floor)
+    return next(p for p in range(base, base + 12) if p % 12 == NOTE[name])
+
+
+# The zither: the ink tune to open and close, the lantern tune between.
 for k, bar in enumerate(INK):
     for beat, length, name, bend in bar:
-        pluck(zither, T(1 + k) + beat, F(length) * F(9, 10), name, 76, bend=bend)
-for k, bar in enumerate(INK):
-    # The close: the same tune an octave lower in its second half, softer each bar.
-    for beat, length, name, bend in bar:
-        n = 33 + k
-        if k >= 4:
-            name = f"{name[:-1]}{int(name[-1]) - 1}"
-        pluck(zither, T(n) + beat, F(length) * F(9, 10), name, 74 - 3 * k, bend=bend)
-for k, bar in enumerate(SILK):
-    for beat, length, name in bar:
-        flute.note(T(9 + k) + beat, F(length) * F(19, 20), name, 72 + (4 if length >= 4 else 0))
+        pluck(zither, T(1 + k) + beat, F(length) * F(9, 10), name, 82, bend=bend)
+        pluck(zither, T(33 + k) + beat, F(length) * F(9, 10), name, 86, bend=bend)
 for k, bar in enumerate(LANTERN):
     for beat, length, name, bend in bar:
-        pluck(zither, T(25 + k) + beat, F(length) * F(9, 10), name, 80, bend=bend)
+        pluck(zither, T(25 + k) + beat, F(length) * F(9, 10), name, 86, bend=bend)
+# The guitar: the silk tune, its answers under the lantern, and the ink tune an octave under the close.
+for k, bar in enumerate(SILK):
+    for beat, length, name in bar:
+        lead.note(T(9 + k) + beat, F(length) * F(19, 20), name, 88 + (6 if beat == 0 else 0))
 for n, name in ANSWER.items():
-    flute.note(T(n), F(4) * F(19, 20), name, 66)
+    lead.note(T(n), F(4) * F(19, 20), name, 80)
+for k, bar in enumerate(INK):
+    for beat, length, name, bend in bar:
+        lead.note(T(33 + k) + beat, F(length) * F(9, 10), midi(name) - 12, 68)
 
-# ---- The broken chords under the flute ---------------------------------------------------------
-#: One open chord a bar (a root, its fifth and its octave), as the low strings.
-#: The dan tranh's lowest sample is B2, so the G and A chords start an octave up.
-CHORDS = {0: ("G3", "D4", "G4"), 1: ("A3", "E4", "A4"), 2: ("C3", "G3", "C4"), 3: ("D3", "A3", "D4")}
-ROOTS = [0, 1, 3, 2, 0, 0, 1, 1, 2, 3, 2, 3, 2, 1, 0, 0]
-for k, r in enumerate(ROOTS):
-    n = 9 + k
-    lo, mid, hi = CHORDS[r]
-    for beat, name, vel in ((0, lo, 60), (1, mid, 50), (2, hi, 52), (3, mid, 48)):
-        harp.note(T(n) + beat, F(3, 2), name, vel)
-for n in range(25, 33):
-    lo, mid, hi = CHORDS[[0, 1, 2, 3, 2, 2, 1, 0][n - 25]]
-    harp.note(T(n), F(2), lo, 54)
-    harp.note(T(n) + 2, F(2), mid, 46)
+
+def clear(pitch: int, at, dur, clips=(zither, lead)) -> bool:
+    """True when no tune note sounding with `pitch` is a step or half step from it."""
+    return not any((pitch - q) % 12 in (1, 2, 10, 11) for clip in clips for t, d, ps, _ in clip.events
+                   if t < at + dur and at < t + d for q in ps)
+
+
+# Where the silk tune holds a whole bar, the zither answers in the last two beats.
+for k, bar in enumerate(SILK):
+    if len(bar) == 1:
+        n = 9 + k
+        tones = [p for p in sorted(low(v, "G4") for v in VOICING[PROG[n - 1]]) if clear(p, T(n) + 2, F(2), (lead,))]
+        tones += [p + 12 for p in tones if p + 12 <= midi("A5")]
+        for j, pitch in enumerate([tones[-1], tones[-2], tones[0], tones[-2]] if len(tones) > 1 else tones * 4):
+            zither.note(T(n) + 2 + F(j, 2), F(2, 5), pitch, 70 + (8 if j == 0 else 0))
+
+# ---- The band -------------------------------------------------------------------------------------
+#: A bell and the big drum at the head of each phrase of eight bars.
+for n, name in ((1, "G4"), (9, "D5"), (17, "G4"), (25, "G4"), (33, "G4")):
+    bells.note(T(n), F(4), name, 62)
+    drum.note(T(n), F(1), DRUM, 84)
+for n in range(1, END_BAR):
+    t, chord, section = T(n), PROG[n - 1], SECTION[n]
+    nxt = PROG[n] if n < END_BAR - 1 else PROG[0]
+    # The ostinato: the voicing broken in eighths on the zither's low strings (its lowest sample is B2).
+    r, fifth, colour = low(VOICING[chord][0], "C3"), low(VOICING[chord][1], "C3"), low(VOICING[chord][2], "C3")
+    if fifth < r:
+        fifth += 12
+    while colour < fifth:
+        colour += 12
+    for i, pitch in enumerate([r, fifth, colour, fifth, r + 12, fifth, colour, fifth]):
+        at = t + F(i, 2)
+        options = [p for p in (pitch, fifth, r, r + 12, colour) if clear(p, at, F(3, 5), (zither, lead, bells))]
+        if options:
+            harp.note(at, F(3, 5), options[0], 58 + (10 if i in (0, 3, 6) else 0))
+    # The bass: root on one, the and of two, and the fifth on four; a step into a new chord.
+    b = low(VOICING[chord][0], "E1")
+    if b < midi("G1"):
+        b += 12
+    if section != "ink" or n >= 5:
+        bass.note(t, F(5, 4), b, 98)
+        bass.note(t + F(3, 2), F(3, 4), b, 86)
+        bass.note(t + F(5, 2), F(1, 2), b + 7 if b + 7 <= midi("D3") else b - 5, 82)
+        target = low(VOICING[nxt][0], "E1") + (12 if low(VOICING[nxt][0], "E1") < midi("G1") else 0)
+        near = [p for p in (target - 2, target + 2) if p % 12 in {NOTE[v] for v in VOICING[chord]}]
+        bass.note(t + F(7, 2), F(2, 5), near[0] if near and nxt != chord else b + 12 if b + 12 <= midi("D3") else b, 84)
+    # The kit: cross-stick in the ink, the snare elsewhere; kick on one, the and of two, and three's and.
+    back = STICK if section == "ink" else SNARE
+    for at, vel in ((0, 104), (F(3, 2), 92), (F(5, 2), 88 if n % 2 == 0 else 0)):
+        if vel:
+            kit.note(t + at, F(1, 2), KICK, vel)
+    for beat in (1, 3):
+        kit.note(t + beat, F(1, 2), back, 96 if back == SNARE else 84)
+    cymbal = RIDE if section == "lantern" else HAT
+    for i in range(8):
+        if n % 4 == 0 and i == 7 and cymbal == HAT:
+            kit.note(t + F(i, 2), F(1, 2), OPEN_HAT, 70)
+        else:
+            kit.note(t + F(i, 2), F(1, 4), cymbal, 76 if i % 2 == 0 else 56)
+    if n in (9, 25, 33):
+        kit.note(t, F(2), CRASH, 98)
 
 # ---- The bells, the drum and the clapper ---------------------------------------------------------
-#: A bell at the head of each phrase of eight bars.
-for n, name in ((1, "G4"), (9, "D5"), (17, "A4"), (25, "G4"), (33, "D5")):
-    bells.note(T(n), F(4), name, 58)
-for n in range(1, 41):
-    section = SECTION[n]
-    loud = {"ink": 54, "silk": 58, "lantern": 64, "close": 52}[section]
-    if n >= 37:
-        loud -= 3 * (n - 36)
-    drum.note(T(n), F(1), DRUM, loud)
-    if section in ("silk", "lantern") and n % 2 == 0:
-        drum.note(T(n) + 3, F(1, 2), DRUM, loud - 14)
-    if section == "lantern":
-        drum.note(T(n) + 2, F(1, 2), DRUM, loud - 10)
-        block.note(T(n) + F(7, 2), F(1, 4), BLOCK_HI, 46)
+for n in range(1, END_BAR):
+    if SECTION[n] == "lantern":
+        drum.note(T(n) + 2, F(1, 2), DRUM, 62)
 # The clapper: one sharp stroke at each seam, as the bak opens and closes a Korean court piece.
 for n in (8, 24, 32, 40):
-    block.note(T(n) + 3, F(1, 2), BLOCK_LO, 72)
+    block.note(T(n) + 3, F(1, 2), BLOCK_LO, 80)
+    block.note(T(n) + F(7, 2), F(1, 2), BLOCK_HI, 70)
 
-END_BAR = 41
-for clip in (zither, harp, flute, bells, drum, block):
+for clip in (zither, harp, lead, bass, kit, bells, drum, block):
     clip.events = [(t, min(d, T(END_BAR) - t), ps, v) for t, d, ps, v in clip.events]
 
 
@@ -206,8 +265,10 @@ def vcsl(path: str) -> str:
     return f"instrument_backend: {{kind: sfz, sfz_glob: '**/VCSL-1.2.2-RC/{path}.sfz', settings: {{fold_to_range: false}}}}"
 
 
+SHINY = "instrument_backend: {kind: sfz, sfz_glob: '**/Shinyguitar/Shinyguitar/Programs/electric_one.sfz', settings: {fold_to_range: false}}"
+BABY_BLUE = "instrument_backend: {kind: sfz, sfz_glob: '**/BlackAndBlueBasses/Programs/04-babyblue_warm.sfz'}"
 #: group gains in dB, set from the section levels that dev/measure_stems.py reads.
-GAIN = {"zither": 4.0, "harp": 7.0, "flute": 0.0, "bells": 4.0, "drums": -7.0}
+GAIN = {"zither": 12.0, "harp": 11.0, "lead": 6.0, "bass": -5.0, "kit": -2.0, "bells": 6.0, "drums": 0.0}
 STRUCK = "Idiophones/Struck Idiophones"
 ZITHER = "Chordophones/Zithers/Dan Tranh - Normal"
 
@@ -224,23 +285,26 @@ def curve(points: dict[int, float]) -> str:
 #: not spread to its neighbours.
 ZITHER_TUNING = {47: 0, 49: 0, 50: -16, 51: 0, 56: 0, 57: -7, 58: 0, 61: 0, 62: -39, 63: 0, 64: -10, 65: 0, 66: 0,
                  67: 8, 68: 0, 84: 0}
-#: The tenor recorder is about 9 cents flat from C5 up.
-FLUTE_TUNING = {60: 0, 70: 0, 72: 9, 79: 9, 86: 9}
-progression = ["G"] * (END_BAR - 1)
+ENERGY = {"ink": 0.6, "silk": 0.7, "lantern": 0.85, "close": 0.75}
+ROLE = {"ink": "the zither tune over the groove", "silk": "the guitar tune, the zither answering",
+        "lantern": "the zither tune, the guitar answers", "close": "the ink tune, zither and guitar"}
+form = "\n".join(
+    f"  - {{id: {name}, from: {{bar: {a}, beat: 1}}, to: {{bar: {b}, beat: 1}}, energy: {ENERGY[name]}, density: 0.6, loopable: true, role: '{ROLE[name]}'}}"
+    for name, a, b in FORM)
 score = f"""schema: ambition.musicir.v3
 id: history_east_asia_ink_and_silk
 title: Ink and Silk
 description: >-
   The courts of East Asia in the History dimension: Song Hangzhou, Joseon
-  Hanyang and Heian-kyō. The manner of their court and chamber music, not
-  its notes: a plucked zither that bends into its notes, a flute of long
-  tones, a slow drum, a bell at the head of each phrase and a woodblock
-  clapper at the seams. The five notes G A C D E, 66 BPM. Generated by
+  Hanyang and Heian-kyō, walked at a stroll. A plucked zither that bends
+  into its notes, a clean guitar on the long tune, a light kit and a bass,
+  a bell and a big drum at the head of each phrase and a woodblock clapper
+  at the seams. The five notes G A C D E, 104 BPM. Generated by
   dev/compose_history_east_asia_ink_and_silk.py: edit that, not this file.
 notes:
-  - 'Form: ink 1-8, silk 9-24, lantern 25-32, ink again 33-40; the clapper of bar 40 hands to bar 1.'
+  - 'Form: ink 1-8, silk 9-24, lantern 25-32, close 33-40; the clapper of bar 40 hands to bar 1.'
   - 'Every melody here is original. The zither is a dan tranh, a cousin of the guzheng, gayageum and koto.'
-  - 'Layered for a room: bed (harp, drums), tune (zither, flute), colour (bells).'
+  - 'Layered for a room: bed (harp, bass, kit, drums), tune (zither, lead), colour (bells).'
 seed: 1446
 timebase: {{ppq: 960}}
 meter: 4/4
@@ -248,25 +312,26 @@ tempo: {BPM}
 key: G major pentatonic
 end: {{bar: {END_BAR}, beat: 1}}
 form:
-  - {{id: ink, from: {{bar: 1, beat: 1}}, to: {{bar: 9, beat: 1}}, energy: 0.3, density: 0.3, loopable: true, role: 'the zither alone'}}
-  - {{id: silk, from: {{bar: 9, beat: 1}}, to: {{bar: 25, beat: 1}}, energy: 0.45, density: 0.5, loopable: true, role: 'the flute over broken chords'}}
-  - {{id: lantern, from: {{bar: 25, beat: 1}}, to: {{bar: 33, beat: 1}}, energy: 0.6, density: 0.6, loopable: true, role: 'the zither tune, the flute answers'}}
-  - {{id: close, from: {{bar: 33, beat: 1}}, to: {{bar: {END_BAR}, beat: 1}}, energy: 0.3, density: 0.3, loopable: true, role: 'the zither alone, thinning'}}
+{form}
 harmony:
   every_bars: 1
   cycle: false
-  progression: [{", ".join(progression)}]
+  progression: [{", ".join(PROG)}]
 instruments:
-  - {{name: zither, group: zither, program: koto, volume: 108, pan: 54, expression: 110, {curve(ZITHER_TUNING)}{vcsl(ZITHER)}}}
-  - {{name: harp, group: harp, program: koto, volume: 100, pan: 76, expression: 102, {curve(ZITHER_TUNING)}{vcsl(ZITHER)}}}
-  - {{name: flute, group: flute, program: shakuhachi, volume: 104, pan: 64, expression: 108, {curve(FLUTE_TUNING)}{vcsl("Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder - SusVib")}}}
+  - {{name: zither, group: zither, program: koto, volume: 108, pan: 50, expression: 110, {curve(ZITHER_TUNING)}{vcsl(ZITHER)}}}
+  - {{name: harp, group: harp, program: koto, volume: 100, pan: 82, expression: 102, {curve(ZITHER_TUNING)}{vcsl(ZITHER)}}}
+  - {{name: lead, group: lead, program: clean_guitar, volume: 104, pan: 58, expression: 112, controls: {{100: 0, 107: 0}}, {SHINY}}}
+  - {{name: bass, group: bass, program: fingered_bass, volume: 112, pan: 64, expression: 114, {BABY_BLUE}}}
+  - {{name: kit, group: kit, is_drum: true, volume: 108, pan: 64, expression: 108, instrument_backend: {{kind: sfz, library_ref: drums.muldjord}}}}
   - {{name: bells, group: bells, program: tubular_bells, volume: 96, pan: 70, expression: 100, {vcsl(STRUCK + "/Tubular Bells 1")}}}
   - {{name: drum, group: drums, is_drum: true, volume: 104, pan: 60, expression: 104, {vcsl("Membranophones/Struck Membranophones/Bass Drum 1")}}}
   - {{name: block, group: drums, is_drum: true, volume: 96, pan: 70, expression: 100, {vcsl(STRUCK + "/Woodblock")}}}
 parts:
 {part("zither_part", "zither", zither)}
 {part("harp_part", "harp", harp)}
-{part("flute_part", "flute", flute)}
+{part("lead_part", "lead", lead)}
+{part("bass_part", "bass", bass)}
+{part("kit_part", "kit", kit)}
 {part("bells_part", "bells", bells)}
 {part("drum_part", "drum", drum)}
 {part("block_part", "block", block)}
@@ -274,20 +339,50 @@ processing:
   groups:
     zither:
       chain:
-        - {{processor: highpass, cutoff_hz: 120}}
-        - {{processor: reverb, wet: 0.3, decay_seconds: 2.8}}
+        - {{processor: highpass, cutoff_hz: 150}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 3600, q: 0.8, db: -3.0}}
+        - {{processor: lowpass, cutoff_hz: 7000}}
+        - {{processor: reverb, wet: 0.22, decay_seconds: 2.2}}
         - {{processor: gain, gain_db: {GAIN["zither"]}}}
     harp:
       chain:
-        - {{processor: highpass, cutoff_hz: 70}}
-        - {{processor: lowpass, cutoff_hz: 6000}}
-        - {{processor: reverb, wet: 0.3, decay_seconds: 2.8}}
+        - {{processor: highpass, cutoff_hz: 90}}
+        - {{processor: lowpass, cutoff_hz: 5000}}
+        - {{processor: reverb, wet: 0.2, decay_seconds: 2.0}}
         - {{processor: gain, gain_db: {GAIN["harp"]}}}
-    flute:
+    lead:
       chain:
-        - {{processor: highpass, cutoff_hz: 180}}
-        - {{processor: reverb, wet: 0.36, decay_seconds: 3.2}}
-        - {{processor: gain, gain_db: {GAIN["flute"]}}}
+        - {{processor: highpass, cutoff_hz: 150}}
+        - processor: lv2
+          plugin_uri: http://guitarix.sourceforge.net/plugins/gx_redeye#chump
+          binary: lv2apply
+          channel_mode: dual_mono
+          params: {{Gain: 0.34, Tone: 0.58, Volume: 0.5}}
+        - processor: parametric_eq
+          bands:
+            - {{type: peak, hz: 2800, q: 0.8, db: -2.5}}
+        - {{processor: lowpass, cutoff_hz: 5500}}
+        - {{processor: compressor, threshold_db: -22.0, ratio: 2.4, attack_ms: 6.0, release_ms: 100.0, makeup_db: 2.0}}
+        - processor: pedalboard
+          effects:
+            - {{effect: chorus, rate_hz: 0.8, depth: 0.15, mix: 0.2}}
+            - {{effect: delay, delay_ms: 433, feedback: 0.22, mix: 0.14}}
+        - {{processor: reverb, wet: 0.16, decay_seconds: 1.8}}
+        - {{processor: gain, gain_db: {GAIN["lead"]}}}
+    bass:
+      chain:
+        - {{processor: highpass, cutoff_hz: 35}}
+        - {{processor: lowpass, cutoff_hz: 3500}}
+        - {{processor: reverb, wet: 0.05, decay_seconds: 1.0}}
+        - {{processor: gain, gain_db: {GAIN["bass"]}}}
+    kit:
+      chain:
+        - {{processor: highpass, cutoff_hz: 30}}
+        - {{processor: lowpass, cutoff_hz: 10000}}
+        - {{processor: reverb, wet: 0.12, decay_seconds: 1.4}}
+        - {{processor: gain, gain_db: {GAIN["kit"]}}}
     bells:
       chain:
         - {{processor: highpass, cutoff_hz: 120}}
@@ -303,17 +398,13 @@ processing:
       - {{processor: highpass, cutoff_hz: 30}}
       - {{processor: compressor, threshold_db: -18.0, ratio: 2.2, attack_ms: 15.0, release_ms: 140.0, makeup_db: 1.0, knee_db: 6.0}}
       - {{processor: stereo_width, amount: 0.14}}
-      - {{processor: gain, gain_db: 3.0}}
-      - processor: pedalboard
-        effects:
-          - {{effect: limiter, threshold_db: -6.0, release_ms: 60.0}}
-      - {{processor: limiter, target_peak_db: -1.5, drive: 0.9, normalize: true}}
+      - {{processor: limiter, target_peak_db: -3.0, drive: 0.9, normalize: true}}
   adaptive_sections:
     mode: composition_master
 playback:
   layers:
-    bed: [harp, drums]
-    tune: [zither, flute]
+    bed: [harp, bass, kit, drums]
+    tune: [zither, lead]
     colour: [bells]
   sections:
     - {{id: song, form: [ink, silk, lantern, close], loop: true}}
