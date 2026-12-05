@@ -34,7 +34,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "scripts"))
+sys.path.insert(0, str(REPO / "scripts" / "regen"))
 
 TEXT_SUFFIXES = {".json", ".yaml", ".yml", ".sh", ".txt", ".md"}
 
