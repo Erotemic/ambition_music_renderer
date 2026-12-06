@@ -1,0 +1,33 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: windows_still_lit
+  title: Windows Still Lit
+  version_id: bf88490ae48fd54f:2f65d16e5648
+  render_hash: bf88490ae48fd54f
+  preview_sha256: 2f65d16e564875d258458559bc80b36fdb2d3fae287307f61e7407b021dc0b58
+  preview_path: generated/windows_still_lit/.versioned/bf88490ae48fd54f/preview/windows_still_lit_bf88490ae48fd54f.full_soundtrack_preview.ogg
+  manifest_path: generated/windows_still_lit/.versioned/bf88490ae48fd54f/windows_still_lit_bf88490ae48fd54f.adaptive_manifest.json
+  manifest_sha256: 356b7115ae09d9f76377e7f2352973eb357042340f31c2f7ce20055a32fefd88
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/windows_still_lit.music.yaml
+  score_sha256_at_review: 0ffaf1366cf2c400ac0cf82478aab393ec1a93d5cde583f7f341fcd90eea684b
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 7.0
+  label: Strong
+  notes: Much better. Might need to make sure it loops well, and ensure we don't overuse high registers so gameplay
+    sfx can still work outside of it (although I suppose a lowpass in game could help while keeping the soundtrack
+    composition workable).
+  issues: []
+  furthest_played_seconds: 52.177
+  furthest_played_fraction: 1.0
+  created_at: '2026-12-06T17:20:46Z'
+  updated_at: '2026-12-06T17:20:46Z'
+  reviewed_at: '2026-12-06T17:20:46Z'
+history: []
