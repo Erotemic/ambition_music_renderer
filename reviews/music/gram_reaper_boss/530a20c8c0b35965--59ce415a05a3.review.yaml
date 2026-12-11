@@ -1,0 +1,32 @@
+schema: ambition.music_review.v2
+score_scale:
+  min: 1.0
+  max: 10.0
+subject:
+  cue_id: gram_reaper_boss
+  title: The Gram Reaper (Boss)
+  version_id: 530a20c8c0b35965:59ce415a05a3
+  render_hash: 530a20c8c0b35965
+  preview_sha256: 59ce415a05a3d47dda8254a3e441a9e3911874173e713b258acb72c09b3f0d45
+  preview_path: generated/gram_reaper_boss/.versioned/530a20c8c0b35965/preview/gram_reaper_boss_530a20c8c0b35965.full_soundtrack_preview.ogg
+  manifest_path: generated/gram_reaper_boss/.versioned/530a20c8c0b35965/gram_reaper_boss_530a20c8c0b35965.adaptive_manifest.json
+  manifest_sha256: b94e9b4b4d42fad8ebace219df2b421cd83e4a4db7918441fd25b530aec758dd
+  backend: null
+  renderer_version: ambition-musicir-renderer-v0.10.11-sample-dynamics-v1
+  score_path: scores/active/gram_reaper_boss.music.yaml
+  score_sha256_at_review: 7e9c71f5e84523cb3c2d3a64abef4440c7b7ce86fb677e7dfd0313f84db0090e
+  score_scope: active
+  source_kind: generated
+  was_latest_render_at_review: true
+current:
+  score: 9.0
+  label: Standout
+  notes: This has grown on me and gotten in my head. I'm a fan. We probably want event driven cues that can play
+    in the fight, but as a song 9/10 good job.
+  issues: []
+  furthest_played_seconds: 0.0
+  furthest_played_fraction: 0.0
+  created_at: '2026-12-11T16:10:29Z'
+  updated_at: '2026-12-11T16:10:29Z'
+  reviewed_at: '2026-12-11T16:10:29Z'
+history: []
