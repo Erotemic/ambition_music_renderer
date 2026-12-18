@@ -8,6 +8,20 @@ MusicIR:
 then ``patches_3rdparty``), with or without the extension. Optional
 ``parameters`` set plugin parameters by name after the patch loads.
 
+A score can make its own sound from a factory patch, with no patch file of
+its own: ``patch_values`` sets values in the patch's XML by Surge's internal
+name, and ``patch_modulation`` sets the depth of an existing modulation
+routing (see ``edit_patch``)::
+
+    instrument_backend:
+      kind: surge
+      patch: Leads/Butter
+      patch_values: {a_portamento: -8.0, a_filter1_cutoff: 17.925}
+      patch_modulation: [{target: a_pitch, source: 17, depth: 0.084375}]
+
+Pedalboard's parameter readback after a spliced patch shows the INIT patch's
+values, not the patch's: check an edit by rendering it.
+
 Two things about Surge XT under Pedalboard are not obvious (measured
 2026-10-20, Surge XT 1.3.4):
 
@@ -93,6 +107,34 @@ def state_with_patch(state: bytes, fxp: bytes) -> bytes:
     return b"VC2!" + struct.pack("<I", len(new_xml)) + new_xml + b"\0"
 
 
+def edit_patch(fxp: bytes, values: dict[str, Any] | None = None,
+               modulation: list[dict[str, Any]] | None = None) -> bytes:
+    """The ``.fxp`` ``fxp`` with parameter values and modulation depths changed in its XML.
+
+    ``values`` maps an internal parameter name (``a_portamento``) to its new
+    raw value; ``modulation`` items name a ``target`` parameter, the ``source``
+    index of a routing it already has, and the new ``depth``. Every edit must
+    match exactly once, or this raises.
+    """
+    if fxp[60:64] != b"sub3":
+        raise ValueError("not a Surge patch (.fxp chunk does not start with sub3)")
+    xml_size = struct.unpack("<I", fxp[64:68])[0]
+    xml_at = 92
+    xml = fxp[xml_at:xml_at + xml_size].decode()
+    for name, value in dict(values or {}).items():
+        xml, count = re.subn(rf'(<{re.escape(name)} [^>]*?value=")[^"]*(")', rf"\g<1>{float(value):.14f}\g<2>", xml)
+        if count != 1:
+            raise KeyError(f"Surge patch parameter {name!r} matched {count} times")
+    for item in list(modulation or []):
+        target, source = re.escape(str(item["target"])), re.escape(str(item["source"]))
+        pattern = rf'(<{target} [^>]*>(?:(?!</{target}>).)*?<modrouting source="{source}" depth=")[^"]*(")'
+        xml, count = re.subn(pattern, rf"\g<1>{float(item['depth']):.6f}\g<2>", xml, flags=re.S)
+        if count != 1:
+            raise KeyError(f"Surge modulation {item['target']!r} from source {item['source']!r} matched {count} times")
+    new_xml = xml.encode()
+    return fxp[:64] + struct.pack("<I", len(new_xml)) + fxp[68:xml_at] + new_xml + fxp[xml_at + xml_size:]
+
+
 def surge_data_roots() -> list[Path]:
     roots = []
     data_home = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
@@ -143,7 +185,10 @@ def render_surge(
     if not patch:
         raise ValueError("instrument_backend kind surge needs a `patch` (e.g. 'Leads/Classic Lead 1')")
     plugin = pb.load_plugin(str(plugin_path))
-    plugin.raw_state = state_with_patch(plugin.raw_state, resolve_surge_patch(str(patch)).read_bytes())
+    fxp = resolve_surge_patch(str(patch)).read_bytes()
+    if backend.get("patch_values") or backend.get("patch_modulation"):
+        fxp = edit_patch(fxp, backend.get("patch_values"), backend.get("patch_modulation"))
+    plugin.raw_state = state_with_patch(plugin.raw_state, fxp)
     for key, value in dict(backend.get("parameters") or {}).items():
         setattr(plugin, key, value)
 
