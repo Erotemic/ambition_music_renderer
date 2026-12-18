@@ -23,7 +23,7 @@ steadied; see dev/mary_o_band.py), and the cue is written as game music:
 144 BPM, swung, 4/4. Bb major. 34 bars, about 57 s; the whole file loops.
   vamp      1-2    Bb Gm7: the horns' riff over the band, a push into the tune
   a         3-10   the motto on the synth
-  a2       11-18   the motto over clarinet and muted-trumpet backgrounds; the reply in the horns
+  a2       11-18   the motto over clarinet and tenor-sax backgrounds; the reply in the horns
   bridge   19-26   Eb Eb Cm7 Cm7 F7 F7 Bb F7: a long-note tune, the horns answering; the bass in two
   a3       27-34   the motto with shout comping; the reply on synth and horns; the coin turn
 """
@@ -78,15 +78,15 @@ BRIDGE = [
     (6, 0, 1, "D5"), (6, 1, 1, "F5"), (6, 2, 2, "Bb5"),
     (7, 0, 1, "A5"), (7, 1, F(2, 3), "G5"), (7, F(5, 3), F(1, 3), "F5"), (7, 2, 1, "Eb5"), (7, 3, 1, "C5"),
 ]
-#: The vamp's riff, muted trumpet over clarinet: it carries the loop's seam into the motto.
-#: (bar in the vamp, beat, length, trumpet note, clarinet note)
+#: The vamp's riff, clarinet over tenor sax: it carries the loop's seam into the motto.
+#: (bar in the vamp, beat, length, clarinet note, sax note)
 VAMP_RIFF = [
-    (0, 0, F(2, 3), "F5", "D5"), (0, F(5, 3), F(1, 3), "D5", "Bb4"), (0, 2, F(2, 3), "F5", "D5"),
-    (0, F(8, 3), F(4, 3), "G5", "D5"),
-    (1, 1, F(2, 3), "F5", "D5"), (1, F(5, 3), F(1, 3), "D5", "Bb4"), (1, 2, F(2, 3), "Bb4", "G4"),
-    (1, F(8, 3), F(1, 3), "C5", "A4"),
+    (0, 0, F(2, 3), "F5", "D4"), (0, F(5, 3), F(1, 3), "D5", "Bb3"), (0, 2, F(2, 3), "F5", "D4"),
+    (0, F(8, 3), F(4, 3), "G5", "D4"),
+    (1, 1, F(2, 3), "F5", "D4"), (1, F(5, 3), F(1, 3), "D5", "Bb3"), (1, 2, F(2, 3), "Bb4", "G3"),
+    (1, F(8, 3), F(1, 3), "C5", "A3"),
 ]
-#: The horns' answer in the bridge's held bars: four swung eighths up the chord, trumpet on top.
+#: The horns' answer in the bridge's held bars: four swung eighths up the chord, clarinet over the sax an octave down.
 ANSWERS = {1: ["Bb4", "C5", "Eb5", "G5"], 3: ["G4", "Bb4", "C5", "Eb5"], 5: ["A4", "C5", "Eb5", "F5"]}
 
 
@@ -104,16 +104,16 @@ for name, a, _ in FORM:
         melody = MOTTO if name != "a2" else MOTTO[:6]
         motto_phrase(band.lead, a, melody, {"a": 82, "a2": 84, "a3": 90}[name])
         if name == "a2":
-            # The reply goes to the horns: muted trumpet at pitch, clarinet an octave under.
-            motto_phrase(band.trumpet, a + 6, MOTTO[6:], 88)
-            motto_phrase(band.clarinet, a + 6, MOTTO[6:], 84, octave=-12)
+            # The reply goes to the horns: clarinet at pitch, tenor sax an octave under.
+            motto_phrase(band.clarinet, a + 6, MOTTO[6:], 88)
+            motto_phrase(band.sax, a + 6, MOTTO[6:], 82, octave=-12)
         if name == "a3":
-            motto_phrase(band.trumpet, a + 6, MOTTO[6:], 80)
-            motto_phrase(band.clarinet, a + 6, MOTTO[6:], 76, octave=-12)
+            motto_phrase(band.clarinet, a + 6, MOTTO[6:], 80)
+            motto_phrase(band.sax, a + 6, MOTTO[6:], 74, octave=-12)
     if name == "vamp":
         for k, beat, length, high, low in VAMP_RIFF:
-            band.trumpet.note(T(a + k) + beat, length * F(9, 10), midi(high), 96 if beat % 1 == 0 else 88)
-            band.clarinet.note(T(a + k) + beat, length * F(9, 10), midi(low), 92 if beat % 1 == 0 else 84)
+            band.clarinet.note(T(a + k) + beat, length * F(9, 10), midi(high), 94 if beat % 1 == 0 else 86)
+            band.sax.note(T(a + k) + beat, length * F(9, 10), midi(low), 88 if beat % 1 == 0 else 80)
     if name == "bridge":
         for k, beat, length, note in BRIDGE:
             band.lead.note(T(a + k) + beat, F(length) * F(9, 10), midi(note), 88 if beat == 0 else 82)
@@ -121,15 +121,15 @@ for name, a, _ in FORM:
             for j, note in enumerate(line):
                 at = T(a + k) + [F(2), F(8, 3), F(3), F(11, 3)][j]
                 length = F(1, 3) if j == 3 else F(2, 3) if j % 2 == 0 else F(1, 3)
-                band.trumpet.note(at, length * F(9, 10), midi(note), 98 + (6 if j % 2 == 0 else 0))
-                band.clarinet.note(at, length * F(9, 10), midi(note) - 12, 94 + (6 if j % 2 == 0 else 0))
+                band.clarinet.note(at, length * F(9, 10), midi(note), 96 + (6 if j % 2 == 0 else 0))
+                band.sax.note(at, length * F(9, 10), midi(note) - 12, 90 + (6 if j % 2 == 0 else 0))
 
-# The backgrounds in a2: clarinet and muted trumpet hold the chords' guide tones under the motto.
+# The backgrounds in a2: tenor sax and clarinet hold the chords' guide tones under the motto.
 voices = None
 for n in range(11, 17):
     voices = guide_tones(PROG[n - 1], voices)
-    band.clarinet.note(T(n), F(15, 4), voices[0], 56)
-    band.trumpet.note(T(n), F(15, 4), voices[1], 58)
+    band.sax.note(T(n), F(15, 4), voices[0], 58)
+    band.clarinet.note(T(n), F(15, 4), voices[1], 54)
 
 # ---- The band --------------------------------------------------------------------------------------
 for n in range(1, END_BAR):
@@ -171,7 +171,7 @@ description: >-
   Mary-O's level music: a swing band with a synth lead, Bb major at 144 BPM.
   The first version's motto, a triplet run into swung arpeggios, on a
   steadied Surge Butter lead over walking upright bass, piano comping and a
-  swung ride; trombone pushes into every phrase; clarinet and muted-trumpet
+  swung ride; trombone pushes into every phrase; clarinet and tenor-sax
   backgrounds and answers; a long-note bridge; a xylophone coin turn.
   Generated by dev/compose_support_theme.py: edit that, not this file.
 notes:
@@ -202,7 +202,7 @@ processing:
 playback:
   layers:
     bed: [piano, bass, kit]
-    tune: [lead, trumpet, clarinet, xylophone, bones]
+    tune: [lead, sax, clarinet, xylophone, bones]
   sections:
     - {{id: level, form: [{", ".join(n for n, _, _ in FORM)}], loop: true}}
 """
