@@ -230,9 +230,12 @@ HOP_BASS = [(F(0), F(1, 2), 0), (F(3, 2), F(1, 2), 0), (F(3), F(1, 2), 7), (F(7,
 def score_text(cue_id: str, title: str, description: str, notes: list[str], seed: int, bpm: int, key: str,
                end_bar: int, form: list[tuple[str, int, int]], energy: dict[str, float], prog: list[str],
                band: Band, composer: str, one_shot: bool = False, meter: str = "4/4",
-               section_id: str = "level") -> str:
-    """A Mary-O cue's MusicIR v3 score: the band's instruments and mix, `band`'s parts. A one-shot plays
-    once and stops; anything else loops whole."""
+               section_id: str = "level", instruments: str = INSTRUMENTS, groups: str = GROUPS,
+               layers: tuple[list[str], list[str]] | None = None) -> str:
+    """A Mary-O cue's MusicIR v3 score: the band's instruments and mix (or `instruments` and `groups` for
+    a cue with more players), `band`'s parts. A one-shot plays once and stops; anything else loops whole.
+    `layers` is (bed, tune), by default the band's."""
+    bed, tune = layers or (["piano_low", "guitar", "bass", "organ", "kit"], ["piano", "lead_guitar"])
     note_lines = "\n".join("  - '" + n.replace("'", "''") + "'" for n in notes)
     loop = "false" if one_shot else "true"
     form_text = form_yaml(form, energy, 0.7)
@@ -259,19 +262,19 @@ harmony:
   cycle: false
   progression: [{", ".join(prog)}]
 instruments:
-{INSTRUMENTS}
+{instruments}
 parts:
 {band.parts()}
 processing:
   groups:
-{GROUPS}
+{groups}
 {MASTER}
   adaptive_sections:
     mode: composition_master
 playback:
   layers:
-    bed: [piano_low, guitar, bass, organ, kit]
-    tune: [piano, lead_guitar]
+    bed: [{", ".join(bed)}]
+    tune: [{", ".join(tune)}]
   sections:
     - {{id: {section_id}, form: [{", ".join(n for n, _, _ in form)}], loop: {loop}}}
 """
