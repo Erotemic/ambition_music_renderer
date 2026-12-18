@@ -26,7 +26,7 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
-from mary_o_band import KICK, RIDE, SNARE, Band, T, midi, score_text
+from mary_o_swing_band import KICK, RIDE, SNARE, Band, T, midi, score_text
 from score_record import write_score
 
 FLOOR_TOM = 41

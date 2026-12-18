@@ -23,7 +23,7 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
-from mary_o_band import CRASH, KICK, SNARE, Band, T, midi, score_text, tones
+from mary_o_swing_band import CRASH, KICK, SNARE, Band, T, midi, score_text, tones
 from score_record import write_score
 
 OUT = Path(sys.argv[1])
