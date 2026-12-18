@@ -9,22 +9,25 @@ Jon, 2026-12-18, "It sounds cool and all, but it doesn't fit with the rest of th
 Something with electric guitar and salamander piano", "use an emily guitar". The band is in
 dev/mary_o_band.py.
 
+Jon, on the first render of this version: "maybe its mostly a salamander piano piece", "I think piano is
+the lead". The piano has every tune; the Emily guitar chops the chords and answers it.
+
 Written as game music:
 
 - It loops invisibly: the last bar is the G7 every phrase ends on, with a fill and a push, and bar 1 is
-  the guitar's riff over the band, so the seam is a cadence in time.
-- The hook comes in at bar 3, on the piano in octaves, and is heard three times dressed differently:
-  piano over the rhythm guitar; the Emily guitar with the reply on the piano; piano and guitar together.
-- A bridge with a long-note tune on the guitar, the piano answering, the band in half time, is the
-  contrast.
+  the piano's riff over the band, so the seam is a cadence in time.
+- The hook comes in at bar 3 and is heard three times, each time dressed differently: in octaves over the
+  rhythm guitar; one octave lower over the left hand rolling the chords, the reply back up in octaves with
+  the guitar under it; in octaves with the left hand on the beat and the organ.
+- A bridge with a long-note tune, the guitar answering, the band in half time, is the contrast.
 - The piano's top note is D6; crashes only start sections; no figure runs up or down in a gap.
 
 140 BPM, shuffle, 4/4. C major. 34 bars, about 58 s; the whole file loops.
-  vamp      1-2    C Am7: the guitar's double-stop riff over the band, a fill into the tune
-  a         3-10   the motto on the piano in octaves; the rhythm guitar chops
-  a2       11-18   the motto on the Emily guitar over piano comping; the reply on the piano
-  bridge   19-26   F F Dm7 Dm7 G7 G7 C G7: a long-note guitar tune, piano answers, half time then shuffle
-  a3       27-34   the motto on piano and guitar together, the organ under it, a fill into the loop
+  vamp      1-2    C Am7: the piano's riff in thirds over the band, a fill into the tune
+  a         3-10   the motto in octaves; the rhythm guitar chops
+  a2       11-18   the motto an octave down over the rolling left hand; the reply in octaves, the guitar under it
+  bridge   19-26   F F Dm7 Dm7 G7 G7 C G7: a long-note piano tune, guitar answers, half time then shuffle
+  a3       27-34   the motto in octaves, the left hand comping, the guitar and organ under it, a fill into the loop
 """
 
 from __future__ import annotations
@@ -64,7 +67,7 @@ MID_BAR = [(F(0), F(1, 3)), (F(1, 3), F(1, 3)), (F(2, 3), F(1, 3)), (F(1), F(2, 
 #: ...and a phrase's second bar lands its last note on four and holds it.
 END_BAR_RHYTHM = MID_BAR[:6] + [(F(8, 3), F(1, 3)), (F(3), F(1))]
 
-#: The bridge tune on the guitar: (bar in the bridge, beat, length, note).
+#: The bridge tune (the piano plays it an octave up, in octaves): (bar in the bridge, beat, length, note).
 BRIDGE = [
     (0, 0, 2, "A4"), (0, 2, 1, "C5"), (0, 3, F(2, 3), "A4"), (0, F(11, 3), F(1, 3), "G4"),
     (1, 0, 2, "F4"),
@@ -75,9 +78,9 @@ BRIDGE = [
     (6, 0, 1, "E4"), (6, 1, 1, "G4"), (6, 2, 2, "C5"),
     (7, 0, 1, "B4"), (7, 1, F(2, 3), "A4"), (7, F(5, 3), F(1, 3), "G4"), (7, 2, 1, "F4"), (7, 3, 1, "D4"),
 ]
-#: The piano's answers in the bridge's held bars: four shuffled eighths up the chord, in octaves.
+#: The guitar's answers in the bridge's held bars: four shuffled eighths up the chord, an octave down.
 ANSWERS = {1: ["C5", "D5", "F5", "A5"], 3: ["A4", "C5", "D5", "F5"], 5: ["B4", "D5", "F5", "G5"]}
-#: The vamp's riff, guitar double-stops: (bar in the vamp, beat, length, upper, lower).
+#: The vamp's riff, the piano in thirds and sixths: (bar in the vamp, beat, length, upper, lower).
 VAMP_RIFF = [
     (0, 0, F(2, 3), "G5", "E5"), (0, F(5, 3), F(1, 3), "E5", "C5"), (0, 2, F(2, 3), "G5", "E5"),
     (0, F(8, 3), F(4, 3), "A5", "E5"),
@@ -96,24 +99,25 @@ def motto_phrase(clip, bar: int, rows: list[list[str]], vel: int, octave: int = 
             clip.note(T(bar + i) + at, dur * F(9, 10), [pitch - 12, pitch] if doubled else pitch, vel + accent)
 
 
-# ---- The tunes -------------------------------------------------------------------------------------
+# ---- The tunes: all on the piano ------------------------------------------------------------------
 motto_phrase(band.piano, START["a"], MOTTO, 80, doubled=True)
-motto_phrase(band.lead_guitar, START["a2"], MOTTO[:6], 86, octave=-12)
-motto_phrase(band.piano, START["a2"] + 6, MOTTO[6:], 82, doubled=True)
+motto_phrase(band.piano, START["a2"], MOTTO[:6], 86, octave=-12)
+motto_phrase(band.piano, START["a2"] + 6, MOTTO[6:], 84, doubled=True)
+motto_phrase(band.lead_guitar, START["a2"] + 6, MOTTO[6:], 68, octave=-12)
 motto_phrase(band.piano, START["a3"], MOTTO, 86, doubled=True)
-motto_phrase(band.lead_guitar, START["a3"], MOTTO, 74, octave=-12)
 
 for k, beat, length, high, low in VAMP_RIFF:
     at = T(START["vamp"] + k) + beat
-    band.lead_guitar.note(at, length * F(9, 10), [midi(low), midi(high)], 88 if beat % 1 == 0 else 80)
+    band.piano.note(at, length * F(9, 10), [midi(low), midi(high)], 84 if beat % 1 == 0 else 76)
 
 for k, beat, length, note in BRIDGE:
-    band.lead_guitar.note(T(START["bridge"] + k) + beat, F(length) * F(19, 20), midi(note), 92 if beat == 0 else 84)
+    p = midi(note) + 12
+    band.piano.note(T(START["bridge"] + k) + beat, F(length) * F(19, 20), [p - 12, p], 86 if beat == 0 else 78)
 for k, line in ANSWERS.items():
     for j, note in enumerate(line):
         at = T(START["bridge"] + k) + [F(2), F(8, 3), F(3), F(11, 3)][j]
         length = F(2, 3) if j % 2 == 0 else F(1, 3)
-        band.piano.note(at, length * F(9, 10), [midi(note) - 12, midi(note)], 78 + (6 if j % 2 == 0 else 0))
+        band.lead_guitar.note(at, length * F(9, 10), midi(note) - 12, 88 + (6 if j % 2 == 0 else 0))
 
 # ---- The band --------------------------------------------------------------------------------------
 for n in range(1, END_BAR):
@@ -133,13 +137,14 @@ for n in range(1, END_BAR):
         band.kit.note(at, F(2), CRASH, 90 if section == "a3" else 82)
     if last_of_section:
         band.fill(at, 74)
-    # The chords: the rhythm guitar under the piano's motto, the piano under the guitar's.
-    if section in ("a", "a3"):
-        band.chop(at, chord, 76 if section == "a3" else 72)
-    elif section in ("vamp", "a2"):
-        band.comp(at, chord, 60 if section == "vamp" else 66)
-    else:
-        band.roll(at, chord, 58)
+    # The chords: the rhythm guitar under the octaves; the left hand rolls them under the lower motto and
+    # in the bridge, and comps on the beat in a3.
+    if section in ("a", "a3", "vamp"):
+        band.chop(at, chord, 76 if section == "a3" else 70)
+    if section in ("a2", "bridge"):
+        band.roll(at, chord, 60)
+    elif section in ("vamp", "a3"):
+        band.comp(at, chord, 62)
     if section in ("bridge", "a3") and k % 2 == 0:
         band.pad(at, chord, 50 if section == "a3" else 56, bars=1 if PROG[n] != chord else 2)
     elif section == "bridge" and k % 2 == 1 and PROG[n - 2] != chord:
@@ -155,13 +160,13 @@ NOTES = [
     "Form: vamp 1-2, a 3-10, a2 11-18, bridge 19-26, a3 27-34; the whole file loops (G7 into the C vamp).",
     "The motto and its reply are the first version's cells; the riff, the bridge and every other part are new.",
     "Jon, 2026-12-18, on the swing version (now support_theme_swing): it does not fit the rest of Mary-O; "
-    "electric guitar and Salamander piano; the Emily guitar.",
+    "electric guitar and Salamander piano; the Emily guitar; then: mostly a Salamander piano piece, the piano is the lead.",
 ]
 score = score_text(
     "support_theme", "Support Theme",
-    "Mary-O's level music: a shuffle in C at 140 BPM. The first version's motto, a triplet run into "
-    "shuffled arpeggios, on Salamander piano in octaves and on an Emily electric guitar through a small clean "
-    "amp, over a clean electric bass, the Naked Drums kit and a quiet organ; a long-note guitar bridge.",
+    "Mary-O's level music: a Salamander piano piece, a shuffle in C at 140 BPM. The first version's motto, "
+    "a triplet run into shuffled arpeggios, on the piano; an Emily electric guitar through a small clean amp "
+    "chops the chords and answers it, over a clean electric bass, the Naked Drums kit and a quiet organ.",
     NOTES, 2026121801, BPM, "C major", END_BAR, FORM, ENERGY, PROG, band, "compose_support_theme.py")
 write_score(OUT, score)
 print(f"wrote {OUT}: {END_BAR - 1} bars, about {(END_BAR - 1) * 4 * 60 / BPM:.0f} s")

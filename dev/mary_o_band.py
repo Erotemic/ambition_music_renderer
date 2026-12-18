@@ -38,7 +38,7 @@ GUITAR = ("instrument_backend: {kind: sfz, optional: false, "
 KIT = "instrument_backend: {kind: sfz, optional: false, library_ref: drums.naked, settings: {render_timeout_s: 900}}"
 
 #: Group gains in dB.
-GAIN = {"piano": 4.0, "piano_low": 7.0, "guitar": -1.0, "lead_guitar": 5.0, "bass": 2.0, "organ": -2.0,
+GAIN = {"piano": 4.0, "piano_low": 7.0, "guitar": -3.0, "lead_guitar": 1.0, "bass": 2.0, "organ": -2.0,
         "kit": 7.0}
 
 INSTRUMENTS = f"""  - {{name: piano, group: piano, program: acoustic_grand_piano, volume: 112, pan: 60, expression: 116, {library("freepats.salamander_grand")}}}

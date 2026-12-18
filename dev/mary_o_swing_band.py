@@ -1,5 +1,6 @@
-"""Mary-O's swing band: what Support Theme (Swing) shares with her flag, death and
-invincible cues.
+"""Mary-O's swing band, now only Support Theme (Swing)'s (a radio cue). Her flag, death and star cues
+used it from 2026-12-17 to 2026-12-18 (scores/archive/*_swing.music.yaml); Jon: "rethink the entire big
+band thing". Her cues now use dev/mary_o_band.py.
 
 A small swing band with a synth on the tune: walking upright bass, piano
 comping, a swung ride, trombone pushes, clarinet over tenor sax for
