@@ -4,6 +4,9 @@ This is the default workflow for **new** Ambition music. New compositions use
 MusicIR v3. Existing v1/v2 sources stay intact so their assets can always be
 regenerated; a better version of an old tune should normally be a new v3 score.
 
+What a game cue should sound like (loops, hooks, room for sound effects, Jon's instrument taste) is in
+[game_music_principles.md](game_music_principles.md). Read it first.
+
 ## 1. Recover the authoring environment from source
 
 An agent does not need access to `/data/audio-tools` to know what the normal
