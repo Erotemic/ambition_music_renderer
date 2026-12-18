@@ -13,7 +13,10 @@ The game holds the level for the length of this cue (`replay_level_after_death_s
 game/ambition_demo_mary_o/assets/data/room_rules.ron: 3.2 s). Two bars of 4/4 at 150 BPM are 3.2 s:
 change the tempo or the bars, and change that number.
 
-150 BPM, shuffle, 4/4. C major into C minor. 2 bars, 3.2 s.
+Times are written on the shuffle grid (2/3 of a beat is the "and") and the band plays them straight
+(mary_o_band.straight; Jon, 2026-12-18: "I don't think I like the swing either").
+
+150 BPM, straight eighths, 4/4. C major into C minor. 2 bars, 3.2 s.
   1  C    the motto's run, then the tumble
   2  Cm   Ab, G7, and the thud on three, ringing to the end
 """

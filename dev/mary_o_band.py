@@ -122,17 +122,57 @@ MASTER = """  master:
       - {processor: limiter, target_peak_db: -2.0, drive: 0.92, normalize: true}"""
 
 
-class Band:
-    """The band's clips, made with one random source so a score renders the same every time."""
+def straight(t: F) -> F:
+    """A time on the shuffle grid, played straight: within each beat the triplet thirds 1/3 and 2/3 become
+    the sixteenth 1/4 and the eighth 1/2, and everything between moves in proportion. A triplet run
+    (0, 1/3, 2/3) becomes two sixteenths and an eighth; a swung eighth (2/3) becomes the even "and"."""
+    t = F(t)
+    beat = t.numerator // t.denominator
+    f = t - beat
+    if f <= F(1, 3):
+        g = f * F(3, 4)
+    elif f <= F(2, 3):
+        g = F(1, 4) + (f - F(1, 3)) * F(3, 4)
+    else:
+        g = F(1, 2) + (f - F(2, 3)) * F(3, 2)
+    return beat + g
 
-    def __init__(self, rng):
-        self.piano = Clip(rng, 0.003, 4, midi("C3"), midi("D6"))
-        self.piano_low = Clip(rng, 0.004, 4, midi("C2"), midi("E5"))
-        self.guitar = Clip(rng, 0.004, 4, midi("E2"), midi("A5"))
-        self.lead_guitar = Clip(rng, 0.003, 3, midi("E3"), midi("D6"))
-        self.bass = Clip(rng, 0.003, 3, midi("E1"), midi("G3"))
-        self.organ = Clip(rng, 0.0, 2, midi("C3"), midi("C6"))
-        self.kit = Clip(rng, 0.003, 5, 35, 59)
+
+class FeelClip(Clip):
+    """A clip whose times are written on the shuffle grid (2/3 of a beat is the "and") and played in the
+    band's feel: 'shuffle' as written, or 'straight' through `straight`."""
+
+    def __init__(self, feel: str, *args):
+        super().__init__(*args)
+        self.feel = feel
+
+    def _map(self, at, dur) -> tuple[F, F]:
+        if self.feel == "shuffle":
+            return F(at), F(dur)
+        start = straight(F(at))
+        return start, straight(F(at) + F(dur)) - start
+
+    def note(self, at, dur, pitches, vel):
+        super().note(*self._map(at, dur), pitches, vel)
+
+    def sounding(self, at, dur) -> set[int]:
+        return super().sounding(*self._map(at, dur))
+
+
+class Band:
+    """The band's clips, made with one random source so a score renders the same every time. Every time is
+    written on the shuffle grid; `feel` says how it is played. Jon, 2026-12-18, on the shuffle: "I don't
+    think I like the swing either": Mary-O's cues are straight."""
+
+    def __init__(self, rng, feel: str = "straight"):
+        self.feel = feel
+        self.piano = FeelClip(feel, rng, 0.003, 4, midi("C3"), midi("D6"))
+        self.piano_low = FeelClip(feel, rng, 0.004, 4, midi("C2"), midi("E5"))
+        self.guitar = FeelClip(feel, rng, 0.004, 4, midi("E2"), midi("A5"))
+        self.lead_guitar = FeelClip(feel, rng, 0.003, 3, midi("E3"), midi("D6"))
+        self.bass = FeelClip(feel, rng, 0.003, 3, midi("E1"), midi("G3"))
+        self.organ = FeelClip(feel, rng, 0.0, 2, midi("C3"), midi("C6"))
+        self.kit = FeelClip(feel, rng, 0.003, 5, 35, 59)
 
     def clips(self) -> dict[str, Clip]:
         return {"piano": self.piano, "piano_low": self.piano_low, "guitar": self.guitar,
@@ -149,9 +189,8 @@ class Band:
         return "\n".join(part(f"{name}_part", name, clip) for name, clip in self.clips().items() if clip.events)
 
     # ---- The rhythm section --------------------------------------------------------------------------
-    def shuffle(self, at: F, vel: int = 72, open_end: bool = False, half: bool = False):
-        """A bar of shuffle: the hat on each beat and its swung eighth, the kick on one and the swung eighth
-        before three, the snare on two and four. `half` puts the snare on three only (the bridge's half
+    def groove(self, at: F, vel: int = 72, open_end: bool = False, half: bool = False):
+        """A bar of the groove: the hat on each beat and its "and", the kick on one and the "and" of two, the snare on two and four. `half` puts the snare on three only (the bridge's half
         time); `open_end` opens the hat on the last eighth, into the next bar."""
         for beat in range(4):
             self.kit.note(at + beat, F(1, 8), HAT, vel)
@@ -167,13 +206,13 @@ class Band:
                 self.kit.note(at + beat, F(1, 8), SNARE, vel + 14)
 
     def fill(self, at: F, vel: int = 76):
-        """A shuffle fill on the snare over beats three and four, into the next bar."""
+        """A fill on the snare over beats three and four, into the next bar."""
         for j in range(6):
             self.kit.note(at + 2 + F(j, 3), F(1, 8), SNARE, vel + 3 * j)
 
     def bounce(self, at: F, chord: str, nxt: str, vel: int = 86):
-        """A bar of shuffle bass: the root, its octave on the swung eighth of two, the fifth on three, the
-        octave on four, and the next root's fifth (below it) on the last swung eighth: a chord tone or a
+        """A bar of bounce bass: the root, its octave on the "and" of two, the fifth on three, the
+        octave on four, and the next root's fifth (below it) on the last "and": a chord tone or a
         step of the scale, never a chromatic note low in the bass."""
         r = root(chord, "E1")
         target = root(nxt, "E1")
@@ -195,7 +234,7 @@ class Band:
         self.bass.note(at + 2, F(7, 4), r + 7 if r + 7 <= midi("G3") else r - 5, vel)
 
     def chop(self, at: F, chord: str, vel: int = 74):
-        """A bar of rhythm guitar: a short chord on one, a stab on the swung eighth of two, and a chord on
+        """A bar of rhythm guitar: a short chord on one, a stab on the "and" of two, and a chord on
         three held for a beat. Three notes, clear of the tune."""
         for pos, dur, v in ((F(0), F(1, 2), vel), (F(5, 3), F(1, 4), vel - 6), (F(3), F(2, 3), vel - 4)):
             voicing = clear_of(self.tune(), tones(chord, "G3", "E5")[:3], at + pos, dur)
@@ -203,14 +242,14 @@ class Band:
                 self.guitar.note(at + pos, dur, voicing, v)
 
     def comp(self, at: F, chord: str, vel: int = 66):
-        """A bar of piano comping under the guitar's tune: a chord on one and on the swung eighth of two."""
+        """A bar of piano comping under the guitar's tune: a chord on one and on the "and" of two."""
         for pos, dur in ((F(0), F(1, 2)), (F(5, 3), F(1, 3))):
             voicing = clear_of(self.tune(), tones(chord, "E3", "D4")[:3], at + pos, dur)
             if voicing:
                 self.piano_low.note(at + pos, dur, voicing, vel + (4 if pos else 0))
 
     def roll(self, at: F, chord: str, vel: int = 60):
-        """A bar of the piano rolling the chord in swung eighths, low to high and back."""
+        """A bar of the piano rolling the chord in eighths, low to high and back."""
         pool = tones(chord, "C3", "C5")
         shape = [0, 1, 2, 3, 4, 3, 2, 1]
         for k, idx in enumerate(shape):
@@ -223,7 +262,7 @@ class Band:
         self.organ.note(at, 4 * bars - F(1, 4), tones(chord, "E4", "D5")[:3], vel)
 
     def push(self, at: F, chord: str, vel: int = 92, guitar: bool = True):
-        """The band anticipates the next phrase on the last swung eighth: kick and snare, the bass on the
+        """The band anticipates the next phrase on the last "and": kick and snare, the bass on the
         next root, and (when it is comping) a guitar stab."""
         when = at + F(11, 3)
         self.kit.note(when, F(1, 8), SNARE, vel - 6)

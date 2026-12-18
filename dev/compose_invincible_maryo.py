@@ -4,7 +4,7 @@
 
 Mary-O's band (dev/mary_o_band.py) driven hard, so the star sounds like her level with the brakes off:
 the level's key, at 192 BPM, the piano (the band's lead) on a riff built from the motto's triplet run in
-octaves, the rhythm guitar and the piano's left hand stabbing on two in the gap the riff leaves, a fast shuffle with a backbeat, and a run up
+octaves, the rhythm guitar and the piano's left hand stabbing on two in the gap the riff leaves, a fast straight groove with a backbeat, and a run up
 into the loop.
 
 The second version (scores/archive/invincible_maryo_swing.music.yaml) was the same shape on the swing
@@ -15,7 +15,10 @@ Game music: the star lasts ten seconds (`star_seconds` in game/ambition_demo_mar
 mary_o_rules.ron), and 8 bars at 192 BPM are ten seconds, so one pass of the loop is one star, and a
 refreshed star loops it invisibly (the run in bar 8 leads into bar 1).
 
-192 BPM, shuffle, 4/4. C major. 8 bars, 10.0 s; the whole file loops.
+Times are written on the shuffle grid (2/3 of a beat is the "and") and the band plays them straight
+(mary_o_band.straight; Jon, 2026-12-18: "I don't think I like the swing either").
+
+192 BPM, straight eighths, 4/4. C major. 8 bars, 10.0 s; the whole file loops.
   1-6  C C F G7 C Am7   the riff on the piano, the stab on two
   7-8  Dm7 G7           the Emily guitar joins the riff, then the run up into bar 1
 """
@@ -62,10 +65,10 @@ for n, chord in enumerate(PROG, start=1):
     if n < 7:
         band.piano_low.note(at + 2, F(1, 2), tones(chord, "E3", "E4")[:3], 96)
         band.guitar.note(at + 2, F(1, 2), tones(chord, "G3", "E5")[:4], 94)
-    # The band driven hard: the bounce, chord chops, a fast shuffle.
+    # The band driven hard: the bounce, chord chops, the groove.
     band.bounce(at, chord, nxt, 92)
     band.chop(at, chord, 78)
-    band.shuffle(at, 80, open_end=n % 2 == 0)
+    band.groove(at, 80, open_end=n % 2 == 0)
     if n == 8:
         band.push(at, "C", 100, guitar=False)
 band.kit.note(T(1), F(2), CRASH, 90)
@@ -74,7 +77,7 @@ band.trim(T(END_BAR))
 write_score(OUT, score_text(
     "invincible_maryo", "Invincible-Maryo",
     "Mary-O's star: her band driven hard, in C at 192 BPM. The piano in octaves on a riff from the motto's "
-    "triplet run, the rhythm guitar and the left hand stabbing on two, a fast shuffle, a run up into the loop.",
+    "triplet run, the rhythm guitar and the left hand stabbing on two, straight eighths, a run up into the loop.",
     ["Form: star 1-8, 10.0 s, the length of a star (star_seconds); the whole file loops.",
      "The riff is built from the support theme's motto; every line is new."],
     2026121805, BPM, "C major", END_BAR, FORM, {"star": 0.95}, PROG, band, "compose_invincible_maryo.py",

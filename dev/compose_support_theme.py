@@ -22,11 +22,14 @@ Written as game music:
 - A bridge with a long-note tune, the guitar answering, the band in half time, is the contrast.
 - The piano's top note is D6; crashes only start sections; no figure runs up or down in a gap.
 
-140 BPM, shuffle, 4/4. C major. 34 bars, about 58 s; the whole file loops.
+Times are written on the shuffle grid (2/3 of a beat is the "and") and the band plays them straight
+(mary_o_band.straight; Jon, 2026-12-18: "I don't think I like the swing either").
+
+140 BPM, straight eighths, 4/4. C major. 34 bars, about 58 s; the whole file loops.
   vamp      1-2    C Am7: the piano's riff in thirds over the band, a fill into the tune
   a         3-10   the motto in octaves; the rhythm guitar chops
   a2       11-18   the motto an octave down over the rolling left hand; the reply in octaves, the guitar under it
-  bridge   19-26   F F Dm7 Dm7 G7 G7 C G7: a long-note piano tune, guitar answers, half time then shuffle
+  bridge   19-26   F F Dm7 Dm7 G7 G7 C G7: a long-note piano tune, guitar answers, half time then the groove
   a3       27-34   the motto in octaves, the left hand comping, the guitar and organ under it, a fill into the loop
 """
 
@@ -61,7 +64,7 @@ MOTTO = [
     ["G5", "E5", "C5", "E5", "G5", "C6", "G5", "E5"], ["A5", "E5", "C5", "A4", "C5", "E5", "A5", "E5"],
     ["C5", "F5", "A5", "C6", "A5", "F5", "C5", "A4"], ["B4", "D5", "G5", "B5", "D6", "B5", "G5", "D5"],
 ]
-#: Its rhythm: a triplet run in, then shuffled eighths, the last note anticipating the next bar...
+#: Its rhythm: a triplet run in, then eighths, the last note anticipating the next bar...
 MID_BAR = [(F(0), F(1, 3)), (F(1, 3), F(1, 3)), (F(2, 3), F(1, 3)), (F(1), F(2, 3)), (F(5, 3), F(1, 3)),
            (F(2), F(2, 3)), (F(8, 3), F(1)), (F(11, 3), F(1, 3))]
 #: ...and a phrase's second bar lands its last note on four and holds it.
@@ -78,7 +81,7 @@ BRIDGE = [
     (6, 0, 1, "E4"), (6, 1, 1, "G4"), (6, 2, 2, "C5"),
     (7, 0, 1, "B4"), (7, 1, F(2, 3), "A4"), (7, F(5, 3), F(1, 3), "G4"), (7, 2, 1, "F4"), (7, 3, 1, "D4"),
 ]
-#: The guitar's answers in the bridge's held bars: four shuffled eighths up the chord, an octave down.
+#: The guitar's answers in the bridge's held bars: four eighths up the chord, an octave down.
 ANSWERS = {1: ["C5", "D5", "F5", "A5"], 3: ["A4", "C5", "D5", "F5"], 5: ["B4", "D5", "F5", "G5"]}
 #: The vamp's riff, the piano in thirds and sixths: (bar in the vamp, beat, length, upper, lower).
 VAMP_RIFF = [
@@ -131,8 +134,8 @@ for n in range(1, END_BAR):
         band.half_time_bass(at, chord)
     else:
         band.bounce(at, chord, nxt, 88 if section == "a3" else 84)
-    # The kit: shuffle; a crash only where a section starts after the vamp.
-    band.shuffle(at, 74 if section == "a3" else 70, open_end=k % 2 == 1 and not half, half=half)
+    # The kit: the groove; a crash only where a section starts after the vamp.
+    band.groove(at, 74 if section == "a3" else 70, open_end=k % 2 == 1 and not half, half=half)
     if k == 0 and section != "vamp":
         band.kit.note(at, F(2), CRASH, 90 if section == "a3" else 82)
     if last_of_section:
@@ -160,12 +163,12 @@ NOTES = [
     "Form: vamp 1-2, a 3-10, a2 11-18, bridge 19-26, a3 27-34; the whole file loops (G7 into the C vamp).",
     "The motto and its reply are the first version's cells; the riff, the bridge and every other part are new.",
     "Jon, 2026-12-18, on the swing version (now support_theme_swing): it does not fit the rest of Mary-O; "
-    "electric guitar and Salamander piano; the Emily guitar; then: mostly a Salamander piano piece, the piano is the lead.",
+    "electric guitar and Salamander piano; the Emily guitar; then: mostly a Salamander piano piece, the piano is the lead; then: no swing, straight eighths.",
 ]
 score = score_text(
     "support_theme", "Support Theme",
-    "Mary-O's level music: a Salamander piano piece, a shuffle in C at 140 BPM. The first version's motto, "
-    "a triplet run into shuffled arpeggios, on the piano; an Emily electric guitar through a small clean amp "
+    "Mary-O's level music: a Salamander piano piece in C at 140 BPM, straight eighths. The first version's motto, "
+    "a run into arpeggios, on the piano; an Emily electric guitar through a small clean amp "
     "chops the chords and answers it, over a clean electric bass, the Naked Drums kit and a quiet organ.",
     NOTES, 2026121801, BPM, "C major", END_BAR, FORM, ENERGY, PROG, band, "compose_support_theme.py")
 write_score(OUT, score)

@@ -11,7 +11,10 @@ The second version (scores/archive/mary_o_flag_victory_swing.music.yaml) was the
 band; Jon, 2026-12-18: "rethink the entire big band thing". The first is
 scores/archive/mary_o_flag_victory_v1.music.yaml.
 
-140 BPM, shuffle, 4/4. C major. 3 bars, 5.1 s.
+Times are written on the shuffle grid (2/3 of a beat is the "and") and the band plays them straight
+(mary_o_band.straight; Jon, 2026-12-18: "I don't think I like the swing either").
+
+140 BPM, straight eighths, 4/4. C major. 3 bars, 5.1 s.
   1  C      the motto's first bar on the piano, the band in
   2  F G7   the climb on the piano, guitar hits on each chord, the snare fill
   3  C6     the band's hit, held to the end
@@ -45,7 +48,7 @@ for bar, line in ((1, MOTTO_BAR), (2, CLIMB)):
 band.piano.note(T(3), F(3), [midi("C5"), midi("E5"), midi("G5"), midi("C6")], 100)
 
 # ---- The band ----
-band.shuffle(T(1), 74)
+band.groove(T(1), 74)
 band.bounce(T(1), "C", "F", 86)
 band.chop(T(1), "C", 74)
 band.push(T(1), "F", 92)
