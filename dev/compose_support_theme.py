@@ -20,17 +20,21 @@ Written as game music:
 
 - It loops invisibly: bar 34 is the G every hook ends on, with a snare fill, and bar 1 is the riff.
 - The hook comes in at bar 3 (under four seconds) and is heard three times, dressed differently: over the
-  guitar's stabs; with a closed ending, the guitar answering in its gaps and the ride; and with the whole
-  band, the guitar doubling its second half an octave down.
-- The bridge is the contrast: the 3+3+2 stretched to quarter notes across two bars, a long-note tune
-  low on the piano, the band in half time.
-- The tune's top note is A5; crashes only start sections; no figure runs up or down in a gap.
+  guitar's stabs; with a closed ending, the guitar answering in its gaps and the ride; and with the piano's
+  left hand added, the guitar doubling its second half an octave down. Variation is in the arrangement;
+  the energy stays level, with no build or climactic return (docs/game_music_principles.md).
+- The bridge is a second tune over the same groove, not a change of feel: the hook's shape moved onto F,
+  B flat, A minor and G, a step higher, with the Emily guitar holding a slow countermelody under it and
+  the ride on the cymbal. Jon, 2026-12-18, on a first bridge in half time: "it feels like it changes
+  tempo too much". The groove never stops, so no part of the loop sounds like an event.
+- The tune's top note is A5 in the hook, C6 in the bridge; crashes only start sections; no figure runs
+  up or down in a gap.
 
 132 BPM, 4/4, straight. C mixolydian. 34 bars, about 62 s; the whole file loops.
   intro   1-2   C Bb: the riff, the guitar answering
   a       3-10  C Bb C F C Bb F G: the hook
   a2     11-18  the hook, closing on C; the guitar answers in its gaps; the ride
-  bridge 19-26  F F Bb Bb Am Dm G G: the 3+3+2 in quarter notes, half time, then the groove back
+  bridge 19-26  F F Bb Bb Am Dm G G: a second tune, the guitar's countermelody, the ride
   a3     27-34  the hook, full band; a fill into the loop
 """
 
@@ -41,7 +45,7 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
-from mary_o_band import HAT, RIDE, Band, T, midi, root, score_text, tones
+from mary_o_band import HAT, RIDE, Band, T, midi, score_text
 from score_record import write_score
 
 BPM = 132
@@ -72,24 +76,31 @@ HOOK = [
 ]
 #: a2's last bar closes on C instead.
 HOOK_CLOSED = HOOK[:7] + [[(0, F(3, 2), "E5"), (F(3, 2), H, "D5"), (2, 2, "C5")]]
-#: The bridge: the 3+3+2 in quarter notes, a pair of bars at a time: (beat from the bridge's start, length, note).
+#: The bridge: the hook's shape (up a fourth, a third, down a step) moved onto each chord, a step higher.
 BRIDGE = [
-    (0, 3, "A4"), (3, 3, "C5"), (6, F(3, 2), "F5"), (F(15, 2), H, "E5"),
-    (8, 3, "D5"), (11, 3, "F5"), (14, 2, "Bb5"),
-    (16, 3, "C5"), (19, 3, "A5"), (22, F(3, 2), "F5"), (F(47, 2), H, "E5"),
-    (24, 3, "D5"), (27, 3, "B4"), (30, 1, "G4"),
+    [(H, H, "C5"), (1, H, "F5"), (F(3, 2), 1, "A5"), (F(5, 2), H, "G5"), (3, H, "F5")],
+    [(0, H, "G5"), (1, H, "C5"), (F(3, 2), F(3, 2), "F5")],
+    [(H, H, "D5"), (1, H, "F5"), (F(3, 2), 1, "Bb5"), (F(5, 2), H, "A5"), (3, H, "F5"), (F(7, 2), H, "D5")],
+    [(0, F(3, 2), "F5"), (F(5, 2), H, "D5"), (3, 1, "F5")],
+    [(H, H, "E5"), (1, H, "A5"), (F(3, 2), 1, "C6"), (F(5, 2), H, "B5"), (3, H, "A5")],
+    [(0, H, "F5"), (1, H, "D5"), (F(3, 2), F(3, 2), "A5")],
+    [(0, F(3, 2), "B5"), (F(3, 2), H, "A5"), (2, H, "G5"), (F(5, 2), H, "F5"), (3, 1, "D5")],
+    [(0, F(3, 2), "D5"), (F(3, 2), H, "B4"), (2, 1, "G4")],
 ]
+#: The guitar's countermelody under it: (bar in the bridge, beat, length, note), long chord tones.
+COUNTER = [(0, 0, 4, "A3"), (1, 0, 2, "C4"), (1, 2, 2, "A3"), (2, 0, 4, "Bb3"), (3, 0, 2, "D4"), (3, 2, 2, "F4"),
+           (4, 0, 4, "E4"), (5, 0, 4, "F4"), (6, 0, 4, "D4"), (7, 0, 2, "B3"), (7, 2, 2, "D4")]
 #: a2's answers, in the hook's gaps: (bar in the hook, beat, dyad), each played twice in eighths.
 ANSWERS = [(1, 3, ["D4", "F4"]), (3, F(3, 2), ["F4", "A4"]), (5, 3, None)]
 
 # ---- The tunes: all on the piano --------------------------------------------------------------------
 band.melody(START["a"], HOOK, 82)
 band.melody(START["a2"], HOOK_CLOSED, 84)
-band.melody(START["a3"], HOOK, 88)
+band.melody(START["a3"], HOOK, 84)
 band.melody(START["a3"] + 4, HOOK[4:], 70, octave=-12, doubled=False, clip=band.lead_guitar)
-for beat, length, note in BRIDGE:
-    p = midi(note)
-    band.piano.note(T(START["bridge"]) + beat, F(length) * F(19, 20), [p - 12, p], 84 if beat % 2 == 0 else 78)
+band.melody(START["bridge"], BRIDGE, 80)
+for k, beat, length, note in COUNTER:
+    band.lead_guitar.note(T(START["bridge"] + k) + beat, F(length) - F(1, 8), midi(note), 66)
 # The intro: the riff alone, the guitar answering its own stabs.
 for n, dyad in ((1, ["E4", "G4"]), (2, ["D4", "F4"])):
     band.lead_guitar.note(T(n) + F(5, 2), H, [midi(x) for x in dyad], 80)
@@ -103,35 +114,16 @@ for n in range(1, END_BAR):
     at, chord, section = T(n), PROG[n - 1], SECTION[n]
     k = n - START[section]
     last_of_section = any(b == n + 1 for _, _, b in FORM)
-    if section == "bridge" and k < 6:
-        # Half time: the bass and the guitar on the stretched 3+3+2, the kit in two, the organ under it.
-        if k % 2 == 0:
-            r = root(chord, "E1")
-            second = PROG[n]
-            band.bass.note(at, F(3), r, 88)
-            band.bass.note(at + 3, F(3), r, 80)
-            band.bass.note(at + 6, F(2), root(second, "E1") + (7 if second == chord else 0), 82)
-            for beat, length in ((0, 3), (3, 3), (6, 2)):
-                c = chord if beat < 4 else second
-                voicing = tones(c, "G3", "D5")[:3]
-                if beat == 3 and second != chord:
-                    length = 1  # do not hold this chord into the next one
-                band.guitar.note(at + beat, F(length) - F(1, 8), voicing, 62 if beat else 68)
-            band.pad(at, chord, 54, bars=2 if second == chord else 1)
-            if second != chord:
-                band.pad(at + 4, second, 54)
-        band.drums(at, 62, kicks=(0, F(5, 2)), snares=(2,), hats=F(1), crash=k == 0, cymbal=RIDE)
-        continue
-    vel = {"intro": 72, "a": 74, "a2": 74, "bridge": 74, "a3": 78}[section]
+    vel = {"intro": 72, "a": 74, "a2": 74, "bridge": 72, "a3": 76}[section]
     band.stabs(at, chord, vel=vel + 2)
     if section == "a3":
         band.stabs(at, chord, vel=vel - 10, clip=band.piano_low, low="E3", high="D4")
     band.bassline(at, chord, vel=88 if section == "a3" else 86)
     band.drums(at, vel, open_last=k % 2 == 1 and not last_of_section, crash=k == 0 and section != "intro",
-               cymbal=RIDE if section == "a2" else HAT)
+               cymbal=RIDE if section in ("a2", "bridge") else HAT)
     if last_of_section and section != "intro":
         band.fill(at, vel)
-    # The organ: a held chord in every other bar of a; under all of a2 and a3; the bridge's last two bars.
+    # The organ: a held chord in every other bar of a; under all of a2, the bridge and a3.
     if (section == "a" and k in (2, 6)) or (section in ("a2", "a3", "bridge") and k % 2 == 0):
         band.pad(at, chord, 46 if section == "a" else 50, bars=2 if PROG[n] == chord else 1)
     elif section in ("a2", "a3") and k % 2 == 1 and PROG[n - 2] != chord:
@@ -139,7 +131,7 @@ for n in range(1, END_BAR):
 
 band.trim(T(END_BAR))
 
-ENERGY = {"intro": 0.6, "a": 0.72, "a2": 0.74, "bridge": 0.62, "a3": 0.85}
+ENERGY = {"intro": 0.65, "a": 0.72, "a2": 0.74, "bridge": 0.72, "a3": 0.78}
 NOTES = [
     "Form: intro 1-2, a 3-10, a2 11-18, bridge 19-26, a3 27-34; the whole file loops (G into the C riff).",
     "A new composition (2026-12-18): the hook Hopscotch, picked by Jon from three candidates; the first "
