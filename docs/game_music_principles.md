@@ -44,4 +44,6 @@ process, this is the taste. Each rule gives where it came from.
 
 - **Mary-O** (2026-12-18): in the family of Embedded Theme, Sparse Theme and Castle Crash Override.
   Salamander piano leads; the Emily guitar supports; straight time, no swing or shuffle ("I don't think I
-  like the swing either"); no big band. The band is `dev/mary_o_band.py`.
+  like the swing either"); no big band. The band is `dev/mary_o_band.py`. The Support Theme's hook is
+  Hopscotch (C mixolydian, a 3+3+2 of eighths, the tune off the beat with rests), chosen from three
+  candidates; the old arpeggio motto is retired, and the stingers are built from the new hook.
