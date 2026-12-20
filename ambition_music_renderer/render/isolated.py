@@ -30,6 +30,7 @@ import yaml
 from ..audio_utils import coerce_stereo
 from ..music_timeline import write_render_authoring_artifacts
 from .effects import post_process, soft_limit
+from .encoding_profiles import ENV as ENCODING_PROFILES_ENV, RuntimeEncodes
 from .export import section_chapter_metadata, timeline_markers_from_spec, write_ogg_from_audio
 from .group import build_manifest, ensure_audio_length, slice_audio
 from .worker_failures import read_worker_failure, worker_failure_path
@@ -548,6 +549,8 @@ def _manifest_paths(manifest: dict, outdir: Path) -> list[Path]:
                     for rel in section.values():
                         if isinstance(rel, str):
                             paths.append(outdir / rel)
+    for products in manifest.get("encoding_products", {}).values():
+        paths.extend(outdir / relative for relative in products)
     return paths
 
 
@@ -849,6 +852,7 @@ def _render_main(ns) -> int:
                 store_cached_stem(scratch, cached)
 
     output_files: dict = {"preview": {}, "adaptive": {}, "authoring": {}}
+    encodes = RuntimeEncodes(outdir, sr)
 
     # Store immutable semantic provenance for read-only authoring frontends.
     authoring = write_render_authoring_artifacts(
@@ -1116,6 +1120,12 @@ def _render_main(ns) -> int:
     # mastered mix of each span. A score asks for them in its `playback`
     # block, in each render mode.
     playback_plan = playback_layer_plan(compiled)
+    def write_playback(piece, path):
+        write_ogg_from_audio(piece, sr, path, quality=quality)
+        section = path.parent.name
+        layer = path.name.removeprefix(f"{spec['id']}_{cue_hash}.{section}.").removesuffix(".ogg")
+        encodes.section("playback", section, layer, piece)
+
     if playback_plan is not None:
         output_files["playback"] = write_playback_layers(
             playback_plan,
@@ -1125,7 +1135,7 @@ def _render_main(ns) -> int:
             sr,
             outdir,
             f"{spec['id']}_{cue_hash}",
-            lambda audio, path: write_ogg_from_audio(audio, sr, path, quality=quality, keep_wav=False),
+            write_playback,
             pre_master=raw_full,
             master=lambda audio: master_composition(audio, sr, spec, base_dir=spec_path.parent)[0],
         )
@@ -1184,6 +1194,7 @@ def _render_main(ns) -> int:
                 keep_wav=False,
                 metadata=section_metadata,
             )
+            encodes.section("adaptive", sec["id"], "full", piece, section_metadata)
             output_files["adaptive"].setdefault(sec["id"], {})["full"] = str(
                 path.relative_to(outdir)
             )
@@ -1286,12 +1297,16 @@ def _render_main(ns) -> int:
     manifest["playback_layers"] = playback_plan
     manifest["runtime_stem_gain_mode"] = ns.runtime_stem_gain_mode
     from ..musicir.playback import rendered_playback_description
-    manifest["music_playback"] = rendered_playback_description(
-        compiled, root=outdir, files=output_files, sample_rate=sr,
+    playback_facts = dict(
         render_fingerprint=render_dependencies.fingerprint,
         runtime_stem_gain_mode=ns.runtime_stem_gain_mode, runtime_gain_db=runtime_gain_db,
         adaptive_mastering_mode=mastering_policy_obj.mode,
     )
+    manifest["music_playback"] = rendered_playback_description(
+        compiled, root=outdir, files=output_files, sample_rate=sr, **playback_facts,
+    )
+    if encodes.profiles:
+        manifest["encoding_products"] = encodes.finish(compiled, manifest, master, cue_metadata, **playback_facts)
     manifest["runtime_stem_max_gain_db"] = runtime_max_gain_db if ns.runtime_stem_gain_mode == "shared" else None
     manifest["section_mix_gains_db"] = section_mix_gains_db
     manifest["section_stem_mix_gains_db"] = section_stem_mix_gains_db
@@ -1356,6 +1371,7 @@ def _render_main(ns) -> int:
         f"spec={shlex.quote(str(abs_spec))}\n"
         f"outdir={shlex.quote(str(abs_outdir))}\n"
         f"backend={shlex.quote(ns.backend)}\n"
+        f"export {ENCODING_PROFILES_ENV}={shlex.quote(json.dumps(encodes.profiles, sort_keys=True))}\n"
         f"full_mix_only={1 if ns.full_mix_only else 0}\n"
         f"audition_stems={1 if ns.audition_stems else 0}\n"
         f"keep_debug_stems={1 if ns.keep_debug_stems else 0}\n"

@@ -291,6 +291,7 @@ def write_ogg_from_audio(
     quality: float = 5.0,
     keep_wav: bool = False,
     metadata: dict[str, object] | None = None,
+    deterministic: bool = False,
 ) -> Path:
     """Write OGG Vorbis, preferring ffmpeg pipe encoding for reliability/speed."""
     ogg_path.parent.mkdir(parents=True, exist_ok=True)
@@ -298,6 +299,8 @@ def write_ogg_from_audio(
         np.clip(coerce_stereo(audio), -1.0, 1.0), nan=0.0, posinf=0.0, neginf=0.0
     ).astype(np.float32, copy=False)
     if not shutil.which("ffmpeg"):
+        if deterministic:
+            raise RuntimeError("Music encoding profiles require FFmpeg with libvorbis")
         # Fallback for minimal environments. Some libsndfile builds are slow on
         # many OGG writes, but this keeps the renderer usable if ffmpeg is absent.
         sf.write(ogg_path, pcm, sample_rate, format="OGG", subtype="VORBIS")
@@ -326,6 +329,7 @@ def write_ogg_from_audio(
         "libvorbis",
         "-q:a",
         str(quality),
+        *(["-fflags", "+bitexact", "-flags:a", "+bitexact"] if deterministic else []),
         str(ogg_path),
     ]
     proc = subprocess.run(

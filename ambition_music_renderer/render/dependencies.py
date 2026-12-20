@@ -768,6 +768,8 @@ def build_render_dependency_fingerprint(
 ) -> RenderDependencyFingerprint:
     """Build the canonical static identity of one complete audio render."""
 
+    from .encoding_profiles import encoding_profiles
+
     render_cfg = dict(spec.get("render") or {})
     payload = {
         "schema": RENDER_DEPENDENCY_SCHEMA,
@@ -787,6 +789,8 @@ def build_render_dependency_fingerprint(
         "renderer_implementation": renderer_implementation_identity(package_root),
         "runtime_environment": runtime_environment_identity(),
     }
+    if profiles := encoding_profiles():
+        payload["encoding_profiles"] = profiles
     return RenderDependencyFingerprint(payload=payload, fingerprint=_sha256_text(payload))
 
 

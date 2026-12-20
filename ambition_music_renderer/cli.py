@@ -577,6 +577,20 @@ def publish_cue(cue: str, outdir: Path, dest_root: Path | None) -> bool:
             json.dump(runtime_manifest, temporary, indent=2)
             temporary.flush()
             publish_copy(Path(temporary.name), dest_dir / f"{cue}.adaptive_manifest.json")
+    if profile_output := os.environ.get("AMBITION_MUSIC_PROFILE_PUBLISH_ROOT"):
+        from .render.encoding_profiles import encoding_profiles
+
+        for name in encoding_profiles():
+            members = manifest.get("encoding_products", {}).get(name, [])
+            if not members:
+                raise ValueError(f"Music cue {cue} has no {name} encode. Render it before publishing.")
+            if (preview_dir / PINNED_FILENAME).is_file() and src == preview_dir / PINNED_FILENAME:
+                raise ValueError(f"Music cue {cue} has a pinned Ogg. A scored PCM render is required for {name}.")
+            for member in members:
+                relative = Path(member).relative_to(Path("profiles") / name)
+                target = Path(profile_output) / name / cue / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                publish_copy(outdir / member, target)
     return True
 
 
