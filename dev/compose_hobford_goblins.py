@@ -12,7 +12,7 @@ THE MOTIF. Two cells, both on D. The tune: D F E C# D G# G F (a minor third
 up, a step down, the leading note, and the tritone G# leaning on G). The
 answer, low: D D C F G F D A.
 
-One cue, one tempo (120), six playback sections the game moves between:
+One cue, one tempo (120), seven playback sections the game moves between:
 
   lurking     1-32   the valley by day: a fingerpicked guitar and a fiddle
                       tune that begins as the motif without its tritone; the
@@ -28,6 +28,7 @@ One cue, one tempo (120), six playback sections the game moves between:
                                                                     (loop)
   brute      81-96   the brute's wave: the motif slowed in the low brass, a
                       stomp, male choir.                            (loop)
+  mauler    111-126  the bear at the dial: heavy steps and warning horns. (loop)
   aftermath  97-110  the raid's end and the Creator's last words: the motif
                       as a lament on a solo cello.               (one time)
 """
@@ -97,7 +98,7 @@ class Clip:
         return "\n".join(lines)
 
 
-# The music is written in logical bars 1-110, section after section. In the
+# The music is written in logical bars 1-126, section after section. In the
 # score each section has two silent bars before it and after it: the ring a
 # section's notes and reverb sound into, which a loop adds back onto its head
 # (its tail), and the early starts of a loop's first notes, which it adds onto
@@ -111,6 +112,7 @@ _LOGICAL = [  # (id, first logical bar, last logical bar)
     ("break_in", 57, 64),
     ("raid", 65, 80),
     ("brute", 81, 96),
+    ("mauler", 111, 126),
     ("aftermath", 97, 110),
 ]
 # (id, first, last, first score bar). The first section starts the score: a
@@ -438,6 +440,27 @@ cell(trombones, t(93), midi("A2"), ANSWER, ANSWER_RHYTHM, 110, stretch=2.0, lega
 cell(horns, t(95), midi("A3"), [0, 4, 7, 4, 0, -1, 0, 4], TUNE_RHYTHM, 108)
 horns.note(t(96), 3.5, [midi("A3"), midi("C#4"), midi("E4")], 104)
 
+# The bear takes three heavy steps in each bar. The horns answer the low strings.
+for i, chord in enumerate(["Dm", "Dm", "Bb", "A", "Gm", "Bb", "Dm", "A"] * 2):
+    bar = 111 + i
+    harmony_bars[bar] = chord
+    low = root(chord, 2)
+    if low > midi("A2"):
+        low -= 12
+    for beat, pitch, v in [(0, low, 112), (1.5, low + 7, 94), (3, low, 102)]:
+        timpani.note(t(bar, beat), 0.65, tim(pitch), v)
+        bass_drum.note(t(bar, beat), 0.55, BASS_DRUM, v - 8)
+        celli.note(t(bar, beat), 0.8, [pitch + 12, pitch + 19], v - 10)
+    tuba.note(t(bar), 2.6, low, 96)
+    if i % 2:
+        horns.note(t(bar, 0.5), 0.84, tones(chord, 3), 94)
+        horns.note(t(bar, 2), 1.75, tones(chord, 3), 104)
+    if i >= 8:
+        for k in range(8):
+            violins_st.note(t(bar, k * 0.5), 0.3, tones(chord, 4)[k % 3], 85 if k in (0, 3, 6) else 66)
+for bar, r in ((111, "D3"), (115, "G2"), (119, "D3"), (123, "A2")):
+    cell(trombones, t(bar), midi(r), ANSWER, ANSWER_RHYTHM, 104, stretch=2.0, legato=0.86)
+
 # ---- AFTERMATH (97-110): the lament -------------------------------------
 LAMENT = ["Dm", "Dm", "Bb", "Bb", "Gm", "Gm", "A", "A", "Dm", "Bbmaj7", "Gm6", "A", "Dm9", "Dm9"]
 for i, chord in enumerate(LAMENT):
@@ -473,6 +496,7 @@ def form_rows() -> str:
         "break_in": "energy: 0.7, density: 0.5, role: 'knocks, the motif in the horns, the door gives way'",
         "raid": "energy: 0.85, density: 0.8, loopable: true, role: 'the goblin march'",
         "brute": "energy: 0.95, density: 0.85, loopable: true, role: 'the brute: the motif slowed in the low brass, a stomp, male choir'",
+        "mauler": "energy: 0.92, density: 0.74, loopable: true, role: 'the mauler: a heavy uneven stride and warning horns'",
         "aftermath": "energy: 0.25, density: 0.3, role: 'the lament on a solo cello'",
     }
     previous_end = 1
@@ -489,7 +513,7 @@ def playback_rows() -> str:
     rows = []
     for i, (sid, *_rest) in enumerate(SEGMENTS):
         fields = [f"id: {sid}", f"form: [{sid}]"]
-        if sid in ("lurking", "shadowed", "raid", "brute"):
+        if sid in ("lurking", "shadowed", "raid", "brute", "mauler"):
             fields.append("loop: true")
             if i > 0:
                 fields.append(f"lead_in: before_{sid}")
