@@ -327,7 +327,14 @@ def adaptive(v2: dict) -> dict:
         + [impacts, last_slam, outro_ring]
     )
     spec["playback"] = {
+        # The fight plays the mastered `full` mix. The rhythm game plays the
+        # layers, and stops the guitar or the keys on a missed note.
         "full": True,
+        "layers": {
+            "band": ["drums", "bass", "strings", "brass", "giant"],
+            "guitar": ["giant_lead", "giant_riff"],
+            "keys": ["harpsichord", "scholar"],
+        },
         "sections": [
             {"id": "intro", "form": intro_ids, "tail": "intro_ring"},
             {"id": "fight", "form": loop_ids, "loop": True, "lead_in": "intro_ring", "tail": "fight_ring"},

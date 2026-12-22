@@ -622,7 +622,8 @@ processing:
     mode: composition_master
 playback:
   layers:
-    band: [rhythm_l, rhythm_r, bass, drums]
+    band: [rhythm_l, bass, drums]
+    rhythm: [rhythm_r]
     keys: [cyborg, choir]
     lead: [lead, twin]
   sections:

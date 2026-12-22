@@ -3025,3 +3025,11 @@ processing:
       - {processor: limiter, target_peak_db: -2.0, drive: 0.92, normalize: true}
   adaptive_sections:
     mode: composition_master
+# The rhythm game stops the player's guitar on a missed note.
+playback:
+  layers:
+    band: [rhythm_l, bass, drums]
+    keys: [organ, piano]
+    guitar: [rhythm_r, lead_1, lead_2, lead_ballad, clean]
+  sections:
+    - {id: song, form: [intro, riff, verse, chorus_1, stomp, solo, twin, chorus_2, outro]}

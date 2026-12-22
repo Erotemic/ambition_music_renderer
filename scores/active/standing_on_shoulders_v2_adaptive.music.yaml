@@ -6414,6 +6414,19 @@ sections:
     harpsichord: -4.4
 playback:
   full: true
+  layers:
+    band:
+    - drums
+    - bass
+    - strings
+    - brass
+    - giant
+    guitar:
+    - giant_lead
+    - giant_riff
+    keys:
+    - harpsichord
+    - scholar
   sections:
   - id: intro
     form:
