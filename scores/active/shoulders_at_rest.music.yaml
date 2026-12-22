@@ -20,7 +20,7 @@ notes:
   - 'What it changes: the key centre moves from E minor to its relative major G (the same notes, so the motif has its own notes). The run of sixteenths becomes eighths with a light swing. Distortion guitars, brass, stomp drums, crash cymbals and the organ and harpsichord are not used. The highest held note is G5; the only A5 is a short note of the quip.'
   - 'The tune is eight bars. Bars 1 to 4 are the run at half speed (E F# G A B, D E, D B, A G F# E, F# G, E). Bars 5 to 8 are the same run, one third higher in the scale, so it ends on G, over the chord of E minor.'
   - 'Form, 48 bars, about 2:11: morning (the tune on the piano), terraces (the tune on the clarinet, answers on the piano), lecture (the bridge), shoulders (the run on top of the run), market (the tune on the clarinet and the piano together), base_case (the run comes home to G). The file loops as a whole: bar 49 is bar 1. The last bar is quiet from its third beat, and no note goes across the end of a section.'
-  - 'Playback layers: bed (electric piano, strings), bass (double bass), tune (piano, clarinet), harp, groove (drums and hi-hat), comp (acoustic guitar). The terraces state is bed + bass + tune + harp. The gate square state is all five.'
+  - 'Playback layers: bed (electric piano, strings, harp), bass (double bass), tune (piano, clarinet), groove (drums and hi-hat), comp (acoustic guitar). The terraces state is bed + bass + tune. The gate square state adds groove and comp. The triangle layer is for Wren, who sits in at the inn: it counts eight bars of rests at the end, for one note.'
   - 'Swing: each off-beat eighth is at 7/12 of the beat. Sixteenths move in proportion.'
 seed: 2026101401
 timebase: {ppq: 960}
@@ -48,13 +48,13 @@ render:
     - {bar: 41, id: m41, label: Base case}
 playback:
   # The game plays these files: one for each layer. A layer is the sum of its groups
-  # before the master chain. The terraces state is bed + bass + tune + harp; the gate square
-  # state adds groove and comp.
+  # before the master chain. The terraces state is bed + bass + tune; the gate square
+  # state adds groove and comp. The triangle is only for a guest at the inn.
   layers:
-    bed: [rhodes, strings]
+    bed: [rhodes, strings, harp]
     bass: [bass]
     tune: [piano, clarinet]
-    harp: [harp]
+    triangle: [triangle]
     groove: [drums, hats]
     comp: [guitar]
   sections:
@@ -128,6 +128,12 @@ instruments:
     pan: 64
     expression: 110
     instrument_backend: {kind: sfz, library_ref: drums.naked, settings: {render_timeout_s: 900}}
+  - name: triangle
+    group: triangle
+    is_drum: true
+    volume: 104
+    pan: 64
+    expression: 110
 harmony:
   every_bars: 1
   cycle: false
@@ -2014,6 +2020,81 @@ materials:
       - [25921/3840, 49/480, F#3, 46]
       - [25939/3840, 63/640, A3, 49]
       - [12973/1920, 91/960, B3, 41]
+  triangle_morning:
+    kind: events
+    events:
+      - [0/1, 1/2, 81, 66]
+      - [4/1, 1/2, 81, 62]
+  triangle_terraces:
+    kind: events
+    events:
+      - [0/1, 1/2, 81, 70]
+      - [91/48, 1/16, 80, 46]
+      - [2/1, 1/2, 81, 64]
+      - [187/48, 1/16, 80, 46]
+      - [4/1, 1/2, 81, 70]
+      - [283/48, 1/16, 80, 46]
+      - [6/1, 1/2, 81, 64]
+      - [367/48, 1/16, 80, 42]
+      - [379/48, 1/16, 80, 46]
+  triangle_lecture:
+    kind: events
+    events:
+      - [0/1, 1/2, 81, 72]
+      - [2/1, 1/2, 81, 64]
+      - [4/1, 1/2, 81, 70]
+      - [6/1, 1/2, 81, 64]
+      - [31/4, 1/2, 81, 58]
+  triangle_shoulders:
+    kind: events
+    events:
+      - [0/1, 1/2, 81, 74]
+      - [31/48, 1/16, 80, 46]
+      - [67/48, 1/16, 80, 42]
+      - [91/48, 1/16, 80, 48]
+      - [2/1, 1/2, 81, 74]
+      - [127/48, 1/16, 80, 46]
+      - [163/48, 1/16, 80, 42]
+      - [187/48, 1/16, 80, 48]
+      - [4/1, 1/2, 81, 74]
+      - [223/48, 1/16, 80, 46]
+      - [259/48, 1/16, 80, 42]
+      - [283/48, 1/16, 80, 48]
+      - [6/1, 1/2, 81, 74]
+      - [319/48, 1/16, 80, 46]
+      - [355/48, 1/16, 80, 42]
+      - [379/48, 1/16, 80, 48]
+  triangle_market:
+    kind: events
+    events:
+      - [0/1, 1/2, 81, 78]
+      - [19/48, 1/16, 80, 44]
+      - [43/48, 1/16, 80, 50]
+      - [1/1, 1/2, 81, 66]
+      - [67/48, 1/16, 80, 44]
+      - [91/48, 1/16, 80, 50]
+      - [2/1, 1/2, 81, 78]
+      - [115/48, 1/16, 80, 44]
+      - [139/48, 1/16, 80, 50]
+      - [3/1, 1/2, 81, 66]
+      - [163/48, 1/16, 80, 44]
+      - [187/48, 1/16, 80, 50]
+      - [4/1, 1/2, 81, 78]
+      - [211/48, 1/16, 80, 44]
+      - [235/48, 1/16, 80, 50]
+      - [5/1, 1/2, 81, 66]
+      - [259/48, 1/16, 80, 44]
+      - [283/48, 1/16, 80, 50]
+      - [6/1, 1/2, 81, 78]
+      - [307/48, 1/16, 80, 44]
+      - [331/48, 1/16, 80, 50]
+      - [7/1, 1/2, 81, 66]
+      - [355/48, 1/16, 80, 44]
+      - [379/48, 1/16, 80, 50]
+  triangle_base_case:
+    kind: events
+    events:
+      - [15/2, 1/2, 81, 84]
 parts:
   - id: piano_part
     instrument: piano
@@ -2109,6 +2190,17 @@ parts:
           - {id: hats_shoulders, at: {bar: 25, beat: 1}, use: hats_shoulders}
           - {id: hats_market, at: {bar: 33, beat: 1}, use: hats_market}
           - {id: hats_base_case, at: {bar: 41, beat: 1}, use: hats_base_case}
+  - id: triangle_part
+    instrument: triangle
+    voices:
+      - id: triangle_main
+        clips:
+          - {id: triangle_morning, at: {bar: 1, beat: 1}, use: triangle_morning}
+          - {id: triangle_terraces, at: {bar: 9, beat: 1}, use: triangle_terraces}
+          - {id: triangle_lecture, at: {bar: 17, beat: 1}, use: triangle_lecture}
+          - {id: triangle_shoulders, at: {bar: 25, beat: 1}, use: triangle_shoulders}
+          - {id: triangle_market, at: {bar: 33, beat: 1}, use: triangle_market}
+          - {id: triangle_base_case, at: {bar: 41, beat: 1}, use: triangle_base_case}
 processing:
   groups:
     piano:
@@ -2181,6 +2273,13 @@ processing:
         - {processor: lowpass, cutoff_hz: 7500}
         - {processor: gain, gain_db: 22.0}
         - {processor: balance, position: 0.2}
+    triangle:
+      chain:
+        - {processor: highpass, cutoff_hz: 900}
+        - {processor: lowpass, cutoff_hz: 11000}
+        - {processor: reverb, wet: 0.2, decay_seconds: 1.4, damping_hz: 5000}
+        - {processor: gain, gain_db: 0.0}
+        - {processor: balance, position: 0.5}
   master:
     chain:
       - {processor: highpass, cutoff_hz: 30}
