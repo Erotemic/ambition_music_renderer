@@ -20,7 +20,7 @@ notes:
   - 'What it changes: the key centre moves from E minor to its relative major G (the same notes, so the motif has its own notes). The run of sixteenths becomes eighths with a light swing. Distortion guitars, brass, stomp drums, crash cymbals and the organ and harpsichord are not used. The highest held note is G5; the only A5 is a short note of the quip.'
   - 'The tune is eight bars. Bars 1 to 4 are the run at half speed (E F# G A B, D E, D B, A G F# E, F# G, E). Bars 5 to 8 are the same run, one third higher in the scale, so it ends on G, over the chord of E minor.'
   - 'Form, 48 bars, about 2:11: morning (the tune on the piano), terraces (the tune on the clarinet, answers on the piano), lecture (the bridge), shoulders (the run on top of the run), market (the tune on the clarinet and the piano together), base_case (the run comes home to G). The file loops as a whole: bar 49 is bar 1. The last bar is quiet from its third beat, and no note goes across the end of a section.'
-  - 'Playback layers: bed (double bass, electric piano, strings), tune (piano, clarinet), harp, groove (drums and hi-hat), comp (acoustic guitar). The terraces state is bed + tune + harp. The gate square state is all five.'
+  - 'Playback layers: bed (electric piano, strings), bass (double bass), tune (piano, clarinet), harp, groove (drums and hi-hat), comp (acoustic guitar). The terraces state is bed + bass + tune + harp. The gate square state is all five.'
   - 'Swing: each off-beat eighth is at 7/12 of the beat. Sixteenths move in proportion.'
 seed: 2026101401
 timebase: {ppq: 960}
@@ -48,10 +48,11 @@ render:
     - {bar: 41, id: m41, label: Base case}
 playback:
   # The game plays these files: one for each layer. A layer is the sum of its groups
-  # before the master chain. The terraces state is bed + tune + harp; the gate square
+  # before the master chain. The terraces state is bed + bass + tune + harp; the gate square
   # state adds groove and comp.
   layers:
-    bed: [bass, rhodes, strings]
+    bed: [rhodes, strings]
+    bass: [bass]
     tune: [piano, clarinet]
     harp: [harp]
     groove: [drums, hats]
