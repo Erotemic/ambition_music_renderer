@@ -1,5 +1,10 @@
 IMPORTANT: Never add tests for a specific song. Test the renderer, not the content. If a feature does not have a natural test, then don't add the test. Don't add a bullshit test for the sake of adding a test.
 
+## Before you compose
+
+- Read `docs/game_music_principles.md`. It holds the maintainer's taste.
+- ⛔ Do not use Growlybass (`bass.growly`, `bass.electric`) in a new song unless the maintainer asks for it in that song. The same document lists the basses to use.
+
 ## Sampled-instrument authoring contract
 
 - `ambition_music_renderer/data/instrument_catalog.yaml` is the checked-in authority for sampled instruments Ambition expects composers and agents to be able to use.

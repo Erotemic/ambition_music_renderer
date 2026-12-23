@@ -68,8 +68,13 @@ Practice", 2026-12-18), which noticed that my cues nearly always have a bridge o
 - **Measure the stems, then set the gains.** Source levels differ by tens of dB.
 - **Guitar leads from samples tend to sound "bendy, off-key"**: no attack scoop, or put a sustained
   instrument in front with the guitar doubling it (2026-07-02).
-- **Growlybass is "only good in very very specific songs"** (2026-12-18). Prefer a clean electric bass
-  (`bass.fashion`), the upright or the pizzicato double bass.
+- **⛔ Do not use Growlybass in a new song.** Jon, 2026-12-23: "I DO NOT WANT growly bass used in new
+  songs", and 2026-12-18: "only good in very very specific songs". Use it only when Jon asks for it in
+  that song. `bass.growly` and `bass.electric` both give Growlybass. Many older scores use it: do not
+  copy the bass line of an older score's `instruments:` block.
+  - Use one of these: `bass.swag`, `bass.fashion`, the warm Baby Blue
+    (`sfz_glob: '**/BlackAndBlueBasses/Programs/04-babyblue_warm.sfz'`), `bass.upright`,
+    `bass.meatbass_pizz`, or the General MIDI `picked_bass` with no `instrument_backend`.
 - **Audition the sound first.** For a new lead, render the same bars on a few candidates, matched in
   loudness, and let Jon choose (Mary-O, 2026-12-17).
 
