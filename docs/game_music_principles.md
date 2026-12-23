@@ -75,6 +75,12 @@ Practice", 2026-12-18), which noticed that my cues nearly always have a bridge o
   - Use one of these: `bass.swag`, `bass.fashion`, the warm Baby Blue
     (`sfz_glob: '**/BlackAndBlueBasses/Programs/04-babyblue_warm.sfz'`), `bass.upright`,
     `bass.meatbass_pizz`, or the General MIDI `picked_bass` with no `instrument_backend`.
+- **Swagbass clean is the first choice for a rock song.** It is the bass of the maintainer's highest
+  reviews (*Carry the One* and *Standing on Shoulders v2*, 9.9 each). `dev/quine_band.py` has its chain
+  and a tuning curve fitted to a render. Baby Blue warm has almost no sound above 300 Hz (measured 2026-12-23): use it for a
+  soft low part, not for a bass tune.
+- **The choir is overused in our tracks** (the maintainer's review of *To Be Superluminal*). Keep voices for a
+  hook or a bridge, and write some songs with none.
 - **Audition the sound first.** For a new lead, render the same bars on a few candidates, matched in
   loudness, and let Jon choose (Mary-O, 2026-12-17).
 
