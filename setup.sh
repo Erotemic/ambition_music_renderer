@@ -155,42 +155,20 @@ install_sfizz_obs_repo(){
         echo "[setup] Already have sfizz OBS apt source: $LIST_FILE"
     fi
 
-    # ⚠ `|| true`: an unusable OBS repo must fall through to the source build
-    # below, not abort setup. `apt_ensure` runs under `set -e`.
     apt_update_tolerant
-    # A repository that cannot be verified would fail every later `apt update`
-    # on this machine; switch it off and let the source build below provide sfizz.
     disable_apt_repo_if_unsigned "$LIST_FILE" 'sfztools' || true
-    apt_ensure sfizz || true
-    ensure_sfizz_render_compat_shim
-
-    if ! command -v sfizz_render >/dev/null 2>&1; then
-        echo "[setup] sfizz did not install from OBS; building it from source" >&2
-        build_sfizz_from_source || {
-            echo "[setup] ERROR: could not obtain sfizz_render." >&2
-            echo "[setup] Every sampled instrument would fall back to General MIDI." >&2
-            return 1
-        }
-    fi
+    apt_ensure sfizz
 }
 
-# ⛔⛔ THE OBS REPOSITORY IS NOT A DEPENDABLE SOURCE, AND ITS FAILURE IS SILENT
-# WHERE IT HURTS. Ubuntu packages no `sfizz` at all and upstream ships no Linux
-# binary, so the OBS build was the only path — and on 2026-09-02 its signing key
-# EXPIRED (`EXPKEYSIG 1DCC29D5F18761E8`, expiry 2026-08-31). `apt` then refuses
-# the repo, sfizz never installs, and every sampled instrument in the catalogue
-# quietly renders as a General-MIDI stand-in that is indistinguishable from the
-# real cue once it is an .ogg on disk.
-#
-# ⭐ SO THE FALLBACK IS THE SOURCE RELEASE, which depends on nothing that can
-# expire. ~5 minutes on 8 cores, and only when the package path failed.
 build_sfizz_from_source() {
     local version="${SFIZZ_SOURCE_VERSION:-1.2.3}"
     local workdir tarball
-    SFIZZ_SOURCE_BUILD_TRIED=1
-    apt_ensure build-essential cmake ninja-build pkg-config libsndfile1-dev curl || return 1
+    # Use the same Ubuntu tools before and after sudo. A Python environment
+    # can put a different CMake or Ninja first on PATH.
+    local cmake=/usr/bin/cmake
+    apt_ensure build-essential cmake ninja-build pkg-config libsndfile1-dev curl ca-certificates || return 1
 
-    workdir="$(mktemp -d)"
+    workdir="$(mktemp -d)" || return 1
     tarball="$workdir/sfizz-${version}.tar.gz"
     echo "[setup] Downloading sfizz ${version} source"
     curl -fsSL -o "$tarball" \
@@ -198,17 +176,17 @@ build_sfizz_from_source() {
         || { rm -rf "$workdir"; return 1; }
     tar xzf "$tarball" -C "$workdir" || { rm -rf "$workdir"; return 1; }
 
-    # Only the offline renderer is wanted here: the GUI/plugin targets pull a
-    # far larger dependency set and nothing in this repository loads them.
-    cmake -S "$workdir/sfizz-${version}" -B "$workdir/build" -G Ninja \
-        -DCMAKE_BUILD_TYPE=Release \
+    echo "[setup] Building sfizz_render with $("$cmake" --version | head -n1)"
+    "$cmake" -S "$workdir/sfizz-${version}" -B "$workdir/build" -G Ninja \
+        -DCMAKE_MAKE_PROGRAM=/usr/bin/ninja -DCMAKE_BUILD_TYPE=Release \
         -DSFIZZ_RENDER=ON -DSFIZZ_JACK=OFF -DSFIZZ_TESTS=OFF \
         -DSFIZZ_DEMOS=OFF -DSFIZZ_BENCHMARKS=OFF \
         || { rm -rf "$workdir"; return 1; }
-    cmake --build "$workdir/build" --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-$(nproc)}" \
+    "$cmake" --build "$workdir/build" --target sfizz_render \
+        --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-$(nproc)}" \
         || { rm -rf "$workdir"; return 1; }
-    ${_SUDO:+$_SUDO} cmake --install "$workdir/build" || { rm -rf "$workdir"; return 1; }
-    ${_SUDO:+$_SUDO} ldconfig || true
+    ${_SUDO:+$_SUDO} "$cmake" --install "$workdir/build" --component render \
+        || { rm -rf "$workdir"; return 1; }
     rm -rf "$workdir"
 
     command -v sfizz_render >/dev/null 2>&1
@@ -257,33 +235,19 @@ UPDATE="${UPDATE:-1}" apt_ensure_if_available \
     mda-lv2 \
     swh-lv2
 
-# ⛔ sfizz IS A DEPENDENCY OF THE MUSIC, NOT AN OPTION. 363 instrument slots in
-# the shipped scores are `kind: sfz`, and the renderer refuses to render them
-# without `sfizz_render`. This used to be opt-in (INSTALL_SFIZZ_OBS=0 by
-# default), so a plain `./setup.sh` finished green on a machine that could not
-# render the catalogue.
-#
-# Order: an existing sfizz_render, then a distro/apt package, then the sfztools
-# OBS repo (a third-party apt source; INSTALL_SFIZZ_OBS=0 skips only that step),
-# then a source build. Only if all of them fail does setup stop.
-apt_ensure_if_available sfizz sfizz-tools
+# Use an installed renderer first. Only add the third-party OBS source
+# on request. Some Ubuntu releases have no repository there.
 ensure_sfizz_render_compat_shim
 if ! command -v sfizz_render >/dev/null 2>&1; then
-    if [ "${INSTALL_SFIZZ_OBS:-1}" = "1" ]; then
-        # Falls back to the source build itself when the OBS package fails.
-        echo "[setup] Installing sfizz from OBS apt repository"
-        install_sfizz_obs_repo || true
-    else
-        echo "[setup] Building sfizz from source (INSTALL_SFIZZ_OBS=0)"
-        build_sfizz_from_source || true
-    fi
+    apt_ensure_if_available sfizz sfizz-tools || true
+    ensure_sfizz_render_compat_shim
 fi
-# The OBS path returns early (no source build) on an Ubuntu release it has no
-# repository mapping for.
-if ! command -v sfizz_render >/dev/null 2>&1 && [ -z "${SFIZZ_SOURCE_BUILD_TRIED:-}" ]; then
-    build_sfizz_from_source || true
+if ! command -v sfizz_render >/dev/null 2>&1 && [ "${INSTALL_SFIZZ_OBS:-0}" = "1" ]; then
+    echo "[setup] Installing sfizz from OBS apt repository"
+    install_sfizz_obs_repo || true
+    ensure_sfizz_render_compat_shim
 fi
-if ! command -v sfizz_render >/dev/null 2>&1; then
+if ! command -v sfizz_render >/dev/null 2>&1 && ! build_sfizz_from_source; then
     echo "[setup] ERROR: could not obtain sfizz_render; sampled SFZ instruments cannot render." >&2
     exit 1
 fi

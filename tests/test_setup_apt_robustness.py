@@ -104,13 +104,13 @@ def test_a_stale_keyring_is_replaced_by_the_vendors_current_key(tmp_path):
     assert "Refreshing" in result.stdout
 
 
-def test_an_unreachable_key_server_keeps_the_existing_keyring(tmp_path):
+def test_an_unreachable_key_server_reports_failure_and_preserves_the_keyring(tmp_path):
     fakes = _fakes(tmp_path)
     _script(tmp_path / "bin" / "curl", "exit 22\n")
     keyring = tmp_path / "k.gpg"
     keyring.write_text("EXISTING")
     result = _bash(f'refresh_apt_keyring https://example.invalid/Release.key "{keyring}"\n', fakes["env"])
-    assert result.returncode == 0, result.stderr
+    assert result.returncode != 0, "A failed refresh must stop repository registration"
     assert keyring.read_text() == "EXISTING"
     assert "could not download" in result.stderr
 
