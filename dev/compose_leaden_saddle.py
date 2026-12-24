@@ -51,6 +51,11 @@ MARSHAL GALLUS SHOWDOWN (132 BPM, E minor), sections:
   sundown        57-66   his defeat: the strut slowed on the guitar, its
                          minor sixth turned major, falling into the
                          saddle, ending on E major.                   (one time)
+
+FLAT SINCE SPRING (108 BPM, C major), one section:
+  set              1-48  the saloon's trio: the head, 8 bars of stop time, a
+                         bass solo, a last chorus. One layer for each player.
+                                                                      (loop)
 """
 
 from __future__ import annotations
@@ -850,7 +855,185 @@ playback:
 {duel_play}
 """
 
-for cue, text in ((town, town_score), (duel, duel_score)):
+# ===========================================================================
+# FLAT SINCE SPRING
+# ===========================================================================
+rag = Cue("flat_since_spring", 108, 1122, [("set", 1, 48)])
+t = rag.t
+r_piano = rag.clip("piano", 4, 6)
+r_bass = rag.clip("bass", 5, 5)
+r_kit = rag.clip("kit", 3, 6)
+
+
+def swung(beat: float) -> float:
+    """An off-beat eighth of the trio is late: a rag, not a march."""
+    whole = math.floor(beat)
+    return whole + 0.64 if abs(beat - whole - 0.5) < 1e-6 else beat
+
+
+def tune(clip: Clip, bar: int, text: str, vel: int, *, octave: bool = False) -> None:
+    """`text` is notes of one or more bars, as `C5:1.5` with `-` for a rest."""
+    beat = 0.0
+    for word in text.split():
+        name, span = word.split(":")
+        if name != "-":
+            at, end = swung(beat), swung(beat + float(span))
+            p = midi(name)
+            clip.note(t(bar) + at, (end - at) * 0.88, [p - 12, p] if octave else p, vel + (6 if beat % 4 == 0 else 0))
+        beat += float(span)
+    assert beat % 4 == 0, (bar, text, beat)
+
+
+for bar in range(1, 49):
+    chord = SALOON[(bar - 1) % 24]
+    rag.harmony[bar] = chord
+    stop, bass_solo, shout = 17 <= bar <= 24, 25 <= bar <= 32, bar >= 33
+    low = root(chord, 2)
+    if low > midi("G2"):
+        low -= 12
+    mid_chord = [p for p in tones(chord, 3) if p >= midi("E3")][:3] or tones(chord, 4)[:3]
+    if stop:
+        # Stop time: all three on the one, and the piano alone until the next.
+        r_piano.note(t(bar), 0.5, [low, low + 12], 98)
+        r_bass.note(t(bar), 0.6, root(chord, 2), 100)
+        r_kit.note(t(bar), 0.3, [KICK, SNARE], 96)
+        if bar == 24:
+            for k, drum in enumerate((SNARE, SNARE, TOM_HI, TOM_HI, TOM_LO, TOM_LO)):
+                r_kit.note(t(bar, 1 + 0.5 * k), 0.2, drum, 74 + 5 * k)
+        continue
+    # The left hand: a stride, or only the chords under the bass's solo.
+    if not bass_solo:
+        first = bar % 2 == 1
+        r_piano.note(t(bar), 0.8, [low, low + 12] if first else low + 7, 86 + 6 * shout)
+        r_piano.note(t(bar, 2), 0.8, low + 7 if first else [low, low + 12], 82 + 6 * shout)
+    for beat in (1, 3):
+        r_piano.note(t(bar, beat), 0.4, mid_chord, (54 if bass_solo else 72) + 6 * shout)
+    # The bass walks, and steps into the next bar's chord from a half step off.
+    if not bass_solo:
+        ahead = root(SALOON[bar % 24], 2)
+        walk = [root(chord, 2), tones(chord, 2)[1], tones(chord, 2)[2], ahead + (1 if ahead < tones(chord, 2)[2] else -1)]
+        for k, p in enumerate(walk):
+            r_bass.note(t(bar, k), 0.9, p if p >= midi("E1") else p + 12, (90 if k == 0 else 80) + 4 * shout)
+    # Brushes and a ride; in the last chorus, the kick and a backbeat.
+    for beat in (0, 1, 1.5, 2, 3, 3.5):
+        r_kit.note(t(bar, swung(beat)), 0.2, HAT if bass_solo else RIDE, (56 if beat % 1 else 66) - 10 * bass_solo + 6 * shout)
+    for beat in (1, 3):
+        r_kit.note(t(bar, beat), 0.3, SIDESTICK if bass_solo else BRUSH, 62 + 22 * shout)
+    if shout:
+        r_kit.note(t(bar), 0.3, KICK, 90)
+        r_kit.note(t(bar, 2), 0.3, KICK, 82)
+    if bar in (16, 40, 48):
+        for k in range(4):
+            r_kit.note(t(bar, 3 + 0.25 * k), 0.15, SNARE, 66 + 8 * k)
+    if bar in (1, 33, 41):
+        r_kit.note(t(bar), 1.0, CRASH, 78)
+
+# The head: the saddle turned major, handed up through the changes.
+HEAD = [
+    (1, "C5:1 E5:.5 F5:.5 G5:2 A5:1 G5:.5 F5:.5 E5:1 F5:1"),
+    (3, "A4:1 C#5:.5 D5:.5 E5:2 G5:1 E5:.5 D5:.5 C#5:1 -:1"),
+    (5, "D5:1 F5:.5 G5:.5 A5:2 C6:1 A5:.5 G5:.5 F5:1 E5:1"),
+    (7, "D5:.5 B4:1 D5:.5 F5:1 E5:1 D5:.5 C5:.5 B4:.5 A4:.5 G4:1 -:1"),
+    (9, "E5:1 G5:.5 A5:.5 A#5:2 A5:1 G5:.5 E5:.5 D5:1 C5:1"),
+    (11, "F5:1 A5:.5 C6:.5 A5:1 F5:1 D5:.5 E5:.5 F5:.5 G5:.5 A5:1 -:1"),
+    (13, "F#5:1 A5:.5 F#5:.5 C6:2 A5:.5 G5:.5 F#5:.5 E5:.5 D5:2"),
+    (15, "G5:.5 F#5:.5 G5:.5 A5:.5 G5:1 F5:1 E5:.5 D5:.5 B4:.5 D5:.5 G4:2"),
+]
+for bar, text in HEAD:
+    tune(r_piano, bar, text, 88)
+# The breaks: the piano answers each hit, one time up, one time down.
+BREAKS = [
+    (17, "-:1 G5:.5 E5:.5 C5:.5 D5:.5 E5:1"), (18, "-:1 G#5:.5 E5:.5 D5:.5 E5:.5 B4:1"),
+    (19, "-:.5 A4:.5 C5:.5 E5:.5 A5:1 G5:.5 E5:.5"), (20, "-:.5 G5:.5 E5:.5 C#5:.5 A4:.5 C#5:.5 E5:.5 G5:.5"),
+    (21, "-:1 F5:.5 A5:.5 D6:1 C6:.5 A5:.5"), (22, "-:.5 B5:.5 G5:.5 F5:.5 D5:.5 B4:.5 G4:.5 B4:.5"),
+    (23, "-:1 C5:.5 E5:.5 G5:.5 A5:.5 C6:1"), (24, "-:1 B4:.5 C5:.5 C#5:.5 D5:.5 F5:.5 B5:.5"),
+]
+for bar, text in BREAKS:
+    tune(r_piano, bar, text, 92)
+# Low Tom's: the saddle where a bass can sing it.
+SOLO = [
+    (25, "C3:1 E3:.5 F3:.5 G3:2 A3:1 G3:.5 F3:.5 E3:.5 D3:.5 C3:1"),
+    (27, "A2:1 C#3:.5 E3:.5 G3:1.5 F#3:.5 E3:.5 C#3:.5 A2:.5 G2:.5 E2:1 A2:1"),
+    (29, "D3:.5 F3:.5 A3:1 F3:.5 E3:.5 D3:1 A2:.5 D3:.5 F3:.5 E3:.5 D3:1 C3:1"),
+    (31, "B2:.5 D3:.5 G3:1 F3:.5 D3:.5 B2:1 G2:.5 A2:.5 A#2:.5 B2:.5 D3:.5 F3:.5 G3:1"),
+]
+for bar, text in SOLO:
+    tune(r_bass, bar, text, 100)
+# The last chorus: the head's shape in octaves, with a new way home.
+SHOUT = [
+    (33, "E5:1 G5:.5 A5:.5 A#5:1.5 G5:.5 A5:1 G5:.5 E5:.5 D5:1 C5:1"),
+    (35, "F5:1 A5:.5 C6:.5 A5:1.5 F5:.5 G5:.5 A5:.5 G5:.5 F5:.5 D5:1 -:1"),
+    (37, "F#5:1 A5:.5 F#5:.5 C6:1.5 A5:.5 F#5:.5 A5:.5 F#5:.5 E5:.5 D5:2"),
+    (39, "G5:1 B5:.5 G5:.5 D6:1 B5:1 F5:.5 G5:.5 F5:.5 D5:.5 B4:1 G4:1"),
+    (41, "C5:1 E5:.5 F5:.5 G5:2 G#5:1 E5:.5 D5:.5 B4:1 E5:1"),
+    (43, "A5:1 E5:.5 C5:.5 A4:2 G5:1 E5:.5 C#5:.5 A4:1 C#5:1"),
+    (45, "D5:.5 F5:.5 A5:1 D6:1 A5:1 B5:.5 G5:.5 F5:.5 D5:.5 B4:1 D5:1"),
+    (47, "C5:.5 E5:.5 G5:.5 A5:.5 C6:2 B5:.5 A5:.5 G5:.5 F5:.5 D5:.5 B4:.5 G4:1"),
+]
+for bar, text in SHOUT:
+    tune(r_piano, bar, text, 96, octave=True)
+
+rag_form, rag_play = form_and_playback(rag, {
+    "set": "energy: 0.6, density: 0.6, loopable: true, role: 'the head, the breaks, the bass solo and the last chorus'"}, {"set"})
+rag_score = f"""schema: ambition.musicir.v3
+id: flat_since_spring
+title: Flat Since Spring
+description: >-
+  The Wet Whistle's trio in Dry Dock: Bea Flatt at a piano that nobody has
+  tuned since spring, Low Tom on the bass, High Hattie on the drums.
+  A swung rag on the Frontier's motif, the saddle, turned major. Generated by
+  dev/compose_leaden_saddle.py: edit that, not this file.
+notes:
+  - 'One playback layer for each player: piano, bass and drums.'
+  - 'The form: a head of 16 bars, 8 of stop time with the piano alone, 8 for the bass, and a last chorus of 16.'
+  - 'No melody, riff or words come from another song.'
+seed: {rag.seed}
+timebase: {{ppq: 960}}
+meter: 4/4
+tempo: {rag.bpm}
+key: {{tonic: C, mode: major}}
+end: {{bar: {rag.end_bar}, beat: 1}}
+form:
+{rag_form}
+harmony:
+  every_bars: 1
+  cycle: false
+  progression: [{harmony_list(rag, "C")}]
+instruments:
+  - {{name: piano, group: piano, program: honky_tonk_piano, volume: 104, pan: 64, expression: 108, {sfz("freepats.upright_piano_kw")}}}
+  - {{name: bass, group: bass, program: acoustic_bass, volume: 106, pan: 64, expression: 108, {sfz("bass.upright")}}}
+  - {{name: kit, group: kit, volume: 112, pan: 64, expression: 112, is_drum: true, {sfz("drums.naked")}}}
+parts:
+{parts_yaml(rag)}
+processing:
+  groups:
+    piano:
+      chain:
+        - {{processor: highpass, cutoff_hz: 60}}
+        - {{processor: reverb, wet: 0.16, decay_seconds: 1.4}}
+        - {{processor: gain, gain_db: 3.0}}
+    bass:
+      chain:
+        - {{processor: highpass, cutoff_hz: 35}}
+        - {{processor: lowpass, cutoff_hz: 3500}}
+        - {{processor: gain, gain_db: 5.0}}
+    kit:
+      chain:
+        - {{processor: highpass, cutoff_hz: 40}}
+        - {{processor: reverb, wet: 0.12, decay_seconds: 1.2}}
+        - {{processor: gain, gain_db: 9.0}}
+{COMMON_MASTER}
+playback:
+  full: true
+  layers:
+    piano: [piano]
+    bass: [bass]
+    drums: [kit]
+  sections:
+{rag_play}
+"""
+
+for cue, text in ((town, town_score), (duel, duel_score), (rag, rag_score)):
     path = OUT_DIR / f"{cue.id}.music.yaml"
     write_score(path, text)
     print(f"wrote {path}: {cue.end_bar - 1} bars, {(cue.end_bar - 1) * 4 * 60 / cue.bpm:.0f} s")
