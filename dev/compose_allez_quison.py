@@ -19,9 +19,11 @@ One cycle of 40 bars, 76 seconds, with no intro and no ending. The groove
 runs through every bar; the last bar runs up into bar 1.
   hook      1-8    the shamisen, the horns in its rests
   hook_2    9-16   the tenor sax joins below; a second ending
-  walk     17-24   the horns take a tune built from the hook, round the fifths
-  orders   25-32   the board and the shamisen trade bars with the horns
-  hook_3   33-40   the hook with the horns in harmony, then the run home
+  walk     17-24   the horns take a tune built from the hook, round the fifths,
+                   over a ride cymbal and longer clavinet chords
+  orders   25-32   the board and the shamisen trade bars with the horns, which climb
+  hook_3   33-40   the trumpets cut with the shamisen, the sax sings a slow line
+                   under them, then the run home
 """
 
 from __future__ import annotations
@@ -39,7 +41,7 @@ rng = random.Random(1993)
 
 NOTE = {"C": 0, "C#": 1, "D": 2, "Eb": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9, "Bb": 10, "B": 11}
 #: The Muldjord kit's own keymap.
-KICK, SNARE, HAT, OPEN_HAT, CRASH, TOM_LO, TOM_MID, TOM_HI = 36, 38, 42, 46, 49, 41, 45, 48
+KICK, SNARE, HAT, OPEN_HAT, CRASH, RIDE, TOM_LO, TOM_MID, TOM_HI = 36, 38, 42, 46, 49, 51, 41, 45, 48
 
 
 def midi(name: str) -> int:
@@ -148,7 +150,14 @@ shamisen.line(1, HOOK_TUNE, 100)
 shamisen.line(9, HOOK_TUNE[:6] + HOOK_HOME, 102)
 shamisen.line(33, HOOK_TUNE[:6] + HOOK_RUN, 104)
 sax.line(9, HOOK_TUNE[:6] + HOOK_HOME, 84, octave=-1)
-sax.line(33, HOOK_TUNE[:6] + HOOK_RUN, 90, octave=-1)
+#: The third time the sax leaves the tune and sings a slow line of its own under it.
+SAX_UNDER = [
+    [(0.0, 1.9, "D4"), (2.0, 1.9, "C4")], [(0.0, 2.9, "A3"), (3.0, 0.9, "C4")],
+    [(0.0, 1.9, "B3"), (2.0, 1.9, "D4")], [(0.0, 2.9, "F4"), (3.0, 0.9, "D4")],
+    [(0.0, 1.9, "F4"), (2.0, 1.9, "D4")], [(0.0, 2.9, "C4"), (3.0, 0.9, "A3")],
+    [(0.0, 1.9, "D4"), (2.0, 1.9, "Ab3")], [(0.0, 1.9, "G3"), (2.0, 1.4, "C#4")],
+]
+sax.line(33, SAX_UNDER, 92)
 
 # ---- The horns ----------------------------------------------------------------------
 STAB = {"Dm7": (["A4", "D5"], ["F3", "C4"]), "G7": (["B4", "D5"], ["F3", "G3"]), "Bb7": (["Bb4", "D5"], ["F3", "Ab3"]),
@@ -168,9 +177,9 @@ for start in (1, 9, 33):
         stab(start + i, (3.25, 3.5), 88 if start == 1 else 94)
     for i in (1, 3, 5):
         stab(start + i, (0.0,), 86 if start == 1 else 92)
-# The last time the trumpets hold a harmony above the replies.
-for n, names in ((34, "A4"), (36, "D5"), (38, "A4")):
-    trumpets.note(bar(n) + 1.5, 0.22, names, 92)
+# The last time the trumpets cut with the shamisen.
+for i in (0, 2, 4, 6):
+    trumpets.line(33 + i, [HOOK_TUNE[i]], 82, short=0.6)
 
 #: The walk: the hook's rise of a third and a step, stretched and carried down the fifths.
 WALK_TUNE = [
@@ -205,8 +214,12 @@ ORDER_LICKS = {
 for n, row in ORDER_LICKS.items():
     shamisen.line(n, [row], 100)
 for n in (26, 28, 30):
-    stab(n, (0.0, 0.75, 1.5), 98, 0.3)
-    stab(n, (2.5, 3.0), 94)
+    stab(n, (0.0, 0.75), 98, 0.3)
+# Then they shout the order back, each time a step higher.
+for n, names in ((26, ("A4", "C5", "D5", "C5", "D5")), (28, ("C5", "Eb5", "F5", "Eb5", "F5")), (30, ("D5", "F5", "G5", "F5", "G5"))):
+    for at, dur, name in zip((1.5, 2.0, 2.25, 2.5, 3.25), (0.4, 0.2, 0.2, 0.6, 0.5), names):
+        trumpets.note(bar(n) + at, dur, name, 100)
+        bones.note(bar(n) + at, dur, midi(name) - 12, 94)
 for i in (31, 32):
     stab(i, (0.0, 0.75, 1.5, 2.5, 3.0) if i == 31 else (0.0, 0.75, 1.5), 100, 0.28)
 shamisen.line(31, [cut("Bb4", "D5", "F5", "D5", "F5", "Ab5")], 102)
@@ -230,7 +243,11 @@ for n in range(1, 41):
     bass.note(t + 2.25, 0.2, seventh, 90)
     bass.note(t + 2.5, 0.4, fifth, 98)
     target = midi(ROOT[after])
-    if target == root:
+    if n % 4 == 0:
+        way = 1 if target > root else -1
+        for i in range(4):
+            bass.note(t + 3 + i / 4, 0.2, target - way * (4 - i) if i else fifth, 88 + 4 * i)
+    elif target == root:
         bass.note(t + 3.25, 0.2, seventh, 88)
         bass.note(t + 3.5, 0.4, root + 12, 98)
     else:
@@ -238,10 +255,16 @@ for n in range(1, 41):
         bass.note(t + 3.0, 0.4, fifth, 92)
         bass.note(t + 3.5, 0.4, target + step * (1 if even else 2), 96)
     # Clavinet: sixteenths around the backbeat, with the one left open.
-    for at, vel in ((0.5, 80), (0.75, 60), (1.25, 72), (1.75, 84), (2.75, 78), (3.25, 62), (3.75, 74)):
-        if even and at == 0.75:
-            continue
-        clav.note(t + at, 0.18, GRIP[name], vel)
+    # In the walk it comps longer chords off the beat; in the orders it leaves the horns their bars.
+    walking, trading = 17 <= n <= 24, 25 <= n <= 32
+    if walking:
+        for at, dur, vel in ((0.5, 0.4, 82), (1.75, 0.7, 86), (3.25, 0.2, 70), (3.5, 0.35, 78)):
+            clav.note(t + at, dur, GRIP[name], vel)
+    else:
+        for at, vel in ((0.5, 80), (0.75, 60), (1.25, 72), (1.75, 84), (2.75, 78), (3.25, 62), (3.75, 74)):
+            if even and (at == 0.75 or trading and at in (1.75, 2.75, 3.25)):
+                continue
+            clav.note(t + at, 0.18, GRIP[name], vel)
     # Kit.
     for at in (0.0, 0.75, 2.5) if not even else (0.0, 1.75, 2.5, 3.25):
         kit.note(t + at, 0.2, KICK, 108 if at == 0 else 94)
@@ -254,13 +277,18 @@ for n in range(1, 41):
         if even and i == 7:
             kit.note(t + at, 0.4, OPEN_HAT, 78)
         else:
-            kit.note(t + at, 0.1, HAT, 88 if i % 2 == 0 else 70)
+            kit.note(t + at, 0.1, RIDE if walking else HAT, (78 if i % 2 == 0 else 58) if walking else 88 if i % 2 == 0 else 70)
     # The sizzle: a shaker in sixteenths.
     for i in range(16):
         sizzle.note(t + i / 4, 0.12, 60, (74, 44, 60, 50)[i % 4])
     # The board plays the knife's rhythm, and fills the rests with finer cuts.
-    for at in KNIFE:
-        board.note(t + at, 0.1, 60 if at < 2 else 62, 92 if at < 2 else 80)
+    # In the replies it follows the reply; behind the walk it minces in even eighths.
+    if walking:
+        for i in range(8):
+            board.note(t + i / 2, 0.1, 62 if i % 2 else 60, 78 if i % 4 == 0 else 60)
+    else:
+        for at in KNIFE if not even or n in (8, 16, 32, 40) else (0.0, 1.0, 1.5, 2.5, 3.0):
+            board.note(t + at, 0.1, 60 if at < 2 else 62, 92 if at < 2 else 80)
     if n % 4 == 0 or 25 <= n <= 31 and not even:
         for i in range(4):
             board.note(t + 3 + i / 4, 0.1, 62 if i % 2 else 60, 66 + 8 * i)
