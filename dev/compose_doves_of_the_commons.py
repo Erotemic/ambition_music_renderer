@@ -4,10 +4,9 @@ Writes its MusicIR v3 score:
     python3 dev/compose_doves_of_the_commons.py scores/active/doves_of_the_commons.music.yaml
 
 It plays in Hobford, the farming village of the intro, safe inside its walls
-with danger on the hills around it, and in the back rooms of Castle Godwin
-where the castle's own common folk work: the kitchens, the workshop, the
-complaints office, the cells and the guild room. It is a village tune:
-warm, bouncy, and easy to hum on the way past.
+with danger on the hills around it. It is a village tune: warm, bouncy, and
+easy to hum on the way past. It is too happy for Castle Godwin (Jon,
+2026-12-26).
 
 The fiddle has the hook, and the hook starts with a dove: a short note that
 leaps to a long one, then three repeated notes, the way a dove calls. A
