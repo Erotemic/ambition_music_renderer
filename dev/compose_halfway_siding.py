@@ -1,6 +1,6 @@
 """Halfway Siding, the Number 9 and Clinker Flats: the music of the
 Frontier's first slice, west of Dry Dock (Ambition's
-`docs/planning/game/techno-western-frontier-first-slice.md`). Writes three
+`docs/planning/game/leadensaddle.md`). Writes three
 MusicIR v3 scores:
 
     python3 dev/compose_halfway_siding.py scores/active
